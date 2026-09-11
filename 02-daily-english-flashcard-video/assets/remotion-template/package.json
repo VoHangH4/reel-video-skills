@@ -1,0 +1,30 @@
+{
+  "name": "daily-word-flashcards",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "MVP video tu vung tieng Anh moi ngay bang Remotion",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "lint": "tsc --noEmit",
+    "audio": "python scripts/generate_audio.py",
+    "music": "python scripts/generate_music.py",
+    "assets": "npm run audio && npm run music",
+    "render:sample": "remotion render src/index.ts Word-resilient-US output/sample-resilient-us.mp4 --codec=h264 --crf=18 --audio-bitrate=192k",
+    "render:review": "node scripts/render-review.mjs",
+    "render:all": "node scripts/render-all.mjs",
+    "qa": "python scripts/qa_video.py",
+    "still": "remotion still src/index.ts Word-resilient-US output/poster-resilient.png --frame=270"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.503",
+    "@remotion/media": "4.0.503",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.503"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

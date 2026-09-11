@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video câu nói truyền động lực"
+  short_description: "Tạo video quote cinematic bằng Remotion và Vbee"
+  default_prompt: "Use $motivational-quote-video to create one premium motivational quote video in 9:16 or 16:9 and render a review sample."

@@ -1,0 +1,25 @@
+{
+  "name": "motivational-quote-video-starter",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Hai video mau truyen dong luc bang Remotion va Vbee",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "lint": "tsc --noEmit",
+    "render:vertical": "remotion render src/index.ts Quote-HCM-Vertical output/vertical.mp4 --codec=h264 --crf=18 --audio-bitrate=192k",
+    "render:landscape": "remotion render src/index.ts Quote-SteveJobs-Landscape output/landscape.mp4 --codec=h264 --crf=18 --audio-bitrate=192k",
+    "render:all": "npm run render:vertical && npm run render:landscape"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.503",
+    "@remotion/media": "4.0.503",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.503"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

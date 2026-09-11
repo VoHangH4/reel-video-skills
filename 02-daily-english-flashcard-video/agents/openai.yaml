@@ -1,0 +1,4 @@
+interface:
+  display_name: "Daily English Flashcard Video"
+  short_description: "Create premium daily vocabulary videos"
+  default_prompt: "Use $daily-english-flashcard-video to create a polished vertical English vocabulary flashcard video with voice, music, cinematic imagery, and QA."

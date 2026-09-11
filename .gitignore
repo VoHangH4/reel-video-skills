@@ -1,0 +1,20 @@
+# Node modules
+node_modules/
+package-lock.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+env/
+
+# Video/Audio temporary render files
+*.mp4
+*.m4a
+temp*/
+output/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
