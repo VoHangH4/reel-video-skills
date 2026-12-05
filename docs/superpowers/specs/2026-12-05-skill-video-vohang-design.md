@@ -16,9 +16,12 @@ Xây dựng hệ thống sản xuất video dọc `9:16` (`1080x1920`, `30 fps`,
    - **Chế độ 1 (`storytelling_reel`):** Kể chuyện / chia sẻ góc nhìn đúc kết thực tế kết hợp thẻ thông tin nổi (`floating cards`), sticker động Lottie và cảnh quay B-roll.
    - **Chế độ 2 (`tool_walkthrough_pip`):** Hướng dẫn công cụ trực quan (ChatGPT, Notion, Excel...) theo bố cục **Phương án B cân đối (`1080x1920`)**: khung trình duyệt thao tác lớn `992x1054px` ở trung tâm (có thanh tiến trình 3 bước, camera zoom chống cắt lề, con trỏ bấm + sóng click, gõ chữ trực tiếp, thanh công thức `formula_overlay`), khung người nói thu gọn sắc nét ở góc trái `248x326px`, hộp phụ đề ngang bên phải và dải chân trang thương hiệu ở đáy.
 2. **Thiết lập Kho Google Drive độc lập `skill-video-vohang/`** thuộc quyền sở hữu 100% của Võ Hằng, sao chép đám mây toàn bộ `723` tài nguyên từ kho tham chiếu `Brand A` sang cấu trúc riêng, đồng thời bổ sung ngăn `00_Filter_Lam_Dep/` và `00_Broll_Ca_Nhan/`.
-3. **Cổng duyệt `Bảng Storyboard Trực Quan` trước khi kết xuất MP4:** Tự động nhận diện giọng nói, cắt nháp câu nói vấp theo khoảng lặng, trích ảnh chụp thật từng đoạn của người nói và mở bảng Storyboard cạnh khung chat để duyệt lời thoại, từ khóa tô vàng `#FDE047`, Filter làm đẹp và B-roll/SFX trước khi render.
-4. **Nâng cấp lệnh tắt toàn cục `Video:` (`vohang-video-drive`)** trỏ thẳng về `04-vohang-reel-studio` và đồng bộ bảng màu Hướng B sang cấu hình của `minhdo-tutorial-video-factory` (cho các video ngang `16:9` vẽ tay bảng sáng).
-5. **Lưu vết lịch sử đầy đủ trên GitHub:** Cập nhật `CHANGES.log` và đẩy mã nguồn, hồ sơ thương hiệu, tài liệu thiết kế, kế hoạch triển khai và bộ Skill lên `VoHangH4/reel-video-skills` theo từng chặng rõ ràng (loại trừ toàn bộ file `.mp4`, `.wav`, `output/` nặng qua `.gitignore`).
+3. **Cổng duyệt `Bảng Storyboard Khung Hình Ghép Thực Tế (9:16)` trước khi kết xuất MP4:** Tự động nhận diện giọng nói, cắt nháp câu nói vấp theo khoảng lặng, biên dịch nháp HyperFrames (`0.1s`) và chụp nguyên khung dọc `1080x1920` đã ghép hoàn chỉnh của từng phân cảnh (`npx hyperframes snapshot` ~`6s`) mở cạnh khung chat. Nhờ đó Võ Hằng nhìn thấy chính xác cỡ mặt (`speaker_layout`: `hero` lớn giữa, `pip_left` nhỏ góc trái, `bottom_card` nửa dưới, `hidden` ẩn nhường B-roll), chữ tiêu đề, phụ đề tô vàng `#FDE047` và màn hình thao tác thật trước khi render MP4.
+4. **Cơ chế lấy Thao tác Màn hình Thật Trực Tiếp Trên Máy (Không vẽ giao diện giả tạm):**
+   - **Cơ chế mặc định (Live Authenticated Browser Capture cập nhật mới nhất tại thời điểm thực tế):** Khi Võ Hằng đã đăng nhập sẵn tài khoản trên trình duyệt của Antigravity (ChatGPT, Notion, Canva, Google Sheets, AI Studio...), Subagent `browser` tự mở trực tiếp giao diện thực tế mới nhất của nền tảng ngay tại thời điểm dựng bài, thực hiện đúng chuỗi thao tác theo lời Võ Hằng nói, đo tọa độ con trỏ `%`, tự che mờ vùng thông tin cá nhân (`blur_regions`) và chụp/ghi lại chuỗi màn hình thật đưa vào khung hướng dẫn.
+   - **Dự phòng cho phần mềm cài cứng ngoài trình duyệt:** Vẫn nhận được file quay màn hình `screen_video` nếu người dùng đính kèm (ví dụ phần mềm kế toán 1C trên Windows).
+5. **Nâng cấp lệnh tắt toàn cục `Video:` (`vohang-video-drive`)** trỏ thẳng về `04-vohang-reel-studio` và đồng bộ bảng màu Hướng B sang cấu hình của `minhdo-tutorial-video-factory` (cho các video ngang `16:9` vẽ tay bảng sáng).
+6. **Lưu vết lịch sử đầy đủ trên GitHub:** Cập nhật `CHANGES.log` và đẩy mã nguồn, hồ sơ thương hiệu, tài liệu thiết kế, kế hoạch triển khai và bộ Skill lên `VoHangH4/reel-video-skills` theo từng chặng rõ ràng (loại trừ toàn bộ file `.mp4`, `.wav`, `output/` nặng qua `.gitignore`).
 
 ### Ngoài phạm vi (Out-of-Scope)
 - Không cài đặt chồng bộ Remotion ~15 GB của `video-edit-plugin` lên máy.
@@ -102,6 +105,7 @@ skill-video-vohang/
       "id": "sc1",
       "start": 0.0,
       "end": 7.56,
+      "speaker_layout": "pip_left",
       "step_index": 0,
       "step_badge": "MỞ ĐẦU",
       "header_sans": "Tạo ảnh trên ChatGPT",
@@ -110,6 +114,8 @@ skill-video-vohang/
       "visual_payload": {
         "url": "https://chatgpt.com",
         "image": "screens/01_problem.png",
+        "screen_video": "",
+        "video_trim_start": 0.0,
         "zoom": { "scale": 1.12, "origin": "62% 54%", "at_sec": 2.95 },
         "highlight_box": { "left": 244, "top": 216, "width": 668, "height": 560, "style": "warn" },
         "callout": { "tag": "NGUYÊN NHÂN", "heading": "Mặt bàn bóng loáng", "body": "Câu lệnh thiếu chất liệu thật", "pos": "bottom-left" }
