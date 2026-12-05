@@ -1,0 +1,11 @@
+{
+  "id": "01_Moc_Sang_Am_Nhanh",
+  "label": "Mộc sáng ấm tự nhiên (Nhanh ~3s)",
+  "engine": "ffmpeg_lut",
+  "lut_file": "Warm_Morning_Linen.cube",
+  "denoise_luma": 2.4,
+  "warmth_shift": 0.03,
+  "brightness": 0.025,
+  "contrast": 1.03,
+  "saturation": 1.05
+}

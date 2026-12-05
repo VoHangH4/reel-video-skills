@@ -1,0 +1,15 @@
+{
+  "id": "02_Trang_Diem_Moi_Hong_Gom_Toc",
+  "label": "Trang điểm môi hồng san hô & gom tóc con AI",
+  "engine": "mediapipe_makeup",
+  "lut_file": "Warm_Morning_Linen.cube",
+  "tidy_flyaway_hair": true,
+  "hair_seg_threshold": 0.63,
+  "skin_smooth": 0.58,
+  "forehead_deglare": 0.52,
+  "undereye_brighten": 4.2,
+  "blush_a_boost": 5.2,
+  "lip_a_boost": 13.5,
+  "lip_b_boost": 3.0,
+  "lip_l_drop": -4.0
+}

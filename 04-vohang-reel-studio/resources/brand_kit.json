@@ -1,0 +1,50 @@
+{
+  "brand_name": "Võ Hằng · Mẹ Xanh Lá",
+  "slogan": "Gỡ việc cho người nhiều vai",
+  "hashtag": "#vohangmexanhla",
+  "pronoun": "mình",
+  "element": "Đại Lâm Mộc",
+  "palette_name": "Nắng Sớm Xuyên Tán Lá (Hướng B)",
+  "ratio_rule": "60-25-10-5",
+  "colors": {
+    "linen": "#F5F0E6",
+    "card": "#FCFBF7",
+    "oat": "#EDE6D6",
+    "ink": "#13221C",
+    "forest": "#1B4332",
+    "muted": "#4A5D52",
+    "sprout": "#16A34A",
+    "sprout_dark": "#15803D",
+    "sun": "#FDE047",
+    "sun_border": "#CA8A04",
+    "stream": "#0284C7",
+    "stream_bg": "#E0F2FE",
+    "error": "#991B1B",
+    "error_bg": "#FEE2E2"
+  },
+  "fonts": {
+    "sans": "BeVietnamPro",
+    "hand": "Mali",
+    "hand_alt": "PatrickHand",
+    "mono": "JetBrainsMono"
+  },
+  "audio_defaults": {
+    "voice_lufs": -16.0,
+    "bgm_db": -22.0,
+    "preferred_bgm_groups": [
+      "20 Chuyên gia - piano tối giản",
+      "08 Jazz, cafe",
+      "07 Thư giãn, spa"
+    ],
+    "preferred_sfx_groups": [
+      "03 Pop, click cho nhãn chữ",
+      "05 Giấy tờ, ảnh chụp, highlight"
+    ]
+  },
+  "speaker_layouts": {
+    "hero": { "left": 110, "top": 310, "width": 860, "height": 1160, "radius": 42 },
+    "pip_left": { "left": 48, "top": 1388, "width": 248, "height": 326, "radius": 30 },
+    "bottom_card": { "left": 250, "top": 1068, "width": 580, "height": 700, "radius": 36 },
+    "hidden": { "left": 48, "top": 1388, "width": 248, "height": 326, "radius": 30, "opacity": 0 }
+  }
+}

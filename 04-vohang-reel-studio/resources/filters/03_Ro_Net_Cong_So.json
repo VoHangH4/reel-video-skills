@@ -1,0 +1,15 @@
+{
+  "id": "03_Ro_Net_Cong_So",
+  "label": "Chỉn chu công sở (Mịn nhẹ + môi hồng đất dịu)",
+  "engine": "mediapipe_makeup",
+  "lut_file": "Warm_Morning_Linen.cube",
+  "tidy_flyaway_hair": true,
+  "hair_seg_threshold": 0.60,
+  "skin_smooth": 0.45,
+  "forehead_deglare": 0.45,
+  "undereye_brighten": 3.5,
+  "blush_a_boost": 3.6,
+  "lip_a_boost": 9.8,
+  "lip_b_boost": 2.2,
+  "lip_l_drop": -3.0
+}
