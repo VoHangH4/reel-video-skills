@@ -44,5 +44,142 @@ class TestTask1BrandAndCatalog(unittest.TestCase):
         self.assertEqual(res[0]["id"], "id1")
 
 
+class TestTask2DriveSyncAndCache(unittest.TestCase):
+    def test_parse_drive_id_and_cache_reuse(self):
+        import tempfile
+        import fetch_drive_assets
+
+        fid = fetch_drive_assets.parse_drive_id_from_stdout(
+            "Copied to: Pop nhẹ · Mixkit 3005.mp3 (ID: 1AbC_99-xyz)"
+        )
+        self.assertEqual(fid, "1AbC_99-xyz")
+
+        calls = []
+
+        def fake_dl(file_id: str, dst: Path):
+            calls.append(file_id)
+            dst.write_bytes(b"audio-bytes")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cdir = Path(tmp)
+            cat_map = {"1AbC_99-xyz": {"name": "Pop nhẹ · Mixkit 3005.mp3"}}
+            p1 = fetch_drive_assets.ensure_cached("1AbC_99-xyz", cdir, cat_map, downloader=fake_dl)
+            p2 = fetch_drive_assets.ensure_cached("1AbC_99-xyz", cdir, cat_map, downloader=fake_dl)
+            self.assertEqual(p1, p2)
+            self.assertEqual(len(calls), 1, "Second call must hit local cache without network download")
+
+
+class TestTask3TranscriptAndRemap(unittest.TestCase):
+    def test_retake_detection_and_timestamp_remap(self):
+        import auto_draft_storyboard as ads
+
+        words = [
+            # Retake 1 (aborted start: 0.0 -> 1.4s)
+            {"w": "Lý", "s": 0.0, "e": 0.3},
+            {"w": "do", "s": 0.3, "e": 0.6},
+            {"w": "là", "s": 0.6, "e": 0.9},
+            {"w": "mình", "s": 0.9, "e": 1.4},
+            # Pause 1.6s -> Clean full take (3.0 -> 5.4s)
+            {"w": "Lý", "s": 3.0, "e": 3.3},
+            {"w": "do", "s": 3.3, "e": 3.6},
+            {"w": "là", "s": 3.6, "e": 3.9},
+            {"w": "mình", "s": 3.9, "e": 4.3},
+            {"w": "mới", "s": 4.3, "e": 4.7},
+            {"w": "tả", "s": 4.7, "e": 5.0},
+            {"w": "đồ", "s": 5.0, "e": 5.2},
+            {"w": "vật", "s": 5.2, "e": 5.4},
+        ]
+        kept, cuts = ads.segment_and_detect_retakes(words, pause_sec=0.5)
+        self.assertEqual(len(cuts), 1)
+        self.assertEqual(len(kept), 1)
+        self.assertAlmostEqual(kept[0]["raw_start"], 3.0, places=2)
+
+        remapped = ads.remap_words_to_stitched(words, kept)
+        self.assertEqual(len(remapped), 8)
+        self.assertAlmostEqual(remapped[0]["s"], 0.0, places=2)
+        self.assertAlmostEqual(remapped[-1]["e"], 2.4, places=2)
+
+        cues = ads.chunk_subtitles(remapped, max_words=8)
+        self.assertGreaterEqual(len(cues), 1)
+        for c in cues:
+            total_w = len((c["pre"] + " " + c["kw"] + " " + c["post"]).split())
+            self.assertGreaterEqual(total_w, 3)
+
+
+class TestTask4CompilerHuongB(unittest.TestCase):
+    def test_compile_all_speaker_layouts_and_srt(self):
+        import tempfile
+        import compile_reel_huong_b as comp
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "demo_proj"
+            (proj / "media").mkdir(parents=True, exist_ok=True)
+            (proj / "media" / "aroll_processed.mp4").write_bytes(b"fake-mp4")
+            (proj / "media" / "voice_clean.wav").write_bytes(b"fake-wav")
+
+            sb = {
+                "meta": {
+                    "slug": "demo_proj",
+                    "mode": "tool_walkthrough_pip",
+                    "ratio": "9:16",
+                    "title": "Demo 4 Cỡ Mặt Linh Hoạt",
+                    "total_duration": 16.0,
+                    "filter_preset": "01_Moc_Sang_Am_Nhanh",
+                },
+                "keep_segments": [{"seg_id": "u01", "raw_start": 0.0, "raw_end": 16.0, "transcript": "Demo"}],
+                "cut_segments": [{"seg_id": "u00", "raw_start": 0.0, "raw_end": 2.0, "reason": "Nháp", "transcript": "À"}],
+                "scenes": [
+                    {
+                        "id": "sc1", "start": 0.0, "end": 4.0, "speaker_layout": "hero",
+                        "step_index": 0, "step_badge": "MỞ ĐẦU",
+                        "header_sans": "Mở đầu mặt lớn", "header_hand": "kết nối tự nhiên",
+                        "visual_type": "hero_talking", "visual_payload": {},
+                    },
+                    {
+                        "id": "sc2", "start": 4.0, "end": 8.0, "speaker_layout": "pip_left",
+                        "step_index": 1, "step_badge": "BƯỚC 1",
+                        "header_sans": "Bước 1 thao tác thật", "header_hand": "thu nhỏ góc trái",
+                        "visual_type": "screen_spotlight",
+                        "visual_payload": {
+                            "url": "https://notion.so",
+                            "image": "",
+                            "zoom": {"scale": 1.25, "origin": "40% 50%", "at_sec": 0.8},
+                            "cursor": {"from_x": 500, "from_y": 300, "to_x": 320, "to_y": 420, "at_sec": 0.6, "click": True},
+                        },
+                    },
+                    {
+                        "id": "sc3", "start": 8.0, "end": 12.0, "speaker_layout": "bottom_card",
+                        "step_index": 2, "step_badge": "GHI NHỚ",
+                        "header_sans": "Thẻ nổi phía trên", "header_hand": "mặt ở nửa dưới",
+                        "visual_type": "floating_cards",
+                        "visual_payload": {"cards": [{"title": "Ý 1", "desc": "Chia nhỏ đầu việc"}]},
+                    },
+                    {
+                        "id": "sc4", "start": 12.0, "end": 16.0, "speaker_layout": "hidden",
+                        "step_index": 3, "step_badge": "TỔNG KẾT",
+                        "header_sans": "Tổng kết 3 bước", "header_hand": "lưu lại áp dụng ngay",
+                        "visual_type": "outro_recap",
+                        "visual_payload": {"steps": [{"title": "Bước 1", "desc": "Mở trang"}, {"title": "Bước 2", "desc": "Gõ 3 ý"}, {"title": "Bước 3", "desc": "Gửi"}]},
+                    },
+                ],
+                "subtitles": [
+                    {"id": "c01", "start": 0.2, "end": 3.8, "pre": "Xin chào ", "kw": "mọi người", "post": " nhé"},
+                    {"id": "c02", "start": 4.2, "end": 7.8, "pre": "Bấm vào ", "kw": "nút Tạo mới", "post": ""},
+                ],
+            }
+            sb_path = proj / "storyboard.json"
+            sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            res = comp.compile_project(sb_path)
+            html_txt = Path(res["index_html"]).read_text(encoding="utf-8")
+            srt_txt = Path(res["srt_file"]).read_text(encoding="utf-8")
+
+            self.assertNotIn("\u2014", html_txt)
+            self.assertIn("#F5F0E6", html_txt)
+            self.assertIn("#FDE047", html_txt)
+            self.assertIn("scale: 2.9", html_txt)  # hero layout transform
+            self.assertIn("00:00:00,200 --> 00:00:03,800", srt_txt)
+
+
 if __name__ == "__main__":
     unittest.main()

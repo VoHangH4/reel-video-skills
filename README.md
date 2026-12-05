@@ -12,13 +12,16 @@
 
 ---
 
-## 📂 DANH MỤC CÁC KỸ NĂNG (SKILLS DIRECTORY)
+## 📂 DANH MỤC CÁC KỸ NĂNG & HỒ SƠ THƯƠNG HIỆU
+
+- **Hồ sơ Hệ màu & Bộ chữ Thương hiệu Đồng nhất (Web App · Facebook · Video):** [`BRAND_KIT_VO_HANG.md`](./BRAND_KIT_VO_HANG.md) *(Hướng B: Nắng Sớm Xuyên Tán Lá · Đại Lâm Mộc)*
 
 | Thư mục | Tên Kỹ Năng | Ứng dụng thực tế | Công nghệ cốt lõi |
 | :--- | :--- | :--- | :--- |
 | [`01-pov-desk-reel/`](./01-pov-desk-reel/) | **POV Desk Reel Creator** | Quay bàn làm việc, chia sẻ mẹo Notion, dọn dẹp hệ thống số, quy trình AI kế toán | Python + FFmpeg audio denoise (`afftdn`) + Auto cut + Cozy Piano BGM |
 | [`02-daily-english-flashcard-video/`](./02-daily-english-flashcard-video/) | **Daily English Flashcard Video** | Video từ vựng tiếng Anh 9:16 mỗi ngày 20s (phục vụ mục tiêu học tiếng Anh sáng) | Remotion Engine + Edge-TTS (US/UK) + Visual Card |
 | [`03-motivational-quote-video/`](./03-motivational-quote-video/) | **Motivational Quote Video** | Video trích dẫn vĩ nhân, bài học nội tâm, câu nói truyền cảm hứng | Remotion Engine + Font Spectral tiếng Việt chuẩn + Vbee narration |
+| [`04-vohang-reel-studio/`](./04-vohang-reel-studio/) | **Võ Hằng Reel Studio (Chuẩn Mới Khuyên Dùng)** | Kể chuyện chia sẻ + Hướng dẫn công cụ trực tiếp trên máy (`9:16`), đổi cỡ mặt linh hoạt, duyệt Storyboard khung ghép `1080x1920`, nối kho Google Drive `skill-video-vohang/` | HyperFrames (HTML+GSAP) + `faster-whisper` + 3D LUT `.cube` / AI Makeup + `gdrive` Cache |
 
 ---
 
