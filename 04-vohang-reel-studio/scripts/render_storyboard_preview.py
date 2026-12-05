@@ -43,11 +43,24 @@ def render_storyboard_doc(storyboard_path: Path, artifact_dir: Path | None = Non
     embed_dir.mkdir(parents=True, exist_ok=True)
 
     embed_paths: list[str] = []
+    telegram_jpegs: list[str] = []
+    ffmpeg_bin = shutil.which("ffmpeg")
     for idx, fp in enumerate(frame_files[: len(scenes)]):
         dst = embed_dir / f"scene_{idx + 1:02d}.png"
         if fp.resolve() != dst.resolve():
             shutil.copy2(fp, dst)
         embed_paths.append(str(dst.resolve()).replace("\\", "/"))
+
+        jpg_dst = embed_dir / f"scene_{idx + 1:02d}.jpg"
+        if ffmpeg_bin:
+            subprocess.run(
+                [ffmpeg_bin, "-y", "-i", str(dst), "-q:v", "3", str(jpg_dst), "-loglevel", "error"],
+                check=False,
+            )
+        if jpg_dst.exists():
+            telegram_jpegs.append(str(jpg_dst.resolve()).replace("\\", "/"))
+        else:
+            telegram_jpegs.append(str(dst.resolve()).replace("\\", "/"))
 
     subtitles = sb.get("subtitles", [])
     meta = sb.get("meta", {})
@@ -98,7 +111,7 @@ def render_storyboard_doc(storyboard_path: Path, artifact_dir: Path | None = Non
     md_text = "\n".join(md_lines).replace("\u2014", "-") + "\n"
     out_md = (artifact_dir / f"storyboard_{project_dir.name}.md") if artifact_dir else (project_dir / "STORYBOARD_DUYET.md")
     out_md.write_text(md_text, encoding="utf-8")
-    return out_md
+    return out_md, telegram_jpegs
 
 
 def main() -> None:
@@ -108,8 +121,8 @@ def main() -> None:
     args = ap.parse_args()
 
     art = Path(args.artifact_dir).resolve() if args.artifact_dir else None
-    out = render_storyboard_doc(Path(args.storyboard).resolve(), art)
-    print(json.dumps({"storyboard_doc": str(out)}, ensure_ascii=False))
+    out, jpegs = render_storyboard_doc(Path(args.storyboard).resolve(), art)
+    print(json.dumps({"storyboard_doc": str(out), "frame_jpegs": jpegs}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

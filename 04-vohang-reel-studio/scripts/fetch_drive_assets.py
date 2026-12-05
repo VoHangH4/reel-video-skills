@@ -52,15 +52,29 @@ def ensure_cached(
     if downloader is not None:
         downloader(file_id, target)
     else:
-        gd_bin = shutil.which("gdrive") or "gdrive"
-        subprocess.run(
-            [gd_bin, "readonly", "download", file_id, "--out", str(target)],
-            check=True,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-        )
+        gd_bin = shutil.which("gdrive")
+        rclone_bin = shutil.which("rclone")
+        if gd_bin:
+            subprocess.run(
+                [gd_bin, "readonly", "download", file_id, "--out", str(target)],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+        elif rclone_bin:
+            # Cross-platform VPS fallback using rclone remote `gdrive:`
+            subprocess.run(
+                [rclone_bin, "backend", "copyid", "gdrive:", file_id, str(target)],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+        else:
+            raise RuntimeError("Neither 'gdrive' nor 'rclone' CLI was found on PATH.")
     return target
 
 

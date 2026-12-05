@@ -13,10 +13,10 @@ from pathlib import Path
 
 STUDIO_ROOT = Path(__file__).resolve().parent.parent
 BRAND_KIT_PATH = STUDIO_ROOT / "resources" / "brand_kit.json"
-MINHDO_RES = Path(r"C:\Users\Admin\.gemini\config\skills\minhdo-tutorial-video-factory\resources")
-EMBLEM_FALLBACK = Path(
-    r"D:\Antigravity\reel-video-skills\output\VIDEO-HUONG-DAN\02-go-viec-cho-nguoi-nhieu-vai\assets\brand\vohang-mexanhla-emblem.png"
-)
+STUDIO_RES = STUDIO_ROOT / "resources"
+MINHDO_RES = Path.home() / ".gemini" / "config" / "skills" / "minhdo-tutorial-video-factory" / "resources"
+EMBLEM_PRIMARY = STUDIO_RES / "brand" / "emblem.png"
+EMBLEM_FALLBACK = STUDIO_ROOT.parent / "output" / "VIDEO-HUONG-DAN" / "02-go-viec-cho-nguoi-nhieu-vai" / "assets" / "brand" / "vohang-mexanhla-emblem.png"
 
 CURSOR_SVG = (
     '<svg viewBox="0 0 36 36" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">'
@@ -316,12 +316,16 @@ def compile_project(storyboard_path: Path) -> dict:
     for sub in ("fonts", "js", "sfx", "video", "audio", "screens", "brand"):
         (build_dir / "assets" / sub).mkdir(parents=True, exist_ok=True)
 
-    # Bundle offline fonts, GSAP, SFX, emblem
-    if (MINHDO_RES / "fonts").exists():
-        for f in (MINHDO_RES / "fonts").iterdir():
-            if f.is_file():
-                copy_if_needed(f, build_dir / "assets" / "fonts" / f.name)
-    copy_if_needed(MINHDO_RES / "js" / "gsap.min.js", build_dir / "assets" / "js" / "gsap.min.js")
+    # Bundle offline fonts, GSAP, SFX, emblem (self-contained in STUDIO_RES first, MINHDO_RES fallback)
+    for font_dir in (STUDIO_RES / "fonts", MINHDO_RES / "fonts"):
+        if font_dir.exists():
+            for f in font_dir.iterdir():
+                if f.is_file():
+                    copy_if_needed(f, build_dir / "assets" / "fonts" / f.name)
+    for gsap_cand in (STUDIO_RES / "js" / "gsap.min.js", MINHDO_RES / "js" / "gsap.min.js"):
+        if gsap_cand.exists():
+            copy_if_needed(gsap_cand, build_dir / "assets" / "js" / "gsap.min.js")
+            break
 
     sfx_cat = {}
     sfx_cat_path = MINHDO_RES / "sfx" / "sfx_catalog.json"
@@ -330,8 +334,10 @@ def compile_project(storyboard_path: Path) -> dict:
         for item in sfx_cat.values():
             copy_if_needed(MINHDO_RES / "sfx" / item["file"], build_dir / "assets" / "sfx" / item["file"])
 
-    if EMBLEM_FALLBACK.exists():
-        copy_if_needed(EMBLEM_FALLBACK, build_dir / "assets" / "brand" / "emblem.png")
+    for emb_cand in (EMBLEM_PRIMARY, EMBLEM_FALLBACK):
+        if emb_cand.exists():
+            copy_if_needed(emb_cand, build_dir / "assets" / "brand" / "emblem.png")
+            break
 
     # Copy processed speaker video & voice
     aroll_src = project_dir / "media" / "aroll_processed.mp4"
