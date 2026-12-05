@@ -83,24 +83,6 @@ Hệ thống dựng video dọc `9:16` (`1080x1920`, `30 fps`, H.264 + AAC `48 k
 
 ---
 
-## Khi Chạy Qua Telebot / Telegram (`@vohang_telegravity_bot` & `@vohang_cloud_bot`)
-
-Khi người dùng nhắn tin qua cổng Telegram (`TeleGravity` - nhận biết qua workspace `Personal_Assistant` hoặc tệp đính kèm trong `inbox/`):
-1. **Tiếp nhận đầu vào linh hoạt 3 nguồn:**
-   - **Nguồn 1 (Đính kèm trực tiếp trong chat Telegram):** Lấy ngay video/file trong thư mục `inbox/` vừa gửi kèm tin nhắn.
-   - **Nguồn 2 (Kho Drive mới):** Kiểm tra `skill-video-vohang/01_Video_Tho/` (qua `gdrive readonly ls 1lydHBI9vGcUnGuaOIl7-nsMK2ws8Duki` trên PC hoặc `rclone lsjson gdrive:skill-video-vohang/01_Video_Tho` trên VPS).
-   - **Nguồn 3 (Dự phòng Drive TeleGravity khi chỉ đọc):** Nếu người dùng báo vừa tải lên Drive mà `01_Video_Tho/` trống, tự động kiểm tra tiếp `gdrive:TeleGravity/Video_Tho` (chỉ đọc tải về xử lý, tuyệt đối không sửa/xóa cấu trúc `TeleGravity/`).
-2. **Gửi Cổng duyệt Storyboard `9:16` trực tiếp về màn hình điện thoại Telegram:**
-   - Vì trên điện thoại không có khung Artifact bên cạnh như App máy tính, sau khi chạy `render_storyboard_preview.py`, hãy liệt kê tóm tắt từng cảnh (cỡ mặt `speaker_layout` + phụ đề in đậm từ khóa vàng) trong nội dung tin nhắn, **và gắn thẻ `[[SEND_FILE:/đường/dẫn/tuyệt/đối/scene_01.jpg]]`** (tối đa 6-8 ảnh `.jpg` từ `frame_jpegs`) ở các dòng cuối cùng của câu trả lời để Bot bắn thẳng ảnh chụp nguyên khung `9:16` vào khung chat Telegram cho Võ Hằng xem duyệt.
-3. **Trên VPS Linux (`@vohang_cloud_bot`):**
-   - Thư mục gốc Skill đặt tại `~/Projects/reel-video-skills/04-vohang-reel-studio`.
-   - Mặc định dùng bộ lọc `01_Moc_Sang_Am_Nhanh` (`.cube` LUT bằng FFmpeg ~3s) để tối ưu CPU/RAM của VPS, và khi gọi `npx hyperframes render` thêm cờ `--concurrency 2` để tránh tràn RAM trên máy chủ nhỏ.
-   - Với video hướng dẫn công cụ gửi vào VPS: ưu tiên ghép file video người dùng tự quay màn hình thô (`screen_video`); nếu cần máy tự mở trình duyệt cá nhân đã đăng nhập sẵn trên PC ở nhà thì nhắc người dùng nhắn sang `@vohang_telegravity_bot` (Bot Máy Nhà).
-4. **Bàn giao Video MP4 về Telegram:**
-   - Sau khi Võ Hằng nhắn duyệt và kết xuất xong MP4: nếu dung lượng file `< 48 MB`, gắn thẻ `[[SEND_FILE:/đường/dẫn/tuyệt/đối/CHOT-<Ten-Video>.mp4]]` và `[[SEND_FILE:/đường/dẫn/tuyệt/đối/phu-de.srt]]` ở cuối tin nhắn để gửi thẳng video chốt về điện thoại, đồng thời hỏi xem có cần sao lưu thêm lên `skill-video-vohang/02_Video_Thanh_Pham/` không (nếu file `>= 48 MB` thì tự tải lên `skill-video-vohang/02_Video_Thanh_Pham/` và gửi link Drive).
-
----
-
 ## Khi Võ Hằng Bổ Sung Thêm Filter / Nhạc / Icon / B-roll Mới Vào Kho Drive
 Mỗi khi Võ Hằng thả thêm file cá nhân mới vào `skill-video-vohang/03_Kho_Nguyen_Lieu/` (ví dụ thêm file `.cube` mới vào `00_Filter_Lam_Dep/` hoặc clip quay bàn làm việc vào `00_Broll_Ca_Nhan/`), chỉ cần chạy lệnh quét cập nhật lại mục lục:
 
