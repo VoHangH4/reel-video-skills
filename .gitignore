@@ -11,9 +11,12 @@ env/
 # Video/Audio temporary render files
 *.mp4
 *.m4a
+*.wav
 temp*/
 output/
+_drive_cache/
 *.log
+!CHANGES.log
 
 # OS files
 .DS_Store
