@@ -41,8 +41,16 @@ def esc(val: str) -> str:
 
 def copy_if_needed(src: Path, dst: Path) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
-    if src.exists() and not dst.exists():
-        shutil.copy2(src, dst)
+    if not src.exists():
+        return
+    if dst.exists():
+        try:
+            if dst.stat().st_size == src.stat().st_size:
+                return
+            dst.unlink()
+        except OSError:
+            return
+    shutil.copy2(src, dst)
 
 
 def fmt_srt_time(seconds: float) -> str:
@@ -196,10 +204,83 @@ def render_scene_html(idx: int, sc: dict, build_dir: Path, project_dir: Path) ->
                 <div class="recap-grid">
 {chr(10).join(cards_h)}
                 </div>
-                <div class="recap-cta"><span>VÕ HẰNG · MẸ XANH LÁ</span><span class="hl">Gỡ việc cho người nhiều vai · #vohangmexanhla</span></div>
+                <div class="recap-cta"><span>VÕ HẰNG · MẸ XANH LÁ</span><span class="hl">#vohangmexanhla</span></div>
               </div>
             </div>
           </div>"""
+
+    elif vtype == "brand_signature_outro":
+        brand_caps = esc(vp.get("brand_caps", "VÕ HẰNG · MẸ XANH LÁ"))
+        btn_before = esc(vp.get("btn_before", "LƯU VIDEO"))
+        btn_after = esc(vp.get("btn_after", "ĐÃ LƯU ✓"))
+        header_block = ""
+        wm_rows = []
+        for r_i in range(5):
+            mid_cls = " is-mid" if r_i == 2 else ""
+            wm_rows.append(f'            <div class="sig-wm-row{mid_cls}">VÕ HẰNG &nbsp; MẸ XANH LÁ &nbsp; VÕ HẰNG</div>')
+        wm_html = "\n".join(wm_rows)
+        body_block = f"""
+          <div class="sig-stage">
+            <div id="{p}-wm" class="sig-wm-bg">
+{wm_html}
+            </div>
+            <div id="{p}-pill" class="sig-pill">
+              <div class="sig-pill-inner">
+                <div id="{p}-name" class="sig-name">{brand_caps}</div>
+                <div id="{p}-line" class="sig-line"></div>
+                <div id="{p}-actions" class="sig-actions">
+                  <div class="sig-btn-wrap">
+                    <span id="{p}-btn-a" class="sig-btn">{btn_before}</span>
+                    <span id="{p}-btn-b" class="sig-btn is-saved">{btn_after}</span>
+                  </div>
+                  <svg id="{p}-ico-like" class="sig-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h2c.55 0 1-.45 1-1v-9c0-.55-.45-1-1-1H2v11zm19.83-7.12c.11-.25.17-.52.17-.8V11c0-1.1-.9-2-2-2h-5.5l.92-4.65c.05-.22.02-.46-.08-.66-.23-.45-.52-.86-.88-1.22L14 2 7.59 8.41C7.21 8.79 7 9.3 7 9.83v7.84C7 18.95 8.05 20 9.34 20h8.11c.7 0 1.36-.37 1.72-.97l2.66-6.15z"/></svg>
+                  <svg id="{p}-ico-bell" class="sig-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                </div>
+              </div>
+            </div>
+            <div id="{p}-logo-wrap" class="sig-logo-wrap">
+              <svg class="sig-ring-svg" viewBox="0 0 380 380">
+                <circle id="{p}-ring" cx="190" cy="190" r="178" fill="none" stroke="#1B4332" stroke-width="5" stroke-dasharray="1120" stroke-dashoffset="1120" stroke-linecap="round"/>
+                <circle id="{p}-ring2" cx="190" cy="190" r="168" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-dasharray="18 14" opacity="0.75"/>
+              </svg>
+              <div class="sig-avatar">
+                <img src="assets/brand/emblem.png" alt="Võ Hằng · Mẹ Xanh Lá" />
+              </div>
+            </div>
+            <div id="{p}-sig-cur" class="ui-cursor">{CURSOR_SVG}</div>
+          </div>"""
+
+        t0 = s_start
+        js_lines.extend([
+            f'      tl.set("#{p}-pill", {{ opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }}, 0);',
+            f'      tl.set("#{p}-line", {{ scaleX: 0, transformOrigin: "0% 50%" }}, 0);',
+            f'      tl.set("#{p}-name", {{ clipPath: "inset(0 100% 0 0)" }}, 0);',
+            f'      tl.set("#{p}-actions", {{ opacity: 0, y: 8 }}, 0);',
+            f'      tl.set("#{p}-btn-b", {{ opacity: 0 }}, 0);',
+            f'      tl.set("#{p}-sig-cur", {{ opacity: 0, x: 420, y: 1080 }}, 0);',
+            f'      tl.fromTo("#{p}-wm", {{ opacity: 0, scale: 1.04 }}, {{ opacity: 1, scale: 1, duration: 0.55, ease: "power2.out" }}, {round(t0 + 0.05, 3)});',
+            f'      tl.fromTo("#{p}-logo-wrap", {{ opacity: 0, scale: 1.32, rotation: -180, x: 0 }}, {{ opacity: 1, scale: 1, rotation: 0, x: 0, duration: 1.15, ease: "power3.out" }}, {round(t0 + 0.08, 3)});',
+            f'      tl.to("#{p}-ring", {{ strokeDashoffset: 0, duration: 1.15, ease: "power2.inOut" }}, {round(t0 + 0.12, 3)});',
+            f'      tl.fromTo("#{p}-ring2", {{ rotation: -90, transformOrigin: "50% 50%" }}, {{ rotation: 90, duration: 2.2, ease: "power1.out" }}, {round(t0 + 0.08, 3)});',
+            f'      tl.to("#{p}-wm", {{ opacity: 0, duration: 0.45, ease: "power2.in" }}, {round(t0 + 1.65, 3)});',
+            f'      tl.to("#{p}-logo-wrap", {{ scale: 0.68, x: -288, duration: 0.68, ease: "power3.inOut" }}, {round(t0 + 1.75, 3)});',
+            f'      tl.to("#{p}-pill", {{ opacity: 1, scaleX: 1, duration: 0.56, ease: "power3.out" }}, {round(t0 + 2.15, 3)});',
+            f'      tl.to("#{p}-line", {{ scaleX: 1, duration: 0.52, ease: "power2.out" }}, {round(t0 + 2.50, 3)});',
+            f'      tl.to("#{p}-name", {{ clipPath: "inset(0 0% 0 0)", duration: 0.72, ease: "power2.inOut" }}, {round(t0 + 2.58, 3)});',
+            f'      tl.to("#{p}-actions", {{ opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }}, {round(t0 + 3.12, 3)});',
+            f'      tl.to("#{p}-sig-cur", {{ opacity: 1, x: 507, y: 882, duration: 0.58, ease: "power3.out" }}, {round(t0 + 3.70, 3)});',
+            f'      tl.to("#{p}-sig-cur", {{ scale: 0.82, duration: 0.09 }}, {round(t0 + 4.38, 3)});',
+            f'      tl.to("#{p}-btn-b", {{ opacity: 1, duration: 0.16 }}, {round(t0 + 4.42, 3)});',
+            f'      tl.to("#{p}-sig-cur", {{ scale: 1.0, duration: 0.14, ease: "back.out(2)" }}, {round(t0 + 4.48, 3)});',
+            f'      tl.to("#{p}-sig-cur", {{ x: 696, y: 882, duration: 0.52, ease: "power2.inOut" }}, {round(t0 + 4.82, 3)});',
+            f'      tl.to("#{p}-sig-cur", {{ scale: 0.84, duration: 0.08 }}, {round(t0 + 5.40, 3)});',
+            f'      tl.to("#{p}-sig-cur", {{ scale: 1.0, duration: 0.12 }}, {round(t0 + 5.50, 3)});',
+            f'      tl.to("#{p}-ico-bell", {{ rotation: -18, transformOrigin: "50% 15%", duration: 0.12 }}, {round(t0 + 5.44, 3)});',
+            f'      tl.to("#{p}-ico-bell", {{ rotation: 16, duration: 0.14 }}, {round(t0 + 5.56, 3)});',
+            f'      tl.to("#{p}-ico-bell", {{ rotation: 0, duration: 0.16 }}, {round(t0 + 5.70, 3)});',
+            f'      tl.to("#{p}-ico-bell", {{ color: "#FDE047", duration: 0.2 }}, {round(t0 + 5.46, 3)});',
+            f'      tl.to("#{p}-sig-cur", {{ opacity: 0, y: 950, duration: 0.35 }}, {round(t0 + 6.10, 3)});',
+        ])
 
     else:
         # Default: `screen_spotlight` / `live_prompt_typing` (real captured browser screen or video + zoom + hl-box + callout + cursor!)
@@ -226,6 +307,7 @@ def render_scene_html(idx: int, sc: dict, build_dir: Path, project_dir: Path) ->
 
         hl_tag = ""
         hl = vp.get("highlight_box")
+        ahl = vp.get("after_highlight_box")
         if hl:
             w_cls = " is-warn" if hl.get("style") == "warn" else ""
             hl_tag = (
@@ -235,9 +317,16 @@ def render_scene_html(idx: int, sc: dict, build_dir: Path, project_dir: Path) ->
             at_hl = round(s_start + float(hl.get("at_sec", 0.45)), 3)
             js_lines.append(f'      tl.set("#{p}-hl", {{ opacity: 0 }}, 0);')
             js_lines.append(f'      tl.to("#{p}-hl", {{ opacity: 1, duration: 0.25 }}, {at_hl});')
+        if ahl:
+            hl_tag += (
+                f'<div id="{p}-hl2" class="hl-box" '
+                f'style="left:{ahl.get("left", 180)}px; top:{ahl.get("top", 220)}px; width:{ahl.get("width", 300)}px; height:{ahl.get("height", 64)}px;"></div>'
+            )
+            js_lines.append(f'      tl.set("#{p}-hl2", {{ opacity: 0 }}, 0);')
 
         cur_tags = ""
         cur = vp.get("cursor")
+        acur = vp.get("after_cursor")
         if cur:
             tx = int(cur.get("to_x", 420))
             ty = int(cur.get("to_y", 420))
@@ -245,19 +334,40 @@ def render_scene_html(idx: int, sc: dict, build_dir: Path, project_dir: Path) ->
             fy = int(cur.get("from_y", max(120, ty - 120)))
             at_c = round(s_start + float(cur.get("at_sec", 0.35)), 3)
             clk_t = round(at_c + 0.55, 3)
+            rip2_html = (
+                f'<div id="{p}-rip2" class="ui-ripple" style="left:{int(acur["to_x"])}px; top:{int(acur["to_y"])}px;"></div>'
+                if acur
+                else ""
+            )
             cur_tags = (
                 f'<div id="{p}-rip" class="ui-ripple" style="left:{tx}px; top:{ty}px;"></div>'
+                f'{rip2_html}'
                 f'<div id="{p}-cur" class="ui-cursor">{CURSOR_SVG}</div>'
             )
             js_lines.append(f'      tl.set("#{p}-rip", {{ opacity: 0, scale: 0.3 }}, 0);')
+            if acur:
+                js_lines.append(f'      tl.set("#{p}-rip2", {{ opacity: 0, scale: 0.3 }}, 0);')
             js_lines.append(f'      tl.fromTo("#{p}-cur", {{ x: {fx}, y: {fy}, scale: 1 }}, {{ x: {tx}, y: {ty}, duration: 0.52, ease: "power3.inOut" }}, {at_c});')
             if cur.get("click", True):
                 js_lines.append(f'      tl.to("#{p}-cur", {{ scale: 0.82, duration: 0.08 }}, {clk_t});')
                 js_lines.append(f'      tl.to("#{p}-cur", {{ scale: 1.0, duration: 0.12, ease: "back.out(2)" }}, {round(clk_t + 0.09, 3)});')
                 js_lines.append(f'      tl.fromTo("#{p}-rip", {{ opacity: 0.95, scale: 0.3 }}, {{ opacity: 0, scale: 1.7, duration: 0.45, ease: "power2.out", immediateRender: false }}, {clk_t});')
                 if after_tag:
+                    swap_t = round(clk_t + 0.22, 3)
                     js_lines.append(f'      tl.set("#{p}-after", {{ opacity: 0 }}, 0);')
-                    js_lines.append(f'      tl.to("#{p}-after", {{ opacity: 1, duration: 0.32 }}, {round(clk_t + 0.22, 3)});')
+                    js_lines.append(f'      tl.to("#{p}-after", {{ opacity: 1, duration: 0.32 }}, {swap_t});')
+                    if hl and ahl:
+                        js_lines.append(f'      tl.to("#{p}-hl", {{ opacity: 0, duration: 0.2 }}, {swap_t});')
+                    if ahl:
+                        js_lines.append(f'      tl.to("#{p}-hl2", {{ opacity: 1, duration: 0.28 }}, {round(swap_t + 0.25, 3)});')
+                    if acur:
+                        atx = int(acur["to_x"])
+                        aty = int(acur["to_y"])
+                        aclk_t = round(swap_t + 1.15, 3)
+                        js_lines.append(f'      tl.to("#{p}-cur", {{ x: {atx}, y: {aty}, duration: 0.65, ease: "power3.inOut" }}, {round(swap_t + 0.45, 3)});')
+                        js_lines.append(f'      tl.to("#{p}-cur", {{ scale: 0.82, duration: 0.08 }}, {aclk_t});')
+                        js_lines.append(f'      tl.to("#{p}-cur", {{ scale: 1.0, duration: 0.12, ease: "back.out(2)" }}, {round(aclk_t + 0.09, 3)});')
+                        js_lines.append(f'      tl.fromTo("#{p}-rip2", {{ opacity: 0.95, scale: 0.3 }}, {{ opacity: 0, scale: 1.7, duration: 0.45, ease: "power2.out", immediateRender: false }}, {aclk_t});')
 
         zm = vp.get("zoom")
         if zm:
@@ -334,7 +444,7 @@ def compile_project(storyboard_path: Path) -> dict:
         for item in sfx_cat.values():
             copy_if_needed(MINHDO_RES / "sfx" / item["file"], build_dir / "assets" / "sfx" / item["file"])
 
-    for emb_cand in (EMBLEM_PRIMARY, EMBLEM_FALLBACK):
+    for emb_cand in (STUDIO_RES / "brand" / "vohang-logo-circle.png", EMBLEM_PRIMARY, EMBLEM_FALLBACK):
         if emb_cand.exists():
             copy_if_needed(emb_cand, build_dir / "assets" / "brand" / "emblem.png")
             break
@@ -343,13 +453,14 @@ def compile_project(storyboard_path: Path) -> dict:
     aroll_src = project_dir / "media" / "aroll_processed.mp4"
     voice_src = project_dir / "media" / "voice_clean.wav"
     bgm_src = project_dir / "media" / "bgm.wav"
-    if aroll_src.exists():
-        shutil.copy2(aroll_src, build_dir / "assets" / "video" / "aroll.mp4")
+    has_aroll = aroll_src.exists()
+    if has_aroll:
+        copy_if_needed(aroll_src, build_dir / "assets" / "video" / "aroll.mp4")
     if voice_src.exists():
-        shutil.copy2(voice_src, build_dir / "assets" / "audio" / "voice_clean.wav")
+        copy_if_needed(voice_src, build_dir / "assets" / "audio" / "voice_clean.wav")
     has_bgm = bgm_src.exists()
     if has_bgm:
-        shutil.copy2(bgm_src, build_dir / "assets" / "audio" / "bgm.wav")
+        copy_if_needed(bgm_src, build_dir / "assets" / "audio" / "bgm.wav")
 
     scenes = sb.get("scenes", [])
     dur = float(sb["meta"].get("total_duration") or (scenes[-1]["end"] if scenes else 10.0))
@@ -367,37 +478,42 @@ def compile_project(storyboard_path: Path) -> dict:
         scene_blocks.append(sec_h)
         all_js_lines.extend(sc_js)
 
-        lay_key = sc.get("speaker_layout", "pip_left")
+        lay_key = sc.get("speaker_layout", "pip_left") if has_aroll else "hidden"
         tf = SPEAKER_TRANSFORMS.get(lay_key, SPEAKER_TRANSFORMS["pip_left"])
         st_time = float(sc["start"])
-        if idx == 1:
+        if has_aroll:
+            if idx == 1:
+                all_js_lines.append(
+                    f'      tl.set("#vid-stage", {{ x: {tf["x"]}, y: {tf["y"]}, scale: {tf["scale"]}, opacity: {tf["opacity"]}, transformOrigin: "0% 0%" }}, 0);'
+                )
+            else:
+                all_js_lines.append(
+                    f'      tl.to("#vid-stage", {{ x: {tf["x"]}, y: {tf["y"]}, scale: {tf["scale"]}, opacity: {tf["opacity"]}, duration: 0.52, ease: "power3.inOut" }}, {max(0.0, round(st_time - 0.12, 3))});'
+                )
+
+        # HUD clip (omit HUD on brand_signature_outro so the signature card sits on a pure minimalist canvas)
+        if sc.get("visual_type") == "brand_signature_outro":
             all_js_lines.append(
-                f'      tl.set("#vid-stage", {{ x: {tf["x"]}, y: {tf["y"]}, scale: {tf["scale"]}, opacity: {tf["opacity"]}, transformOrigin: "0% 0%" }}, 0);'
+                f'      tl.to("#vh-top-brand", {{ opacity: 0, duration: 0.25 }}, {max(0.0, round(st_time - 0.1, 3))});'
             )
         else:
-            all_js_lines.append(
-                f'      tl.to("#vid-stage", {{ x: {tf["x"]}, y: {tf["y"]}, scale: {tf["scale"]}, opacity: {tf["opacity"]}, duration: 0.52, ease: "power3.inOut" }}, {max(0.0, round(st_time - 0.12, 3))});'
+            s_idx = int(sc.get("step_index", 0))
+            dots = []
+            for n in range(1, total_steps + 1):
+                cls = "step-dot"
+                if sc.get("visual_type") == "outro_recap" or s_idx > n:
+                    cls += " is-done"
+                elif s_idx == n:
+                    cls += " is-active"
+                dots.append(f'<span class="{cls}">{n}</span>')
+            s_dur = round(float(sc["end"]) - st_time, 3)
+            hud_clips.append(
+                f'      <div id="hud-{idx}" class="clip hud-clip" data-start="{st_time}" data-duration="{s_dur}" data-track-index="2">\n'
+                f'        <div class="hud-bar">\n'
+                f'          <div class="hud-steps"><span class="hud-step-lbl">{esc(sc.get("step_badge", ""))}</span>{"".join(dots)}</div>\n'
+                f'        </div>\n'
+                f'      </div>'
             )
-
-        # HUD clip
-        s_idx = int(sc.get("step_index", 0))
-        dots = []
-        for n in range(1, total_steps + 1):
-            cls = "step-dot"
-            if sc.get("visual_type") == "outro_recap" or s_idx > n:
-                cls += " is-done"
-            elif s_idx == n:
-                cls += " is-active"
-            dots.append(f'<span class="{cls}">{n}</span>')
-        s_dur = round(float(sc["end"]) - st_time, 3)
-        hud_clips.append(
-            f'      <div id="hud-{idx}" class="clip hud-clip" data-start="{st_time}" data-duration="{s_dur}" data-track-index="2">\n'
-            f'        <div class="hud-bar">\n'
-            f'          <div class="brand-chip"><img src="assets/brand/emblem.png" alt="Logo" /><span>VÕ HẰNG · MẸ XANH LÁ</span></div>\n'
-            f'          <div class="hud-steps"><span class="hud-step-lbl">{esc(sc.get("step_badge", ""))}</span>{"".join(dots)}</div>\n'
-            f'        </div>\n'
-            f'      </div>'
-        )
 
         for ev in sc.get("sfx", []) or []:
             sname = str(ev.get("sound", "")).strip()
@@ -415,12 +531,18 @@ def compile_project(storyboard_path: Path) -> dict:
         cid = c.get("id") or f"c{ci:02d}"
         # Check active scene speaker_layout at cue midpoint
         mid_t = 0.5 * (cs + ce)
-        active_lay = "pip_left"
-        for sc in scenes:
-            if float(sc["start"]) <= mid_t <= float(sc["end"]):
-                active_lay = sc.get("speaker_layout", "pip_left")
-                break
-        sub_cls = "sub-host is-pip" if active_lay == "pip_left" else "sub-host is-center"
+        active_lay = "pip_left" if has_aroll else "faceless"
+        if has_aroll:
+            for sc in scenes:
+                if float(sc["start"]) <= mid_t <= float(sc["end"]):
+                    active_lay = sc.get("speaker_layout", "pip_left")
+                    break
+        if active_lay == "faceless":
+            sub_cls = "sub-host is-faceless"
+        elif active_lay == "pip_left":
+            sub_cls = "sub-host is-pip"
+        else:
+            sub_cls = "sub-host is-center"
         pre_h = f'<span>{esc(c.get("pre", ""))}</span>' if c.get("pre") else ""
         kw_h = f'<span class="sub-kw">{esc(c.get("kw", ""))}</span>' if c.get("kw") else ""
         post_h = f'<span>{esc(c.get("post", ""))}</span>' if c.get("post") else ""
@@ -448,6 +570,15 @@ def compile_project(storyboard_path: Path) -> dict:
             f'      <audio id="sfx-{si}" src="assets/sfx/{sfx_cat[sname]["file"]}" data-start="{at_s}" data-duration="{sdur}" data-track-index="{lane}" data-volume="{vol}"></audio>'
         )
 
+    vid_stage_html = (
+        f'      <div id="vid-stage" data-layout-allow-overflow>\n'
+        f'        <video id="aroll-vid" class="clip" src="assets/video/aroll.mp4" data-start="0" data-duration="{dur}" data-track-index="0" muted playsinline></video>\n'
+        f'        <div class="pip-badge"><span class="pip-dot"></span><span>Võ Hằng</span></div>\n'
+        f'      </div>'
+        if has_aroll
+        else ""
+    )
+    root_cls_attr = "" if has_aroll else ' class="is-faceless"'
     bgm_tag = (
         f'      <audio id="aud-bgm" src="assets/audio/bgm.wav" data-start="0" data-duration="{dur}" data-track-index="5" data-volume="0.18"></audio>'
         if has_bgm
@@ -501,15 +632,36 @@ def compile_project(storyboard_path: Path) -> dict:
       .clip {{ position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }}
 
       .hud-clip {{ z-index: 40; }}
-      .hud-bar {{ position: absolute; top: 50px; left: 48px; right: 48px; display: flex; align-items: center; justify-content: space-between; }}
-      .brand-chip {{ display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; background: var(--card); border: 2px solid rgba(27,67,50,0.24); box-shadow: 0 6px 16px rgba(27,67,50,0.07); }}
-      .brand-chip img {{ width: 26px; height: 26px; border-radius: 6px; display: block; }}
-      .brand-chip span {{ font-size: 18px; font-weight: 800; color: var(--forest); letter-spacing: 0.03em; }}
+      .hud-bar {{ position: absolute; top: 50px; left: 48px; right: 48px; display: flex; align-items: center; justify-content: flex-end; }}
       .hud-steps {{ display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--card); border: 2px solid rgba(27,67,50,0.20); }}
       .hud-step-lbl {{ font-size: 16px; font-weight: 800; color: var(--forest); padding-right: 4px; }}
       .step-dot {{ width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; background: #E2E8F0; color: #64748B; }}
       .step-dot.is-active {{ background: var(--sun); color: #143324; border: 2px solid var(--sun-border); }}
       .step-dot.is-done {{ background: var(--sprout); color: #FFFFFF; }}
+
+      /* Single Top-Left Brand Mark (1 circular logo only; periodically slides out brand name, 0 slogan) */
+      #vh-top-brand {{
+        position: absolute; top: 44px; left: 48px; z-index: 48;
+        display: flex; align-items: center; pointer-events: none;
+      }}
+      #vh-top-logo {{
+        width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
+        border: 2.5px solid var(--forest); outline: 2.5px solid var(--card);
+        background: var(--card); box-shadow: 0 8px 20px rgba(27,67,50,0.16);
+        z-index: 2; flex-shrink: 0;
+      }}
+      #vh-top-logo img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+      #vh-top-pill {{
+        margin-left: -18px; padding: 8px 22px 8px 28px;
+        border-radius: 0 999px 999px 0;
+        background: var(--card); border: 2px solid rgba(27,67,50,0.26);
+        box-shadow: 0 8px 20px rgba(27,67,50,0.10);
+        transform-origin: 0% 50%; z-index: 1; opacity: 0;
+      }}
+      #vh-top-name {{
+        font-size: 19px; font-weight: 800; color: var(--forest);
+        letter-spacing: 0.02em; white-space: nowrap; display: block; opacity: 0;
+      }}
 
       .sec-header {{ position: absolute; top: 130px; left: 48px; right: 48px; text-align: center; }}
       .h-sans {{ font-size: 45px; font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 8px; }}
@@ -578,6 +730,64 @@ def compile_project(storyboard_path: Path) -> dict:
       .recap-cta {{ padding: 15px 24px; border-radius: 16px; background: var(--forest); color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; font-size: 19px; font-weight: 700; }}
       .recap-cta span.hl {{ color: var(--sun); font-family: "Mali", sans-serif; font-size: 22px; }}
 
+      /* Signature Outro Animation (inspired by Võ Hằng YouTube Intro: Spinning Logo -> Pill Slide -> Name Signature) */
+      .sig-stage {{ position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }}
+      .sig-wm-bg {{
+        position: absolute; top: 530px; left: -80px; right: -80px;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+        pointer-events: none; opacity: 0;
+      }}
+      .sig-wm-row {{
+        font-size: 86px; font-weight: 800; letter-spacing: 0.08em; white-space: nowrap;
+        color: transparent; -webkit-text-stroke: 2px rgba(27, 67, 50, 0.085); line-height: 1.05;
+      }}
+      .sig-wm-row.is-mid {{
+        color: rgba(27, 67, 50, 0.16); -webkit-text-stroke: 0px;
+      }}
+      .sig-logo-wrap {{
+        position: absolute; left: 350px; top: 650px; width: 380px; height: 380px;
+        display: flex; align-items: center; justify-content: center; z-index: 12;
+      }}
+      .sig-ring-svg {{ position: absolute; inset: 0; width: 380px; height: 380px; }}
+      .sig-avatar {{
+        width: 332px; height: 332px; border-radius: 50%; overflow: hidden;
+        background: var(--card); border: 5px solid var(--card);
+        box-shadow: 0 22px 50px rgba(19, 34, 28, 0.20);
+      }}
+      .sig-avatar img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+      .sig-pill {{
+        position: absolute; left: 262px; top: 748px; width: 716px; height: 184px;
+        border-radius: 26px; background: #263E31;
+        border: 3px solid #1B4332;
+        box-shadow: 0 24px 54px rgba(19, 34, 28, 0.20);
+        display: flex; align-items: center; z-index: 8;
+      }}
+      .sig-pill-inner {{
+        width: 100%; padding: 18px 36px 18px 156px;
+        display: flex; flex-direction: column; justify-content: center; gap: 14px;
+      }}
+      .sig-name {{
+        font-size: 34px; font-weight: 800; color: #FCFBF7;
+        letter-spacing: 0.05em; white-space: nowrap; line-height: 1.18;
+      }}
+      .sig-line {{
+        width: 100%; height: 2.5px; background: rgba(253, 224, 71, 0.72); border-radius: 2px;
+      }}
+      .sig-actions {{
+        display: flex; align-items: center; gap: 26px; padding-top: 4px; color: #EDE6D6;
+      }}
+      .sig-btn-wrap {{ position: relative; width: 178px; height: 42px; }}
+      .sig-btn {{
+        position: absolute; inset: 0; border-radius: 999px;
+        background: #FCFBF7; color: #13221C;
+        font-size: 17px; font-weight: 800; letter-spacing: 0.05em;
+        display: flex; align-items: center; justify-content: center;
+      }}
+      .sig-btn.is-saved {{
+        background: var(--sun); color: #13221C; border: 2px solid var(--sun-border);
+      }}
+      .sig-ico {{ width: 28px; height: 28px; color: #FCFBF7; flex-shrink: 0; }}
+
       /* Base Speaker Stage (pip_left base; morphs cleanly via transform x/y/scale/opacity) */
       #vid-stage {{
         position: absolute; left: 48px; top: 1388px; width: 248px; height: 326px;
@@ -592,17 +802,15 @@ def compile_project(storyboard_path: Path) -> dict:
       .sub-host {{ z-index: 46; }}
       .sub-host.is-pip .sub-pill {{ left: 318px; top: 1478px; max-width: 626px; }}
       .sub-host.is-center .sub-pill {{ left: 50%; transform: translateX(-50%); top: 1640px; max-width: 880px; text-align: center; }}
+      .sub-host.is-faceless .sub-pill {{ left: 54px; right: 54px; top: 1506px; max-width: 972px; text-align: center; }}
+      #root.is-faceless .browser-stage {{ height: 1126px; }}
+      #root.is-faceless .sc-viewport, #root.is-faceless .camera-rig {{ height: 1030px; }}
       .sub-pill {{ position: absolute; padding: 16px 26px; border-radius: 24px; background: #12261E; border: 2.5px solid rgba(253,224,71,0.78); color: #FFFFFF; font-size: 30px; font-weight: 700; line-height: 1.34; box-shadow: 0 14px 30px rgba(15,30,38,0.24); }}
       .sub-kw {{ color: var(--sun); background: rgba(253,224,71,0.16); padding: 1px 10px; border-radius: 9px; font-weight: 800; }}
-
-      .footer-card {{ position: absolute; left: 48px; right: 48px; bottom: 46px; height: 84px; border-radius: 22px; background: rgba(252,251,247,0.88); border: 1.8px dashed rgba(27,67,50,0.22); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; z-index: 30; }}
-      .fc-left {{ display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: var(--forest); }}
-      .fc-left img {{ width: 24px; height: 24px; border-radius: 6px; }}
-      .fc-right {{ font-family: "Mali", sans-serif; font-size: 23px; font-weight: 700; color: var(--sprout-dark); }}
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="1080" data-height="1920">
+    <div id="root"{root_cls_attr} data-composition-id="main" data-start="0" data-duration="{dur}" data-width="1080" data-height="1920">
       <div class="bg-canvas" data-layout-ignore>
         <div class="bg-grid"></div>
         <svg class="bg-leaf" viewBox="0 0 600 600">
@@ -611,17 +819,14 @@ def compile_project(storyboard_path: Path) -> dict:
         </svg>
       </div>
       <div class="progress-track" data-layout-ignore><div id="prog-bar" class="progress-fill"></div></div>
-      <div class="footer-card" data-layout-ignore>
-        <div class="fc-left"><img src="assets/brand/emblem.png" alt="Logo" /><span>VÕ HẰNG · MẸ XANH LÁ</span></div>
-        <span class="fc-right">Gỡ việc cho người nhiều vai · #vohangmexanhla</span>
+      <div id="vh-top-brand" data-layout-ignore>
+        <div id="vh-top-logo"><img src="assets/brand/emblem.png" alt="Võ Hằng · Mẹ Xanh Lá" /></div>
+        <div id="vh-top-pill"><span id="vh-top-name">Võ Hằng · Mẹ Xanh Lá</span></div>
       </div>
 
 {chr(10).join(hud_clips)}
 
-      <div id="vid-stage" data-layout-allow-overflow>
-        <video id="aroll-vid" class="clip" src="assets/video/aroll.mp4" data-start="0" data-duration="{dur}" data-track-index="0" muted playsinline></video>
-        <div class="pip-badge"><span class="pip-dot"></span><span>Võ Hằng</span></div>
-      </div>
+{vid_stage_html}
 
 {chr(10).join(scene_blocks)}
 
@@ -644,6 +849,19 @@ def compile_project(storyboard_path: Path) -> dict:
           tl.to(sel, {{ opacity: 0, duration: 0.12, ease: "power2.in" }}, c.start + c.dur - 0.14);
         }}
       }}
+      (function scheduleTopBrandSlide() {{
+        const totalD = {dur};
+        const starts = [];
+        for (let t = 1.2; t + 5.0 < totalD - 4.0; t += 32.0) starts.push(Number(t.toFixed(2)));
+        tl.set("#vh-top-pill", {{ opacity: 0, scaleX: 0.15, x: -12 }}, 0);
+        tl.set("#vh-top-name", {{ opacity: 0, x: -10 }}, 0);
+        for (const st of starts) {{
+          tl.to("#vh-top-pill", {{ opacity: 1, scaleX: 1, x: 0, duration: 0.42, ease: "power3.out" }}, st);
+          tl.to("#vh-top-name", {{ opacity: 1, x: 0, duration: 0.34, ease: "power2.out" }}, st + 0.14);
+          tl.to("#vh-top-name", {{ opacity: 0, x: -8, duration: 0.24, ease: "power2.in" }}, st + 3.85);
+          tl.to("#vh-top-pill", {{ opacity: 0, scaleX: 0.15, x: -12, duration: 0.34, ease: "power2.in" }}, st + 3.98);
+        }}
+      }})();
       window.__timelines["main"] = tl;
     </script>
   </body>
@@ -655,15 +873,23 @@ def compile_project(storyboard_path: Path) -> dict:
     hf_file = build_dir / "hyperframes.json"
     srt_file = build_dir / "phu-de.srt"
 
-    idx_file.write_text(doc_html, encoding="utf-8")
-    hf_file.write_text(
-        json.dumps(
-            {"name": sb["meta"].get("slug", "vohang-reel"), "width": 1080, "height": 1920, "fps": 30, "entry": "index.html"},
-            indent=2,
+    for fp, content_str in [
+        (idx_file, doc_html),
+        (
+            hf_file,
+            json.dumps(
+                {"name": sb["meta"].get("slug", "vohang-reel"), "width": 1080, "height": 1920, "fps": 30, "entry": "index.html"},
+                indent=2,
+            ),
         ),
-        encoding="utf-8",
-    )
-    srt_file.write_text(build_srt(subtitles), encoding="utf-8")
+        (srt_file, build_srt(subtitles)),
+    ]:
+        if fp.exists():
+            try:
+                fp.unlink()
+            except OSError:
+                pass
+        fp.write_text(content_str, encoding="utf-8")
 
     return {"build_dir": str(build_dir), "index_html": str(idx_file), "srt_file": str(srt_file)}
 

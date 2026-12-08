@@ -1,7 +1,7 @@
 # BỘ QUY CHUẨN MÀU SẮC & CHỮ THƯƠNG HIỆU CÁ NHÂN
-**Thương hiệu:** `VÕ HẰNG · MẸ XANH LÁ`  
-**Định vị & Slogan:** *Gỡ việc cho người nhiều vai* (`#vohangmexanhla`)  
-**Hệ màu chủ đạo:** **Nắng Sớm Xuyên Tán Lá** *(Thiết kế riêng cho bản mệnh **Đại Lâm Mộc** — Mộc mạc, Gần gũi, Vững chãi & Vượng Tài tinh)*
+**Thương hiệu:** `VÕ HẰNG · MẸ XANH LÁ` (`#vohangmexanhla`)  
+**Nhận diện chữ ký video:** Chỉ dùng **Logo tròn nét bút mực đen (`vohang-logo-circle.png`)** + tên **`VÕ HẰNG · MẸ XANH LÁ`** (không kèm slogan)  
+**Hệ màu chủ đạo:** **Nắng Sớm Xuyên Tán Lá** *(Thiết kế riêng cho bản mệnh **Đại Lâm Mộc** - Mộc mạc, Gần gũi, Vững chãi & Vượng Tài tinh)*
 
 ---
 
@@ -37,7 +37,7 @@
 
 ## 3. Bộ Chữ Thương Hiệu (Typography `80% Hiện đại - 20% Viết tay mộc`)
 - **Font chính (`80%` — Tiêu đề lớn, nội dung Web App, bảng biểu, phụ đề):** **`Be Vietnam Pro`** (Độ đậm: Regular `400`, SemiBold `600`, ExtraBold `800`). Rõ dấu tiếng Việt trên mọi kích cỡ màn hình điện thoại.
-- **Font điểm nhấn viết tay (`20%` — Dòng tiêu đề phụ tô vàng, ghi chú mũi tên, câu trích dẫn, slogan):** **`Mali`** (`SemiBold 600` / `Bold 700`) hoặc **`Patrick Hand`**.
+- **Font điểm nhấn viết tay (`20%` - Dòng tiêu đề phụ tô vàng, ghi chú mũi tên, câu trích dẫn):** **`Mali`** (`SemiBold 600` / `Bold 700`) hoặc **`Patrick Hand`**.
   - *Lưu ý kỹ thuật cho font `Mali`:* Dùng dấu chấm giữa `·` thay cho dấu bullet `•` để không bị biến thành ký hiệu bông hoa.
 - **Font mã lệnh / công thức / số liệu kế toán:** **`JetBrains Mono`** (`Medium 500`).
 
