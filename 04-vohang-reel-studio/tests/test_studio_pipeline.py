@@ -181,5 +181,77 @@ class TestTask4CompilerHuongB(unittest.TestCase):
             self.assertIn("00:00:00,200 --> 00:00:03,800", srt_txt)
 
 
+class TestTask5LandscapeAndUserVoice(unittest.TestCase):
+    def test_prep_user_voice_filter_and_sentence_grouping(self):
+        import prep_user_voice as puv
+
+        af_default = puv.build_audio_filter_chain(trim_silence=False)
+        self.assertIn("loudnorm=I=-16", af_default)
+        self.assertIn("afftdn", af_default)
+        af_trim = puv.build_audio_filter_chain(trim_silence=True)
+        self.assertIn("stop_periods=-1", af_trim)
+
+        words = [
+            {"word": "Bước", "start": 0.0, "end": 0.3},
+            {"word": "một.", "start": 0.3, "end": 0.6},
+            {"word": "Mở", "start": 1.4, "end": 1.7},
+            {"word": "ChatGPT.", "start": 1.7, "end": 2.3},
+        ]
+        sents = puv.group_words_into_sentences(words, pause_threshold=0.45)
+        self.assertEqual(len(sents), 2)
+        self.assertEqual(sents[0]["text"], "Bước một.")
+        self.assertAlmostEqual(sents[1]["start"], 1.4, places=2)
+
+    def test_compile_landscape_16x9_registers_timeline_and_ids(self):
+        import tempfile
+        import compile_landscape_huong_b as cl
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "demo_16x9"
+            (proj / "assets" / "audio").mkdir(parents=True, exist_ok=True)
+            (proj / "assets" / "screens").mkdir(parents=True, exist_ok=True)
+            (proj / "assets" / "audio" / "voice_vohang_clean.wav").write_bytes(b"RIFF0000WAVE")
+            (proj / "assets" / "screens" / "s1.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+
+            sb = {
+                "meta": {
+                    "title": "Demo 16:9",
+                    "brand_name": "Võ Hằng · Mẹ Xanh Lá",
+                    "duration_sec": 12.0,
+                    "voiceover_file": "assets/audio/voice_vohang_clean.wav",
+                    "voiceover_start_sec": 0.15,
+                    "voiceover_duration_sec": 11.0,
+                },
+                "scenes": [
+                    {
+                        "id": "sc1",
+                        "start": 0.0,
+                        "duration": 6.0,
+                        "step_badge": "BƯỚC 1",
+                        "step_title": "Dán yêu cầu vào ChatGPT",
+                        "screen_file": "assets/screens/s1.png",
+                        "subtitles": [{"start": 0.2, "duration": 4.0, "text": "ChatGPT trả ra đoạn code.", "kw": "đoạn code"}],
+                    },
+                    {
+                        "id": "sc2",
+                        "start": 6.0,
+                        "duration": 6.0,
+                        "visual_type": "brand_signature_outro",
+                        "signature_name": "VÕ HẰNG · MẸ XANH LÁ",
+                    },
+                ],
+            }
+            sb_path = proj / "storyboard.json"
+            sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+            hf_dir = cl.compile_project(sb_path)
+            html_txt = (hf_dir / "index.html").read_text(encoding="utf-8")
+
+            self.assertIn('window.__timelines["main"] = tl;', html_txt)
+            self.assertIn('id="aud-voice"', html_txt)
+            self.assertIn('id="aud-bgm"', html_txt)
+            self.assertNotIn("Gỡ việc cho người nhiều vai", html_txt)
+            self.assertNotIn("\u2014", html_txt)
+
+
 if __name__ == "__main__":
     unittest.main()

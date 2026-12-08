@@ -1,100 +1,108 @@
 ---
 name: vohang-reel-studio
 description: >
-  Xưởng sản xuất video dọc 9:16 (1080x1920 @ 30fps) cá nhân hóa cho Võ Hằng · Mẹ Xanh Lá theo hệ màu chuẩn Hướng B Đại Lâm Mộc (Linen #F5F0E6, Kem Sữa Gạo #FCFBF7, Xanh Đại Lâm #1B4332, Chồi Lá #16A34A, Vàng Nắng Sớm #FDE047).
-  Hỗ trợ 2 dòng video có mặt thật (Kể chuyện chia sẻ + Hướng dẫn công cụ trực quan góc trái), công tắc đổi cỡ mặt linh hoạt từng cảnh (`speaker_layout`: `hero` / `pip_left` / `bottom_card` / `hidden`), bộ lọc màu 3D LUT `.cube` & trang điểm/gom tóc AI, thao tác trực tiếp trên trình duyệt đã đăng nhập theo giao diện mới nhất tại thời điểm làm, cổng duyệt Bảng Storyboard chụp nguyên khung ghép `1080x1920` trước khi xuất MP4, và kết nối kho Google Drive độc lập `skill-video-vohang/`.
-  Kích hoạt khi người dùng nhắn bắt đầu bằng `Video:`, hoặc yêu cầu dựng Reel chia sẻ, dựng Reel hướng dẫn công cụ (ChatGPT, Notion, Canva, Google Sheets, Excel...), hoặc cập nhật kho `skill-video-vohang`.
+  Xưởng sản xuất video ngang 16:9 (1920x1080) khung hướng dẫn cỡ lớn và video dọc 9:16 (1080x1920) chuẩn Facebook Reels cho Võ Hằng · Mẹ Xanh Lá theo hệ màu Hướng B Đại Lâm Mộc.
+  Hỗ trợ trọn vẹn 3 chế độ nguồn: (1) Giọng ghi âm thật của Võ Hằng ghép vào màn hình hướng dẫn (ra kịch bản -> Võ Hằng thu âm gửi file -> tự lọc ồn -16 LUFS & căn mốc từng câu bằng Whisper), (2) Video có mặt thật (4 chế độ speaker_layout + bộ lọc 3D LUT), và (3) Giọng AI nữ miền Bắc 100% thu nguyên mạch 1 lần.
+  Khóa cứng bộ nhận diện 1 Logo tròn (Logo 1) góc trên-trái, màn kết chữ ký động VÕ HẰNG · MẸ XANH LÁ (không kèm slogan), cổng duyệt ảnh đầu ra trước khi xuất MP4 và đồng bộ GitHub sau mỗi phiên.
 ---
 
-# Võ Hằng Reel Studio (`04-vohang-reel-studio`)
+# Võ Hằng Video Studio (`04-vohang-reel-studio`)
 
-Hệ thống dựng video dọc `9:16` (`1080x1920`, `30 fps`, H.264 + AAC `48 kHz` kèm phụ đề `.srt`) thiết kế riêng cho thương hiệu **`Võ Hằng · Mẹ Xanh Lá`**, tiết kiệm 70% - 80% token suy luận bằng cách đẩy toàn bộ xử lý âm thanh, cắt câu vấp, tra cứu kho Drive và biên dịch giao diện HTML/GSAP sang 6 kịch bản Python cục bộ.
+Hệ thống dựng video **Ngang `16:9` (`1920x1080`, `30 fps`)** và **Dọc `9:16` (`1080x1920`, `30 fps`)** chuẩn H.264 + AAC `48 kHz` kèm phụ đề `.srt`, thiết kế riêng cho thương hiệu **`Võ Hằng · Mẹ Xanh Lá`** theo hệ màu **Hướng B · Nắng Sớm Xuyên Tán Lá**.
 
 - **Thư mục gốc Skill:** `D:\Antigravity\reel-video-skills\04-vohang-reel-studio`
 - **Hồ sơ màu & chữ bắt buộc:** `D:\Antigravity\reel-video-skills\BRAND_KIT_VO_HANG.md` và `resources/brand_kit.json`
-- **Kho Google Drive độc lập (tách biệt hoàn toàn với `TeleGravity`):** `skill-video-vohang/` (cấu hình ID lưu tại `resources/drive_config.json`, mục lục nhẹ lưu tại `resources/drive_catalog.json`, bộ nhớ đệm cục bộ tại `D:\Antigravity\reel-video-skills\output\_drive_cache\`)
+- **Logo cố định:** `resources/brand/vohang-logo-circle.png` (Logo 1 tròn nét bút mực đen, áo linen ấm, vòng lá kép)
+- **Kho Google Drive độc lập (tách biệt hoàn toàn với `TeleGravity`):** `skill-video-vohang/` (`resources/drive_config.json`, `resources/drive_catalog.json`, bộ nhớ đệm `D:\Antigravity\reel-video-skills\output\_drive_cache\`)
 
 ---
 
-## 6 Quy Tắc Vàng Tiết Kiệm Token & Giữ Chuẩn Thương Hiệu (BẮT BUỘC)
+## Quy Chuẩn Bắt Buộc (Khóa Cứng Cho Mọi Video Tiếp Theo)
 
-1. **Tuyệt đối KHÔNG tự viết tay hàng trăm dòng HTML/CSS mới cho từng video:** Luôn tạo/cập nhật file gọn nhẹ `<project>/storyboard.json` (~50 - 80 dòng) và gọi `scripts/compile_reel_huong_b.py` để biên dịch ra dự án HyperFrames chuẩn xác trong `0.1 giây`.
-2. **Tuyệt đối KHÔNG đọc trực tiếp cả file `drive_catalog.json` (727 dòng) hay `words.json` vào cửa sổ ngữ cảnh:** Chỉ gọi `scripts/query_catalog.py --category ... --query ... --limit 5` để lấy đúng 3 - 5 dòng tài nguyên phù hợp nhất.
-3. **Thao tác màn hình thật cập nhật tại thời điểm hiện tại (KHÔNG tự vẽ giao diện giả tạm):**
-   - Với video hướng dẫn công cụ Web (`tool_walkthrough_pip` cho ChatGPT, Notion, Google Sheets, Canva, AI Studio...), **bắt buộc ưu tiên gọi 1 Subagent `browser` (`Model: "flash"`)** truy cập trực tiếp vào nền tảng đã đăng nhập sẵn trên trình duyệt của Võ Hằng, thực hiện đúng chuỗi thao tác mà Võ Hằng nói trong video trên **giao diện mới nhất tại thời điểm hiện tại**, ghi lại ảnh chụp màn hình từng bước + tọa độ click thực tế và khai báo vùng che mờ dữ liệu nhạy cảm (`blur_regions`).
-   - Nếu nền tảng báo chưa đăng nhập trong cửa sổ Browser Pane: tạm dừng nhắc Võ Hằng đăng nhập 1 lần trực tiếp trên Browser Pane rồi tiếp tục ngay trên tab đó.
-   - Chỉ nhận file quay màn hình rời (`screen_video`) khi phần mềm là ứng dụng cài riêng ngoài trình duyệt (ví dụ phần mềm kế toán 1C Desktop).
-4. **Cổng duyệt BẮT BUỘC trước khi Render MP4 (`Bảng Storyboard Khung Hình Ghép 9:16`):**
-   - Không bao giờ chạy `npx hyperframes render` (mất 2 - 3 phút) khi Võ Hằng chưa duyệt Storyboard.
-   - Luôn chạy `scripts/render_storyboard_preview.py` (chỉ mất ~6 giây chụp bằng `hyperframes snapshot`) để xuất file Markdown nhúng **ảnh chụp nguyên khung `1080x1920` đã ghép hoàn chỉnh** của từng phân cảnh (thấy rõ cỡ mặt thật + màn hình thao tác + tiêu đề + phụ đề tô vàng `#FDE047` + bảng kê các đoạn nháp đã cắt) mở ngay cạnh khung chat.
-5. **Linh hoạt cỡ mặt `speaker_layout` cho từng phân cảnh:**
-   - Trong `storyboard.json`, mỗi cảnh (`scenes[]`) có trường `speaker_layout` độc lập:
-     - `"hero"`: Mặt lớn ở trung tâm (`720x945px`) dùng cho mở đầu/chào kết hôm nào quay đủ sáng, thần thái tươi tắn.
-     - `"pip_left"`: Mặt thu nhỏ sắc nét ở góc dưới-trái vùng an toàn (`248x326px`) dùng xuyên suốt khi hướng dẫn công cụ hoặc hôm nào quay thiếu sáng.
-     - `"bottom_card"`: Mặt ở nửa dưới (`533x700px`) kết hợp thẻ giấy kem nổi nửa trên cho video kể chuyện chia sẻ.
-     - `"hidden"`: Tạm ẩn mặt nhường toàn bộ khung cho clip B-roll.
-6. **Quy tắc chính tả & ký tự:** Không dùng dấu em-dash (`U+2014`); dùng dấu chấm giữa `·` (`U+00B7`) thay cho `•` khi đi với font `Mali`; luôn ghi nhật ký thay đổi file trong workspace vào `D:\Antigravity\reel-video-skills\CHANGES.log`.
+1. **Nhận diện thương hiệu tinh gọn (Không Slogan):**
+   - Chỉ dùng **Logo 1 tròn** (`vohang-logo-circle.png`) và tên **`VÕ HẰNG · MẸ XANH LÁ`**; tuyệt đối **không chèn slogan** (*"Gỡ việc cho người nhiều vai"*, *"Hệ thống số"*...) ở bất kỳ đâu trên video.
+   - Trong suốt các cảnh hướng dẫn: chỉ đặt **1 Logo tròn duy nhất ở góc trên bên trái** (định kỳ trượt nhẹ chữ `Võ Hằng · Mẹ Xanh Lá` rồi thu gọn, không đặt thêm logo ở chân trang hay góc khác).
+   - Cảnh cuối video luôn dùng mẫu chữ ký động **`brand_signature_outro`** (Logo 1 xoay tròn trên nền chữ chìm -> thu gọn trượt sang trái, bung thanh ngang màu xanh rừng sâu kèm đường kẻ vàng mảnh + tên `VÕ HẰNG · MẸ XANH LÁ` + con trỏ bấm Lưu & Chuông).
+2. **Bố cục Khung Hướng Dẫn Cỡ Lớn (Đặc biệt với bản Ngang `16:9` · `compile_landscape_huong_b.py`):**
+   - **Không liệt kê danh sách nhiều bước chạy dài bên dưới khung hình** làm thu nhỏ màn hình thao tác.
+   - Khung màn hình hướng dẫn phải mở rộng tối đa (`1720x864 px` trong khung `1920x1080`), cắt bỏ vùng trắng thừa của bảng tính/trình duyệt để chữ và nút bấm thật to, rõ.
+   - **Bước nào đang nói thì chỉ hiện đúng nhãn bước đó ở góc trên-phải và đúng 1 câu phụ đề đang đọc ở thanh dưới đáy** (`y=992..1062`, không đè lên màn hình hướng dẫn).
+3. **Minh họa bước dùng AI (ChatGPT / Google Gemini):**
+   - Khi hướng dẫn dán yêu cầu vào ChatGPT/Gemini, bắt buộc thể hiện và nói rõ **2 nhịp liên tiếp**: (A) dán câu yêu cầu bằng tiếng Việt vào ô chat -> bấm Gửi; (B) **kết quả ChatGPT trả ra là đoạn code / thành phẩm cụ thể** -> bấm nút `Sao chép mã (Copy)`.
+4. **Quy chuẩn giọng đọc (Ưu tiên giọng thật của Võ Hằng):**
+   - **Chế độ ưu tiên (Giọng thật của Võ Hằng):** Ra kịch bản gọn từng bước để Võ Hằng tự ghi âm, sau đó chạy `scripts/prep_user_voice.py` để lọc ồn, chuẩn hóa `-16 LUFS` và căn mốc từng từ bằng Whisper.
+   - **Chế độ dự phòng (Giọng AI Gemini TTS):** Bắt buộc thu **nguyên mạch 1 lần duy nhất** kèm chỉ dẫn `"Read aloud in a consistent standard Northern Vietnamese Hanoi female accent:\n"` để khóa **100% giọng nữ miền Bắc chuẩn Hà Nội**, tuyệt đối không thu rời từng cảnh gây đan xen giọng Bắc - Nam.
+5. **Cổng duyệt Bắt Buộc trước khi kết xuất MP4:**
+   - Luôn chụp khung hình đầu ra thực tế (`hyperframes snapshot`) và xuất bảng Artifact (`RequestFeedback: true`) chờ Võ Hằng duyệt xong mới chạy `npx hyperframes render`.
+6. **Quy tắc chính tả & Lưu vết GitHub:**
+   - Không dùng dấu em-dash (`U+2014`); dùng dấu chấm giữa `·` (`U+00B7`) khi đi với font `Mali`.
+   - Sau mỗi phiên làm việc, bắt buộc ghi nhật ký vào `D:\Antigravity\reel-video-skills\CHANGES.log` và đẩy (`git commit + git push origin master` bằng `gh auth switch --user VoHangH4`) lên `VoHangH4/reel-video-skills`.
 
 ---
 
-## Quy Trình Vận Hành Chuẩn 4 Bước
+## Quy Trình 1 (Ưu Tiên): Ra Kịch Bản & Ghép Chính Giọng Ghi Âm Của Võ Hằng
 
-### Bước 1: Tiếp nhận Video thô & Tách bản nháp `0` Token
-1. Xác định nguồn video thô người nói (file đính kèm trong chat, file trong `D:\Antigravity\reel-video-skills\output\`, hoặc kiểm tra thư mục `01_Video_Tho` trên Drive bằng `gdrive readonly ls <video_tho_id>` rồi tải về `output/<YYYYMMDD-slug>/raw/`).
-2. Làm mới `PATH` PowerShell và chạy kịch bản tách lời thoại + lọc câu nói lặp tự động:
-   ```powershell
-   $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
-   python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\auto_draft_storyboard.py" --raw-video "<duong-dan-video-tho>" --project "D:\Antigravity\reel-video-skills\output\<YYYYMMDD-slug>" --mode "tool_walkthrough_pip" --title "<Tieu-de>"
-   ```
+Áp dụng khi Võ Hằng muốn làm video hướng dẫn (ngang `16:9` hoặc dọc `9:16`) bằng **chính giọng đọc của mình**:
 
-### Bước 2: Chuẩn bị Thao tác Thật + Tra Kho Drive + Chụp Bảng Storyboard `9:16`
-1. Đọc kết quả tóm tắt gọn từ Bước 1: rà soát sửa các từ tiếng Anh/tên công cụ bị Whisper phiên âm lệch (ví dụ `ChazzBt` -> `ChatGPT`), chọn cụm từ khóa cốt lõi gắn vào trường `"kw"` của `subtitles[]` (tô nền vàng `#FDE047`).
-2. **Nếu là video hướng dẫn công cụ (`tool_walkthrough_pip`):** Gọi `invoke_subagent` (`TypeName: "browser"`, `Model: "flash"`) mở trực tiếp nền tảng thực tế đã đăng nhập, thực hiện từng bước đúng theo lời nói của Võ Hằng, chụp ảnh sạch lưu vào `<project>/screens/` và điền tọa độ `zoom`, `highlight_box`, `cursor`, `callout` vào `storyboard.json`.
-3. **Tra nhanh Nhạc nền / SFX / Lottie / B-roll từ kho Drive `skill-video-vohang`:**
-   ```powershell
-   python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\query_catalog.py" --category "nhac" --group "piano" --limit 3
-   python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\query_catalog.py" --category "am thanh" --group "pop" --limit 4
-   ```
-4. Tải các tài nguyên cần dùng vào bộ nhớ đệm cục bộ (`_drive_cache/`), chạy hậu kỳ người nói mặc định nhanh (`01_Moc_Sang_Am_Nhanh`, ~3 giây) và xuất **Bảng Storyboard Khung Hình Ghép `9:16`** mở cạnh khung chat:
-   ```powershell
-   python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\fetch_drive_assets.py" --storyboard "<project>\storyboard.json"
-   python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\process_speaker_video.py" --storyboard "<project>\storyboard.json"
-   python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\render_storyboard_preview.py" --storyboard "<project>\storyboard.json" --artifact-dir "<Artifact Directory Path>"
-   ```
-5. **DỪNG CHỜ DUYỆT:** Trình bày link Artifact Storyboard cho Võ Hằng kiểm tra nguyên khung ghép `1080x1920` của từng cảnh (cỡ mặt to/nhỏ, chính tả phụ đề, các đoạn vấp đã cắt, lựa chọn Filter).
+### Bước 1: Chốt chủ đề & Xuất Kịch Bản Đọc Ghi Âm (Chuẩn Người Mới Học AI Cơ Bản)
+1. **Chân dung khán giả mục tiêu (BẮT BUỘC bám sát khi viết mọi kịch bản):**
+   - Phụ nữ văn phòng / kế toán / hành chính / mẹ bận rộn đang **mới học AI cơ bản**, **chưa từng viết code** và muốn tự làm 1 công cụ Apps Script / tự động hóa nhỏ phục vụ chính công việc hằng ngày của mình.
+2. **5 Quy Tắc Viết Kịch Bản Cầm Tay Chỉ Việc (Beginner-First Script Rubric):**
+   - **Cấm thuật ngữ lập trình gây "khớp":** Không dùng từ kỹ thuật khô cứng như *"tệp Mã.gs"*, *"hàm `nhacViecDenHan`"*, *"`MailApp.sendEmail`"*, *"GMT+7"*, *"nguồn sự kiện"* trong lời thoại. Thay bằng ngôn ngữ đời thường chỉ đúng mắt nhìn thấy (ví dụ: *"xóa mấy dòng tiếng Anh có sẵn ở ô trắng bên phải rồi dán đoạn code ChatGPT vừa trả ra"*).
+   - **Công thức 3 ý tiếng Việt dặn ChatGPT (giúp người xem tự áp dụng cho bảng riêng của họ):** Luôn chỉ rõ chỉ cần dặn ChatGPT bằng tiếng Việt bình thường 3 ý: *(1) Bảng của mình có cột nào -> (2) Khi nào thì chạy -> (3) Muốn tự làm việc gì*, rồi nhấn mạnh **kết quả ChatGPT trả ra là 1 đoạn code sẵn dùng, chỉ việc bấm Sao chép**.
+   - **Cảnh báo trước "Điểm hay bị dừng giữa chừng" (Màn hình cấp quyền Google):** Với mọi video Apps Script, **bắt buộc dặn trước** lúc bấm Chạy lần đầu Google sẽ hiện cảnh báo *"Ứng dụng chưa được xác minh"* -> trấn an người mới đừng sợ (vì code do chính mình tạo cho file của mình), chỉ rõ bấm **`Nâng cao -> Đi tới dự án -> Cho phép`**.
+   - **Có bước chạy thử kiểm chứng ngay:** Nhắc người xem gõ thử 1 dòng ngày hôm nay bằng chính email của mình rồi bấm Chạy để tận mắt thấy email bay vào hộp thư -> tạo cảm giác tự tin trước khi cài hẹn giờ tự động.
+   - **Câu ngắn, nhịp tự nhiên để Võ Hằng tự đọc ghi âm:** Mỗi đoạn 2 - 3 câu ngắn gần gũi, đánh dấu rõ chỗ nghỉ `0.5 - 1 giây` giữa các bước để chị cầm điện thoại/máy tính đọc liền 1 mạch không bị hụt hơi.
+3. **Xác định định dạng:** Ngang `16:9` khung lớn làm mặc định cho bài hướng dẫn thao tác máy tính, hoặc Dọc `9:16` cho Facebook Reels ngắn `60 - 75s`.
+4. **DỪNG CHỜ VÕ HẰNG GỬI FILE GHI ÂM** (`.m4a`, `.mp3`, `.wav`, `.ogg`, `.mp4` thả trực tiếp vào chat, lưu trong `output/`, hoặc tải lên `skill-video-vohang/01_Video_Tho/`).
 
-### Bước 3: Áp chỉnh sửa theo ý Võ Hằng & Kết xuất MP4 Full HD
-1. Nếu Võ Hằng yêu cầu đổi sang Filter trang điểm AI (`02_Trang_Diem_Moi_Hong_Gom_Toc` hoặc `03_Ro_Net_Cong_So`), chạy lại `process_speaker_video.py` bằng môi trường Python 3.11 + `mediapipe<0.10.22`:
+### Bước 2: Hậu Kỳ Giọng Thật & Căn Mốc Tự Động (`prep_user_voice.py`)
+Chạy 1 lệnh duy nhất để lọc ù nền, nén đều âm lượng, chuẩn hóa `-16 LUFS` (`48 kHz` stereo) và căn mốc thời gian từng từ/từng câu bằng `faster-whisper`:
+```powershell
+python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\prep_user_voice.py" --input "<duong-dan-file-ghi-am>" --project "D:\Antigravity\reel-video-skills\output\<YYYYMMDD-slug>"
+```
+*(Thêm cờ `--trim-silence` nếu muốn tự rút gọn các khoảng im lặng dài quá `0.8s` khi lấy hơi).*
+- Đầu ra:
+  - `assets/audio/voice_vohang_clean.wav` (giọng thật sạch sẵn sàng ghép video).
+  - `assets/audio/_user_voice_timeline.json` (mốc giây từng câu chính xác đến `0.01s`).
+
+### Bước 3: Chụp Màn Hình Thật + Biên Dịch & Trình Cổng Duyệt
+1. Dùng Subagent `browser` (`Model: "flash"`) hoặc ảnh chụp màn hình thật mới nhất, cắt tràn khung `1720x864` (bỏ vùng trống thừa, che mờ 100% thông tin cá nhân/avatar).
+2. Điền mốc giây từ `_user_voice_timeline.json` vào `<project>/storyboard.json` (gắn `voiceover_file: "assets/audio/voice_vohang_clean.wav"`).
+3. Biên dịch sang HyperFrames:
+   - **Bản Ngang `16:9` khung lớn:**
+     ```powershell
+     python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_landscape_huong_b.py" --storyboard "<project>\storyboard.json"
+     ```
+   - **Bản Dọc `9:16` Facebook Reels:**
+     ```powershell
+     python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_huong_b.py" --storyboard "<project>\storyboard.json"
+     ```
+4. Chạy `npx --yes hyperframes check --json` (bắt buộc `0` lỗi lint, `0` lỗi audio) và `npx --yes hyperframes snapshot` chụp từng bước, xuất Artifact Cổng duyệt mở cạnh khung chat.
+
+### Bước 4: Xuất MP4 Full HD, Kiểm Định, Ghi Log & Đồng Bộ GitHub
+1. Sau khi Võ Hằng duyệt:
    ```powershell
-   uv run --python 3.11 --with "mediapipe<0.10.22" --with opencv-python python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\process_speaker_video.py" --storyboard "<project>\storyboard.json" --filter-override "02_Trang_Diem_Moi_Hong_Gom_Toc"
-   ```
-2. Biên dịch bản chốt và chạy kết xuất MP4 Full HD `1080x1920 @ 30fps`:
-   ```powershell
-   python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_huong_b.py" --storyboard "<project>\storyboard.json"
    Set-Location "<project>\hf_build"
-   npx --yes hyperframes render --quality looks --output "<Ten-Video>.mp4"
-   Copy-Item "<Ten-Video>.mp4" "D:\Antigravity\reel-video-skills\output\CHOT-<Ten-Video>.mp4" -Force
+   npx --yes hyperframes render --quality looks --output "<project>\<Ten-Video>.mp4"
+   Copy-Item "<project>\<Ten-Video>.mp4" "D:\Antigravity\reel-video-skills\output\CHOT-<Ten-Video>.mp4" -Force
    ```
-
-### Bước 4: Bàn giao, Ghi Nhật Ký, Tự Động Đẩy Lên GitHub & Hỏi Đẩy Lên Drive (BẮT BUỘC SAU MỖI LẦN LÀM)
-1. Ghi lịch sử vào `D:\Antigravity\reel-video-skills\CHANGES.log` (tên file video/tài nguyên vừa tạo hoặc chỉnh sửa, mô tả ngắn, thời gian hệ thống).
-2. **Tự động cập nhật lên GitHub `VoHangH4/reel-video-skills` sau mỗi lần làm:**
-   - Kiểm tra tài khoản GitHub CLI đang trỏ đúng `VoHangH4` và đẩy toàn bộ lịch sử `CHANGES.log` cùng mọi cập nhật về kịch bản, công thức Filter, mục lục `drive_catalog.json` hoặc tài liệu mới lên nhánh `master` (file `.mp4`/`.wav` nặng trong `output/` đã được `.gitignore` tự động loại trừ):
-   ```powershell
-   Set-Location "D:\Antigravity\reel-video-skills"
-   gh auth switch --user VoHangH4
-   git add CHANGES.log 04-vohang-reel-studio/ BRAND_KIT_VO_HANG.md README.md docs/
-   git commit -m "chore(reel-studio): update session log and studio improvements"
-   git push origin master
-   ```
-3. Gửi đường dẫn bấm mở trực tiếp tới `D:\Antigravity\reel-video-skills\output\CHOT-<Ten-Video>.mp4` kèm file phụ đề `phu-de.srt` và báo mã commit GitHub vừa cập nhật.
-4. Hỏi Võ Hằng có cần tải bản chốt lên `skill-video-vohang/02_Video_Thanh_Pham/` trên Google Drive để tải về điện thoại đăng bài không.
+2. Kiểm tra `ffprobe` + `volumedetect` + giải mã 2 khung hình kiểm chứng từ MP4 thật.
+3. Ghi nhật ký `CHANGES.log`, chạy `gh auth switch --user VoHangH4` và `git commit` + `git push origin master` lên `VoHangH4/reel-video-skills`.
+4. Hỏi Võ Hằng có cần tải bản chốt lên `skill-video-vohang/02_Video_Thanh_Pham/` trên Google Drive không.
 
 ---
 
-## Khi Võ Hằng Bổ Sung Thêm Filter / Nhạc / Icon / B-roll Mới Vào Kho Drive
-Mỗi khi Võ Hằng thả thêm file cá nhân mới vào `skill-video-vohang/03_Kho_Nguyen_Lieu/` (ví dụ thêm file `.cube` mới vào `00_Filter_Lam_Dep/` hoặc clip quay bàn làm việc vào `00_Broll_Ca_Nhan/`), chỉ cần chạy lệnh quét cập nhật lại mục lục:
+## Quy Trình 2: Dựng Video Có Mặt Thật (`aroll.mp4`, 4 Chế Độ `speaker_layout`)
+Khi Võ Hằng gửi video quay mặt thật:
+1. Chạy `scripts/auto_draft_storyboard.py --raw-video "<video>" --project "<project>"` để cắt câu nói vấp lặp lại tự động.
+2. Tra nhạc/SFX/B-roll qua `scripts/query_catalog.py` và tải cache bằng `scripts/fetch_drive_assets.py`.
+3. Xử lý hình ảnh người nói qua `scripts/process_speaker_video.py` (mặc định `01_Moc_Sang_Am_Nhanh`, hoặc trang điểm AI `02_Trang_Diem_Moi_Hong_Gom_Toc`).
+4. Chọn `speaker_layout` từng cảnh (`hero` / `pip_left` / `bottom_card` / `hidden`), chạy `scripts/render_storyboard_preview.py` trình duyệt rồi kết xuất MP4.
 
+---
+
+## Khi Bổ Sung Tài Nguyên Mới Vào Kho Google Drive `skill-video-vohang`
 ```powershell
 python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\clone_and_sync_drive.py" --rescan
 ```
