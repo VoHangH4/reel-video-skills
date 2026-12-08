@@ -76,10 +76,19 @@ Hệ thống dựng video dọc `9:16` (`1080x1920`, `30 fps`, H.264 + AAC `48 k
    Copy-Item "<Ten-Video>.mp4" "D:\Antigravity\reel-video-skills\output\CHOT-<Ten-Video>.mp4" -Force
    ```
 
-### Bước 4: Bàn giao, Ghi Nhật Ký & Hỏi Đẩy Lên Drive
-1. Ghi lịch sử vào `D:\Antigravity\reel-video-skills\CHANGES.log`.
-2. Gửi đường dẫn bấm mở trực tiếp tới `D:\Antigravity\reel-video-skills\output\CHOT-<Ten-Video>.mp4` kèm file phụ đề `phu-de.srt`.
-3. Hỏi Võ Hằng có cần tải bản chốt lên `skill-video-vohang/02_Video_Thanh_Pham/` trên Google Drive để tải về điện thoại đăng bài không.
+### Bước 4: Bàn giao, Ghi Nhật Ký, Tự Động Đẩy Lên GitHub & Hỏi Đẩy Lên Drive (BẮT BUỘC SAU MỖI LẦN LÀM)
+1. Ghi lịch sử vào `D:\Antigravity\reel-video-skills\CHANGES.log` (tên file video/tài nguyên vừa tạo hoặc chỉnh sửa, mô tả ngắn, thời gian hệ thống).
+2. **Tự động cập nhật lên GitHub `VoHangH4/reel-video-skills` sau mỗi lần làm:**
+   - Kiểm tra tài khoản GitHub CLI đang trỏ đúng `VoHangH4` và đẩy toàn bộ lịch sử `CHANGES.log` cùng mọi cập nhật về kịch bản, công thức Filter, mục lục `drive_catalog.json` hoặc tài liệu mới lên nhánh `master` (file `.mp4`/`.wav` nặng trong `output/` đã được `.gitignore` tự động loại trừ):
+   ```powershell
+   Set-Location "D:\Antigravity\reel-video-skills"
+   gh auth switch --user VoHangH4
+   git add CHANGES.log 04-vohang-reel-studio/ BRAND_KIT_VO_HANG.md README.md docs/
+   git commit -m "chore(reel-studio): update session log and studio improvements"
+   git push origin master
+   ```
+3. Gửi đường dẫn bấm mở trực tiếp tới `D:\Antigravity\reel-video-skills\output\CHOT-<Ten-Video>.mp4` kèm file phụ đề `phu-de.srt` và báo mã commit GitHub vừa cập nhật.
+4. Hỏi Võ Hằng có cần tải bản chốt lên `skill-video-vohang/02_Video_Thanh_Pham/` trên Google Drive để tải về điện thoại đăng bài không.
 
 ---
 
