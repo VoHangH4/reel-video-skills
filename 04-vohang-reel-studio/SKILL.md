@@ -32,8 +32,14 @@ Hệ thống dựng video **Ngang `16:9` (`1920x1080`, `30 fps`)** và **Dọc `
 4. **Quy chuẩn giọng đọc (Ưu tiên giọng thật của Võ Hằng):**
    - **Chế độ ưu tiên (Giọng thật của Võ Hằng):** Ra kịch bản gọn từng bước để Võ Hằng tự ghi âm, sau đó chạy `scripts/prep_user_voice.py` để lọc ồn, chuẩn hóa `-16 LUFS` và căn mốc từng từ bằng Whisper.
    - **Chế độ dự phòng (Giọng AI Gemini TTS):** Bắt buộc thu **nguyên mạch 1 lần duy nhất** kèm chỉ dẫn `"Read aloud in a consistent standard Northern Vietnamese Hanoi female accent:\n"` để khóa **100% giọng nữ miền Bắc chuẩn Hà Nội**, tuyệt đối không thu rời từng cảnh gây đan xen giọng Bắc - Nam.
-5. **Cổng duyệt Bắt Buộc trước khi kết xuất MP4:**
-   - Luôn chụp khung hình đầu ra thực tế (`hyperframes snapshot`) và xuất bảng Artifact (`RequestFeedback: true`) chờ Võ Hằng duyệt xong mới chạy `npx hyperframes render`.
+5. **Chế Độ Vận Hành Tự Động Tối Đa (Chỉ Dừng Báo Khi Có Điểm Nghi Ngờ):**
+   - Tự chủ chạy liền mạch toàn bộ chuỗi việc (tự chọn công cụ phù hợp nhất như ưu tiên Google Gemini khi tài khoản Google đã đăng nhập sẵn, tự Test Thật, tự kiểm định `0` lỗi lint/audio, tự hậu kỳ giọng & ghép khung hình).
+   - **Không hỏi lắt nhắt từng bước nhỏ.** Chỉ dừng lại báo Võ Hằng khi có **điểm nghi ngờ hoặc chốt chặn an toàn thực sự**:
+     1. Gặp đăng nhập, CAPTCHA/xác minh con người hoặc hộp thoại cấp quyền tài khoản (`Xem lại quyền -> Cho phép`).
+     2. Test Thật trên công cụ thực tế phát sinh lỗi hoặc kết quả không khớp kỳ vọng.
+     3. File giọng ghi âm của Võ Hằng có đoạn đọc vấp lặp lại, tạp âm lớn, hoặc từ khóa Whisper phiên âm nghi ngờ sai chính tả.
+     4. Khung hình chụp kiểm định (`hyperframes snapshot`) có dấu hiệu cắt chữ/lệch nút cần xác nhận trước khi xuất MP4.
+     5. Mọi thao tác xóa file hiện có (bắt buộc hỏi theo quy tắc an toàn).
 6. **Quy tắc chính tả & Lưu vết GitHub:**
    - Không dùng dấu em-dash (`U+2014`); dùng dấu chấm giữa `·` (`U+00B7`) khi đi với font `Mali`.
    - Sau mỗi phiên làm việc, bắt buộc ghi nhật ký vào `D:\Antigravity\reel-video-skills\CHANGES.log` và đẩy (`git commit + git push origin master` bằng `gh auth switch --user VoHangH4`) lên `VoHangH4/reel-video-skills`.
@@ -44,13 +50,21 @@ Hệ thống dựng video **Ngang `16:9` (`1920x1080`, `30 fps`)** và **Dọc `
 
 Áp dụng khi Võ Hằng muốn làm video hướng dẫn (ngang `16:9` hoặc dọc `9:16`) bằng **chính giọng đọc của mình**:
 
+### Bước 0 (BẮT BUỘC): Kiểm Thử Thực Tế Trên Nền Tảng Thật (Live End-to-End Test Gate)
+Trước khi viết kịch bản đọc ghi âm cho bất kỳ video hướng dẫn công cụ / ChatGPT / Apps Script nào, **tuyệt đối KHÔNG chỉ kiểm thử lý thuyết hay chạy giả lập cục bộ**:
+1. Mở trình duyệt thực tế (`browser` subagent, `Model: "flash"`), dán **đúng nguyên văn câu lệnh mẫu** vào ChatGPT/Gemini thật.
+2. Bấm nút **Sao chép mã (Copy code)** lấy đúng kết quả thật ChatGPT trả ra, dán vào Google Apps Script / công cụ đích thật.
+3. Bấm **Lưu** và **Chạy thử thật**: xác minh **0 lỗi cú pháp đỏ (`SyntaxError`)**, thanh công cụ nhận đúng tên hàm (không báo `Không có hàm nào`), và ghi nhận toàn bộ màn hình thực tế (kể cả hộp thoại cấp quyền hay lỗi người mới hay gặp) để đưa chính xác vào hướng dẫn.
+4. Trình kết quả Test Thật + khung các bước làm cho Võ Hằng duyệt xong mới xuất Kịch bản đọc ghi âm ở Bước 1.
+
 ### Bước 1: Chốt chủ đề & Xuất Kịch Bản Đọc Ghi Âm (Chuẩn Người Mới Học AI Cơ Bản)
 1. **Chân dung khán giả mục tiêu (BẮT BUỘC bám sát khi viết mọi kịch bản):**
    - Phụ nữ văn phòng / kế toán / hành chính / mẹ bận rộn đang **mới học AI cơ bản**, **chưa từng viết code** và muốn tự làm 1 công cụ Apps Script / tự động hóa nhỏ phục vụ chính công việc hằng ngày của mình.
-2. **5 Quy Tắc Viết Kịch Bản Cầm Tay Chỉ Việc (Beginner-First Script Rubric):**
+2. **6 Quy Tắc Viết Kịch Bản Cầm Tay Chỉ Việc (Beginner-First Script Rubric):**
    - **Cấm thuật ngữ lập trình gây "khớp":** Không dùng từ kỹ thuật khô cứng như *"tệp Mã.gs"*, *"hàm `nhacViecDenHan`"*, *"`MailApp.sendEmail`"*, *"GMT+7"*, *"nguồn sự kiện"* trong lời thoại. Thay bằng ngôn ngữ đời thường chỉ đúng mắt nhìn thấy (ví dụ: *"xóa mấy dòng tiếng Anh có sẵn ở ô trắng bên phải rồi dán đoạn code ChatGPT vừa trả ra"*).
-   - **Công thức 3 ý tiếng Việt dặn ChatGPT (giúp người xem tự áp dụng cho bảng riêng của họ):** Luôn chỉ rõ chỉ cần dặn ChatGPT bằng tiếng Việt bình thường 3 ý: *(1) Bảng của mình có cột nào -> (2) Khi nào thì chạy -> (3) Muốn tự làm việc gì*, rồi nhấn mạnh **kết quả ChatGPT trả ra là 1 đoạn code sẵn dùng, chỉ việc bấm Sao chép**.
+   - **Công thức 3 ý tiếng Việt dặn ChatGPT (giúp người xem tự áp dụng cho bảng riêng của họ):** Luôn chỉ rõ chỉ cần dặn ChatGPT bằng tiếng Việt bình thường 3 ý: *(1) Bảng của mình có cột nào -> (2) Khi nào thì chạy -> (3) Muốn tự làm việc gì*, rồi nhấn mạnh **kết quả ChatGPT trả ra là 1 đoạn code sẵn dùng, phải bấm nút `Sao chép mã` ở góc trên khung code (KHÔNG tự kéo chuột bôi đen kẻo thiếu dấu ngoặc `}` cuối cùng gây lỗi đỏ `SyntaxError` và mờ nút Chạy)**.
    - **Cảnh báo trước "Điểm hay bị dừng giữa chừng" (Màn hình cấp quyền Google):** Với mọi video Apps Script, **bắt buộc dặn trước** lúc bấm Chạy lần đầu Google sẽ hiện cảnh báo *"Ứng dụng chưa được xác minh"* -> trấn an người mới đừng sợ (vì code do chính mình tạo cho file của mình), chỉ rõ bấm **`Nâng cao -> Đi tới dự án -> Cho phép`**.
+   - **Chỉ cách tự gỡ lỗi bằng ChatGPT trong 10 giây:** Dặn rõ nếu lỡ thấy ô báo lỗi màu hồng/đỏ ở góc dưới màn hình Apps Script -> bấm nút **`Sao chép`** ngay trên ô lỗi đó, dán ngược lại vào ChatGPT và nhắn *"Sửa lại trọn vẹn đoạn code giúp tôi"* -> bấm Sao chép mã dán lại là chạy.
    - **Có bước chạy thử kiểm chứng ngay:** Nhắc người xem gõ thử 1 dòng ngày hôm nay bằng chính email của mình rồi bấm Chạy để tận mắt thấy email bay vào hộp thư -> tạo cảm giác tự tin trước khi cài hẹn giờ tự động.
    - **Câu ngắn, nhịp tự nhiên để Võ Hằng tự đọc ghi âm:** Mỗi đoạn 2 - 3 câu ngắn gần gũi, đánh dấu rõ chỗ nghỉ `0.5 - 1 giây` giữa các bước để chị cầm điện thoại/máy tính đọc liền 1 mạch không bị hụt hơi.
 3. **Xác định định dạng:** Ngang `16:9` khung lớn làm mặc định cho bài hướng dẫn thao tác máy tính, hoặc Dọc `9:16` cho Facebook Reels ngắn `60 - 75s`.
