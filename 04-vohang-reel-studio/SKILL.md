@@ -29,8 +29,9 @@ Hệ thống dựng video **Ngang `16:9` (`1920x1080`, `30 fps`)** và **Dọc `
    - **Ngang `16:9` (`1920x1080`, dùng cho YouTube dài / bài giảng xem máy tính):** Khung thao tác thật cỡ lớn `1780x904`, bỏ thanh trình duyệt giả và bỏ danh sách bước dài bên dưới.
 3. **Minh họa bước dùng AI (ChatGPT / Google Gemini):**
    - Khi hướng dẫn dán yêu cầu vào ChatGPT/Gemini, bắt buộc thể hiện và nói rõ **2 nhịp liên tiếp**: (A) dán câu yêu cầu bằng tiếng Việt vào ô chat -> bấm Gửi; (B) **kết quả ChatGPT trả ra là đoạn code / thành phẩm cụ thể** -> bấm nút `Sao chép mã (Copy)`.
-4. **Quy chuẩn giọng đọc (Ưu tiên giọng thật của Võ Hằng):**
+4. **Quy chuẩn giọng đọc & Âm thanh tối giản (Ưu tiên giọng thật của Võ Hằng):**
    - **Chế độ ưu tiên (Giọng thật của Võ Hằng):** Ra kịch bản gọn từng bước để Võ Hằng tự ghi âm, sau đó chạy `scripts/prep_user_voice.py` để lọc ồn, chuẩn hóa `-16 LUFS` và căn mốc từng từ bằng Whisper.
+   - **Âm thanh cho video hướng dẫn thao tác Reels (Chốt 09/12):** **Tắt hẳn nhạc nền (0% BGM)** xuyên suốt cả video và chân ký cuối để giữ 100% tập trung và nhịp nhanh chuẩn Reels. Chỉ giữ **giọng nói thật sạch (`-16 LUFS`) + các tiếng SFX mảnh thực tế đúng nhịp bấm** (`ui_click` / tick nhẹ khi con trỏ bấm nút và `soft_chime` mảnh lúc xoay Logo chân ký cuối). *(Nhạc piano không lời như Canon in D chỉ dùng cho video kể chuyện / chia sẻ tâm sự).*
    - **Chế độ dự phòng (Giọng AI Gemini TTS):** Bắt buộc thu **nguyên mạch 1 lần duy nhất** kèm chỉ dẫn `"Read aloud in a consistent standard Northern Vietnamese Hanoi female accent:\n"` để khóa **100% giọng nữ miền Bắc chuẩn Hà Nội**, tuyệt đối không thu rời từng cảnh gây đan xen giọng Bắc - Nam.
 5. **Chế Độ Vận Hành Tự Động Tối Đa (Chỉ Dừng Báo Khi Có Điểm Nghi Ngờ):**
    - Tự chủ chạy liền mạch toàn bộ chuỗi việc (tự chọn công cụ phù hợp nhất như ưu tiên Google Gemini khi tài khoản Google đã đăng nhập sẵn, tự Test Thật, tự kiểm định `0` lỗi lint/audio, tự hậu kỳ giọng & ghép khung hình).
