@@ -252,6 +252,52 @@ class TestTask5LandscapeAndUserVoice(unittest.TestCase):
             self.assertNotIn("Gỡ việc cho người nhiều vai", html_txt)
             self.assertNotIn("\u2014", html_txt)
 
+    def test_compile_reel_minimal_a_dual_safe_zone_and_zero_bgm(self):
+        import tempfile
+        import compile_reel_minimal_a as cm
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "demo_minimal"
+            (proj / "assets" / "screens").mkdir(parents=True, exist_ok=True)
+            (proj / "assets" / "screens" / "s1.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+
+            sb = {
+                "meta": {
+                    "title": "Demo Minimal A",
+                    "brand_name": "Võ Hằng · Mẹ Xanh Lá",
+                    "duration_sec": 10.0,
+                    "voiceover_file": "",
+                },
+                "scenes": [
+                    {
+                        "id": "sc1",
+                        "start": 0.0,
+                        "duration": 6.0,
+                        "step_label": "Bước 1 · Test tối giản",
+                        "screen_file": "assets/screens/s1.png",
+                        "zoom": {"scale": 1.45, "cx": 500, "cy": 300, "at_offset_sec": 1.0},
+                        "subtitles": [{"start": 0.2, "duration": 3.5, "text": "Bấm nút Sao chép mã."}],
+                    },
+                    {
+                        "id": "sc2",
+                        "start": 6.0,
+                        "duration": 4.0,
+                        "visual_type": "brand_signature_outro",
+                        "signature_name": "VÕ HẰNG · MẸ XANH LÁ",
+                    },
+                ],
+            }
+            sb_path = proj / "storyboard.json"
+            sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+            hf_dir = cm.compile_project(sb_path)
+            html_txt = (hf_dir / "index.html").read_text(encoding="utf-8")
+
+            self.assertIn('window.__timelines["main"] = tl;', html_txt)
+            self.assertIn("top: 366px; width: 880px; height: 910px;", html_txt)
+            self.assertNotIn("bgm", html_txt.lower())
+            self.assertNotIn("Gỡ việc cho người nhiều vai", html_txt)
+            self.assertNotIn("\u2014", html_txt)
+
 
 if __name__ == "__main__":
     unittest.main()
