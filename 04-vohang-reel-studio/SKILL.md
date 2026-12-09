@@ -23,10 +23,10 @@ Hệ thống dựng video **Ngang `16:9` (`1920x1080`, `30 fps`)** và **Dọc `
    - Chỉ dùng **Logo 1 tròn** (`vohang-logo-circle.png`) và tên **`VÕ HẰNG · MẸ XANH LÁ`**; tuyệt đối **không chèn slogan** (*"Gỡ việc cho người nhiều vai"*, *"Hệ thống số"*...) ở bất kỳ đâu trên video.
    - Trong suốt các cảnh hướng dẫn: chỉ đặt **1 Logo tròn duy nhất ở góc trên bên trái** (định kỳ trượt nhẹ chữ `Võ Hằng · Mẹ Xanh Lá` rồi thu gọn, không đặt thêm logo ở chân trang hay góc khác).
    - Cảnh cuối video luôn dùng mẫu chữ ký động **`brand_signature_outro`** (Logo 1 xoay tròn trên nền chữ chìm -> thu gọn trượt sang trái, bung thanh ngang màu xanh rừng sâu kèm đường kẻ vàng mảnh + tên `VÕ HẰNG · MẸ XANH LÁ` + con trỏ bấm Lưu & Chuông).
-2. **Bố cục Khung Hướng Dẫn Cỡ Lớn (Đặc biệt với bản Ngang `16:9` · `compile_landscape_huong_b.py`):**
-   - **Không liệt kê danh sách nhiều bước chạy dài bên dưới khung hình** làm thu nhỏ màn hình thao tác.
-   - Khung màn hình hướng dẫn phải mở rộng tối đa (`1720x864 px` trong khung `1920x1080`), cắt bỏ vùng trắng thừa của bảng tính/trình duyệt để chữ và nút bấm thật to, rõ.
-   - **Bước nào đang nói thì chỉ hiện đúng nhãn bước đó ở góc trên-phải và đúng 1 câu phụ đề đang đọc ở thanh dưới đáy** (`y=992..1062`, không đè lên màn hình hướng dẫn).
+2. **Bố cục Tối Giản Đơn Sắc (Phương Án A · Chốt 09/12) & Vùng Vàng An Toàn Kép:**
+   - **Kỷ luật màu tối giản (90-10):** Dùng nền **Linen phẳng `#F5F0E6`** (bỏ hoàn toàn lưới kẻ ô grid, bỏ thanh trình duyệt giả 3 chấm đỏ-vàng-xanh, bỏ hộp/viền/nhãn màu vàng chói hay xanh dương). Chỉ giữ **1 màu nhấn duy nhất là Xanh Đại Lâm `#1B4332`** (cho nhãn bước mảnh, khung khoanh vùng, con trỏ) và phụ đề nền tối sạch `#13221C` chữ trắng kem `#FCFBF7` (không viền vàng), cắt ngắn 6 - 10 chữ/nhịp.
+   - **Dọc `9:16` (`1080x1920`, ưu tiên cho Facebook Reels <= 80s):** Đặt toàn bộ nội dung (Logo tròn `46px`, nhãn bước, khung thao tác thật `940x910`, phụ đề) gọn trong **Vùng Vàng An Toàn Kép (`y = 290..1440`, `x = 60..940`)** để **không bị cắt đầu/đuôi khi lướt News Feed (`4:5`)** và **không bị chữ Reels (`220px` trên) + Caption (`450px` dưới) + Nút tương tác (`140px` phải) che khi bấm xem toàn màn hình**. Áp dụng **Toàn cảnh 1s -> Zoom mượt `1.35x - 1.65x` vào đúng vị trí bấm** để chữ to rõ trên điện thoại.
+   - **Ngang `16:9` (`1920x1080`, dùng cho YouTube dài / bài giảng xem máy tính):** Khung thao tác thật cỡ lớn `1780x904`, bỏ thanh trình duyệt giả và bỏ danh sách bước dài bên dưới.
 3. **Minh họa bước dùng AI (ChatGPT / Google Gemini):**
    - Khi hướng dẫn dán yêu cầu vào ChatGPT/Gemini, bắt buộc thể hiện và nói rõ **2 nhịp liên tiếp**: (A) dán câu yêu cầu bằng tiếng Việt vào ô chat -> bấm Gửi; (B) **kết quả ChatGPT trả ra là đoạn code / thành phẩm cụ thể** -> bấm nút `Sao chép mã (Copy)`.
 4. **Quy chuẩn giọng đọc (Ưu tiên giọng thật của Võ Hằng):**
@@ -66,7 +66,7 @@ Trước khi viết kịch bản đọc ghi âm cho bất kỳ video hướng d�
    - **Cảnh báo trước "Điểm hay bị dừng giữa chừng" (Màn hình cấp quyền Google):** Với mọi video Apps Script, **bắt buộc dặn trước** lúc bấm Chạy lần đầu Google sẽ hiện cảnh báo *"Ứng dụng chưa được xác minh"* -> trấn an người mới đừng sợ (vì code do chính mình tạo cho file của mình), chỉ rõ bấm **`Nâng cao -> Đi tới dự án -> Cho phép`**.
    - **Chỉ cách tự gỡ lỗi bằng ChatGPT trong 10 giây:** Dặn rõ nếu lỡ thấy ô báo lỗi màu hồng/đỏ ở góc dưới màn hình Apps Script -> bấm nút **`Sao chép`** ngay trên ô lỗi đó, dán ngược lại vào ChatGPT và nhắn *"Sửa lại trọn vẹn đoạn code giúp tôi"* -> bấm Sao chép mã dán lại là chạy.
    - **Có bước chạy thử kiểm chứng ngay:** Nhắc người xem gõ thử 1 dòng ngày hôm nay bằng chính email của mình rồi bấm Chạy để tận mắt thấy email bay vào hộp thư -> tạo cảm giác tự tin trước khi cài hẹn giờ tự động.
-   - **Câu ngắn, nhịp tự nhiên để Võ Hằng tự đọc ghi âm:** Mỗi đoạn 2 - 3 câu ngắn gần gũi, đánh dấu rõ chỗ nghỉ `0.5 - 1 giây` giữa các bước để chị cầm điện thoại/máy tính đọc liền 1 mạch không bị hụt hơi.
+   - **Câu ngắn, nhịp tự nhiên & khóa cứng độ dài chuẩn Reels (`190 - 230 từ` -> `65 - 80 giây`):** Bắt buộc đếm chính xác số từ trước khi xuất kịch bản ghi âm cho Reels (tuyệt đối không để vượt 240 từ gây kéo dài 2 - 3 phút); mỗi đoạn 1 - 2 câu ngắn gọn để Võ Hằng đọc liền 1 mạch.
 3. **Xác định định dạng:** Ngang `16:9` khung lớn làm mặc định cho bài hướng dẫn thao tác máy tính, hoặc Dọc `9:16` cho Facebook Reels ngắn `60 - 75s`.
 4. **DỪNG CHỜ VÕ HẰNG GỬI FILE GHI ÂM** (`.m4a`, `.mp3`, `.wav`, `.ogg`, `.mp4` thả trực tiếp vào chat, lưu trong `output/`, hoặc tải lên `skill-video-vohang/01_Video_Tho/`).
 
