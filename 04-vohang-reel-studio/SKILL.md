@@ -19,14 +19,19 @@ Hệ thống dựng video **Ngang `16:9` (`1920x1080`, `30 fps`)** và **Dọc `
 
 ## Quy Chuẩn Bắt Buộc (Khóa Cứng Cho Mọi Video Tiếp Theo)
 
-1. **Nhận diện thương hiệu tinh gọn (Không Slogan):**
+1. **Nhận diện thương hiệu tinh gọn (Phục vụ người xem là trung tâm · Không Show Mình Suốt Clip · Không Slogan):**
    - Chỉ dùng **Logo 1 tròn** (`vohang-logo-circle.png`) và tên **`VÕ HẰNG · MẸ XANH LÁ`**; tuyệt đối **không chèn slogan** (*"Gỡ việc cho người nhiều vai"*, *"Hệ thống số"*...) ở bất kỳ đâu trên video.
-   - Trong suốt các cảnh hướng dẫn: chỉ đặt **1 Logo tròn duy nhất ở góc trên bên trái** (định kỳ trượt nhẹ chữ `Võ Hằng · Mẹ Xanh Lá` rồi thu gọn, không đặt thêm logo ở chân trang hay góc khác).
-   - Cảnh cuối video luôn dùng mẫu chữ ký động **`brand_signature_outro`** (Logo 1 xoay tròn trên nền chữ chìm -> thu gọn trượt sang trái, bung thanh ngang màu xanh rừng sâu kèm đường kẻ vàng mảnh + tên `VÕ HẰNG · MẸ XANH LÁ` + con trỏ bấm Lưu & Chuông).
-2. **Bố cục Tối Giản Đơn Sắc (Phương Án A · Chốt 09/12) & Vùng Vàng An Toàn Kép:**
-   - **Kỷ luật màu tối giản (90-10):** Dùng nền **Linen phẳng `#F5F0E6`** (bỏ hoàn toàn lưới kẻ ô grid, bỏ thanh trình duyệt giả 3 chấm đỏ-vàng-xanh, bỏ hộp/viền/nhãn màu vàng chói hay xanh dương). Chỉ giữ **1 màu nhấn duy nhất là Xanh Đại Lâm `#1B4332`** (cho nhãn bước mảnh, khung khoanh vùng, con trỏ) và phụ đề nền tối sạch `#13221C` chữ trắng kem `#FCFBF7` (không viền vàng), cắt ngắn 6 - 10 chữ/nhịp.
-   - **Dọc `9:16` (`1080x1920`, ưu tiên cho Facebook Reels <= 80s):** Đặt toàn bộ nội dung (Logo tròn `46px`, nhãn bước, khung thao tác thật `940x910`, phụ đề) gọn trong **Vùng Vàng An Toàn Kép (`y = 290..1440`, `x = 60..940`)** để **không bị cắt đầu/đuôi khi lướt News Feed (`4:5`)** và **không bị chữ Reels (`220px` trên) + Caption (`450px` dưới) + Nút tương tác (`140px` phải) che khi bấm xem toàn màn hình**. Áp dụng **Toàn cảnh 1s -> Zoom mượt `1.35x - 1.65x` vào đúng vị trí bấm** để chữ to rõ trên điện thoại.
+   - **LUẬT CỨNG TỐI GIẢN:** Trong suốt các cảnh hướng dẫn thao tác, **KHÔNG gắn logo nhỏ ở góc trên, KHÔNG gắn thanh tiến độ (progress bar)** vì Facebook Reels đã tự hiển thị avatar/tên trang và thanh chạy video.
+   - **Logo 1 + `VÕ HẰNG · MẸ XANH LÁ`** chỉ xuất hiện **1 lần duy nhất ở cảnh chữ ký cuối video** (`brand_signature_outro`: Logo 1 xoay tròn trên nền chữ chìm -> trượt sang trái, bung thanh Xanh Lá `#1A4D38` + tên `VÕ HẰNG · MẸ XANH LÁ` + con trỏ bấm Lưu & Chuông).
+2. **Bố cục Nắng Mai Tối Giản (4 Thành Phần Duy Nhất) & Vùng Vàng An Toàn Kép:**
+   - **Chỉ giữ ĐÚNG 4 thành phần trong khung hướng dẫn (cấm nhét thừa chi tiết):**
+     1. **Nền Nắng Mai sáng sạch (`#FFFDF7` chuyển cực nhẹ xuống `#FAF1DC`)** — giữ đúng độ ấm Nắng Mai nhưng sáng rõ, không bị xỉn/trầm.
+     2. **1 dòng tiêu đề bước gọn gàng** màu Xanh Lá `#1E563F` (không logo, không nút viên thuốc màu, không progress bar).
+     3. **Ảnh chụp màn hình thật 100% không viền cứng** (nổi bằng bóng đổ nắng mềm) + **1 điểm nhấn duy nhất màu Vàng Mật Nắng Mai (`#D98A1A`)** khi khoanh vùng và zoom mượt `1.35x - 1.55x` vào đúng nút/dòng cần bấm.
+     4. **Thanh phụ đề tối giản bên dưới** nền Xanh Lá sạch `#1A4D38`, chữ trắng kem `#FFFDF7` (không viền, không vạch trang trí), cắt ngắn 6 - 10 chữ/nhịp.
+   - **Dọc `9:16` (`1080x1920`, ưu tiên cho Facebook Reels <= 80s):** Đặt toàn bộ 4 thành phần gọn trong **Vùng Vàng An Toàn Kép (`y = 290..1440`, `x = 60..940`)** để **không bị cắt đầu/đuôi khi lướt News Feed (`4:5`)** và **không bị chữ Reels (`220px` trên) + Caption (`450px` dưới) + Nút tương tác (`140px` phải) che khi bấm xem toàn màn hình**.
    - **Ngang `16:9` (`1920x1080`, dùng cho YouTube dài / bài giảng xem máy tính):** Khung thao tác thật cỡ lớn `1780x904`, bỏ thanh trình duyệt giả và bỏ danh sách bước dài bên dưới.
+   - **Luật 100% Ảnh Chụp Màn Hình Thật & Cổng Duyệt Bảng Ảnh (Contact Sheet):** Mọi bước thao tác trên công cụ (Drive, Gemini, ChatGPT, Apps Script, Hộp thoại quyền, Hẹn giờ) **bắt buộc dùng ảnh chụp màn hình thật khớp đúng tên hàm và cài đặt của bài hiện tại** (tuyệt đối không dùng lại ảnh bài cũ, không thay bằng thẻ vẽ minh họa). Bắt buộc che mờ avatar/email cá nhân, cắt sạch thanh lịch sử chat cá nhân (sidebar Gemini/ChatGPT) và **gửi bảng ảnh kịch bản thật (`contact-sheet.jpg`) để Võ Hằng duyệt trước khi render MP4**.
 3. **Minh họa bước dùng AI (ChatGPT / Google Gemini):**
    - Khi hướng dẫn dán yêu cầu vào ChatGPT/Gemini, bắt buộc thể hiện và nói rõ **2 nhịp liên tiếp**: (A) dán câu yêu cầu bằng tiếng Việt vào ô chat -> bấm Gửi; (B) **kết quả ChatGPT trả ra là đoạn code / thành phẩm cụ thể** -> bấm nút `Sao chép mã (Copy)`.
 4. **Quy chuẩn giọng đọc & Âm thanh tối giản (Ưu tiên giọng thật của Võ Hằng):**
@@ -89,9 +94,9 @@ python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\prep_user
      ```powershell
      python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_landscape_huong_b.py" --storyboard "<project>\storyboard.json"
      ```
-   - **Bản Dọc `9:16` Facebook Reels:**
+   - **Bản Dọc `9:16` Facebook Reels (Nắng Mai Tối Giản 4 thành phần):**
      ```powershell
-     python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_huong_b.py" --storyboard "<project>\storyboard.json"
+     python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_minimal_a.py" --storyboard "<project>\storyboard.json"
      ```
 4. Chạy `npx --yes hyperframes check --json` (bắt buộc `0` lỗi lint, `0` lỗi audio) và `npx --yes hyperframes snapshot` chụp từng bước, xuất Artifact Cổng duyệt mở cạnh khung chat.
 

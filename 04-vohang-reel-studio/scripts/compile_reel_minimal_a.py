@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Compile a Minimalist Option A 9:16 (1080x1920 @ 30fps) Facebook Reels tutorial composition
+"""Compile a Stripped-Down Minimalist Morning-Sun 9:16 (1080x1920 @ 30fps) Facebook Reels tutorial composition
 with Dual Safe-Zone (Facebook Feed 4:5 + Full-Screen Reels) and Screen-Studio smooth zoom:
-- Solid flat Linen background (#F5F0E6): 0 grid, 0 fake 3-dot browser bar, 0 yellow borders/badges.
-- Single accent color: Forest Green (#1B4332) for step label, focus ring, cursor, progress line.
+- Strictly 4 visual elements during tutorial scenes (NO progress bar, NO top-left small logo, NO hard card border):
+  1. Bright Morning-Sun sunlit gradient background (#FFFDF7 -> #FAF1DC).
+  2. Clean single-line step typography (#1E563F) at top of safe zone.
+  3. Borderless 100% real-screenshot card with soft sunlit drop shadow + single Morning-Sun Gold (#D98A1A) focus box.
+  4. Clean Forest-Emerald subtitle pill (#1A4D38) with cream-white text (#FFFDF7), zero borders or stripes.
 - Dual Safe-Zone lock: ALL visible content sits inside y=290..1440, x=60..940 so nothing is cropped
   on Facebook News Feed (4:5) AND nothing is covered by Reels top header (220px), bottom caption (450px),
   or right action rail (140px).
 - Audio: 0% BGM by default for tutorial Reels (clean user voice + subtle click/tick SFX + soft chime at outro).
-- Closing signature: brand_signature_outro (Logo 1 + VÕ HẰNG · MẸ XANH LÁ, 0 slogan) centered inside the safe zone.
+- Closing signature: Logo 1 + VÕ HẰNG · MẸ XANH LÁ (0 slogan) appears ONCE at the end as the brand signature.
 """
 import argparse
 import html
@@ -134,14 +137,6 @@ def compile_project(sb_path: Path) -> Path:
     gsap_blocks: list[str] = []
     srt_entries: list[str] = []
     srt_idx = 1
-
-    outro_start = total_dur
-    for sc in sb["scenes"]:
-        if sc.get("visual_type") == "brand_signature_outro":
-            outro_start = min(outro_start, float(sc["start"]))
-
-    if outro_start < total_dur:
-        gsap_blocks.append(f"tl.to('#vh-safe-logo', {{ autoAlpha: 0, duration: 0.22 }}, {max(0.0, outro_start - 0.1):.2f});")
 
     for idx_s, sc in enumerate(sb["scenes"], start=1):
         sid = f"sc{idx_s}"
@@ -376,77 +371,67 @@ def compile_project(sb_path: Path) -> Path:
       @font-face {{ font-family: "BeVietnamPro"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: block; }}
 
       :root {{
-        --linen: #F5F0E6;
-        --card: #FCFBF7;
+        --sun-top: #FFFDF7;
+        --sun-bot: #FAF1DC;
+        --card: #FFFDF7;
         --ink: #13221C;
-        --forest: #1B4332;
+        --forest: #1A4D38;
+        --step-green: #1E563F;
+        --sun-gold: #D98A1A;
         --muted: #4A5D52;
       }}
 
       * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-      html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: var(--linen); color: var(--ink); font-family: "BeVietnamPro", sans-serif; }}
-      #root {{ position: relative; width: 1080px; height: 1920px; background: var(--linen); overflow: hidden; }}
-
-      /* Thin minimal progress bar at top of Dual Safe Zone (y=288px) */
-      .progress-track {{ position: absolute; top: 286px; left: 60px; width: 880px; height: 3px; background: rgba(27,67,50,0.12); border-radius: 99px; z-index: 60; }}
-      .progress-fill {{ width: 100%; height: 100%; background: var(--forest); border-radius: 99px; transform-origin: 0% 50%; }}
+      html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: linear-gradient(180deg, var(--sun-top) 0%, var(--sun-bot) 100%); color: var(--ink); font-family: "BeVietnamPro", sans-serif; }}
+      #root {{ position: relative; width: 1080px; height: 1920px; background: linear-gradient(180deg, var(--sun-top) 0%, var(--sun-bot) 100%); overflow: hidden; }}
 
       .clip {{ position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }}
 
-      /* Single Logo 1 inside Dual Safe Zone (y=302px, x=60px) */
-      #vh-safe-logo {{
-        position: absolute; top: 302px; left: 60px; width: 46px; height: 46px; z-index: 48;
-        border-radius: 50%; overflow: hidden;
-        border: 2px solid var(--forest); background: var(--card);
-        box-shadow: 0 4px 12px rgba(27,67,50,0.12);
-      }}
-      #vh-safe-logo img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
-
-      /* Minimalist Step Label (clean Forest Green text only, zero yellow box!) */
+      /* Minimalist Step Label ONLY (NO progress bar, NO top logo, NO colored pill) */
       .step-label-line {{
-        position: absolute; top: 309px; left: 122px; width: 818px; height: 34px;
-        font-size: 24px; font-weight: 800; color: var(--forest);
+        position: absolute; top: 314px; left: 60px; width: 880px; height: 38px;
+        font-size: 26px; font-weight: 800; color: var(--step-green);
         letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         display: flex; align-items: center;
       }}
 
-      /* Floating Minimalist Tutorial Stage inside Dual Safe Zone (x=60..940, y=366..1276) */
+      /* Borderless Floating Tutorial Stage inside Dual Safe Zone (x=60..940, y=366..1276) */
       .minimal-stage {{
         position: absolute; left: 60px; top: 366px; width: 880px; height: 910px;
-        border-radius: 22px; overflow: hidden;
+        border-radius: 24px; overflow: hidden;
         background: #FFFFFF;
-        border: 1.5px solid rgba(27,67,50,0.16);
-        box-shadow: 0 18px 46px rgba(27,67,50,0.11);
+        border: none;
+        box-shadow: 0 22px 54px rgba(138,104,42,0.14), 0 4px 14px rgba(26,77,56,0.06);
       }}
       .camera-rig {{ position: relative; width: 880px; height: 910px; background: #FFFFFF; }}
       .screen-img {{ position: absolute; inset: 0; width: 880px; height: 910px; object-fit: cover; display: block; }}
 
-      /* Single-accent Forest Green focus box (clean, calm, zero rainbow clutter) */
+      /* Single Morning-Sun Gold focus box (the ONLY warm visual accent on screen) */
       .hl-box {{
         position: absolute; border-radius: 12px;
-        border: 3.5px solid var(--forest);
-        background: rgba(27,67,50,0.06);
-        box-shadow: 0 0 0 4px rgba(27,67,50,0.16);
+        border: 4px solid var(--sun-gold);
+        background: rgba(217,138,26,0.10);
+        box-shadow: 0 0 0 4px rgba(217,138,26,0.18);
         pointer-events: none; z-index: 24;
       }}
       .ui-cursor {{
         position: absolute; left: 0; top: 0; width: 42px; height: 42px;
         z-index: 36; pointer-events: none;
-        filter: drop-shadow(0 5px 10px rgba(19,34,28,0.32));
+        filter: drop-shadow(0 5px 10px rgba(19,34,28,0.30));
       }}
       .ui-ripple {{
         position: absolute; width: 64px; height: 64px; margin-left: -32px; margin-top: -32px;
-        border-radius: 50%; border: 3.5px solid var(--forest); background: rgba(27,67,50,0.16);
+        border-radius: 50%; border: 3.5px solid var(--sun-gold); background: rgba(217,138,26,0.18);
         z-index: 34; opacity: 0; pointer-events: none;
       }}
 
-      /* Clean Minimal Subtitle inside Dual Safe Zone (y=1304..1414, zero yellow border!) */
+      /* Clean Minimal Subtitle inside Dual Safe Zone (y=1304..1414, zero border or stripe) */
       .sub-clip {{ z-index: 50; }}
       .sub-pill {{
         position: absolute; left: 60px; top: 1304px; width: 880px; min-height: 78px;
         padding: 16px 28px; border-radius: 18px;
-        background: rgba(19,34,28,0.92);
-        box-shadow: 0 10px 26px rgba(19,34,28,0.16);
+        background: var(--forest);
+        box-shadow: 0 12px 28px rgba(26,77,56,0.18);
         display: flex; align-items: center; justify-content: center;
       }}
       .sub-txt {{
@@ -505,9 +490,6 @@ def compile_project(sb_path: Path) -> Path:
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{total_dur}">
-      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
-      <div id="vh-safe-logo"><img src="assets/brand/vohang-logo-circle.png" alt="Logo" /></div>
-
       {"".join(scene_sections)}
       {"".join(sub_sections)}
 
@@ -518,8 +500,6 @@ def compile_project(sb_path: Path) -> Path:
     <script>
       window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }});
-      gsap.set("#progress-fill", {{ scaleX: 0 }});
-      tl.to("#progress-fill", {{ scaleX: 1, duration: {total_dur}, ease: "none" }}, 0);
       {" ".join(gsap_blocks)}
       window.__timelines["main"] = tl;
       tl.seek(0, false);

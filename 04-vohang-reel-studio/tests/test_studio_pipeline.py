@@ -294,6 +294,10 @@ class TestTask5LandscapeAndUserVoice(unittest.TestCase):
 
             self.assertIn('window.__timelines["main"] = tl;', html_txt)
             self.assertIn("top: 366px; width: 880px; height: 910px;", html_txt)
+            self.assertIn("#FFFDF7", html_txt)
+            self.assertIn("#D98A1A", html_txt)
+            self.assertNotIn("progress-track", html_txt)
+            self.assertNotIn("vh-safe-logo", html_txt)
             self.assertNotIn("bgm", html_txt.lower())
             self.assertNotIn("Gỡ việc cho người nhiều vai", html_txt)
             self.assertNotIn("\u2014", html_txt)
