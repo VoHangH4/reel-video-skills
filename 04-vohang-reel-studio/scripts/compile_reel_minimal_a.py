@@ -166,6 +166,15 @@ def compile_project(sb_path: Path) -> Path:
                 f'            <div id="{sid}-btn-done" class="sig-btn is-saved">{sig_saved}</div>'
                 f"          </div>"
                 f'          <svg id="{sid}-bell" class="sig-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
+                f'          <span class="sig-sep"></span>'
+                f'          <div class="sig-socials">'
+                f'            <span class="sig-soc-badge" title="Facebook">'
+                f'              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>'
+                f"            </span>"
+                f'            <span class="sig-soc-badge" title="Zalo">'
+                f'              <span class="sig-zalo-txt">Zalo</span>'
+                f"            </span>"
+                f"          </div>"
                 f"        </div>"
                 f"      </div>"
                 f"    </div>"
@@ -476,7 +485,19 @@ def compile_project(sb_path: Path) -> Path:
         letter-spacing: 0.05em; white-space: nowrap; line-height: 1.15;
       }}
       .sig-line {{ width: 100%; height: 2px; background: rgba(245,240,230,0.45); border-radius: 2px; }}
-      .sig-actions {{ display: flex; align-items: center; gap: 22px; color: var(--card); }}
+      .sig-actions {{ display: flex; align-items: center; gap: 20px; color: var(--card); }}
+      .sig-sep {{ width: 1.5px; height: 26px; background: rgba(255,253,247,0.34); border-radius: 2px; }}
+      .sig-socials {{ display: flex; align-items: center; gap: 14px; color: var(--card); }}
+      .sig-soc-badge {{
+        width: 36px; height: 36px; border-radius: 10px;
+        border: 1.8px solid rgba(255,253,247,0.82);
+        display: inline-flex; align-items: center; justify-content: center;
+        color: var(--card);
+      }}
+      .sig-zalo-txt {{
+        font-size: 12px; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+        color: var(--card);
+      }}
       .sig-btn-wrap {{ position: relative; width: 176px; height: 42px; }}
       .sig-btn {{
         position: absolute; inset: 0; border-radius: 999px;
