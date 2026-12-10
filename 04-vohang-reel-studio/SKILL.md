@@ -63,6 +63,18 @@ Trước khi viết kịch bản đọc ghi âm cho bất kỳ video hướng d�
 3. Bấm **Lưu** và **Chạy thử thật**: xác minh **0 lỗi cú pháp đỏ (`SyntaxError`)**, thanh công cụ nhận đúng tên hàm (không báo `Không có hàm nào`), và ghi nhận toàn bộ màn hình thực tế (kể cả hộp thoại cấp quyền hay lỗi người mới hay gặp) để đưa chính xác vào hướng dẫn.
 4. Trình kết quả Test Thật + khung các bước làm cho Võ Hằng duyệt xong mới xuất Kịch bản đọc ghi âm ở Bước 1.
 
+### Bước 0.5 (BẮT BUỘC · LUẬT CỨNG): Phỏng Vấn Lấy Tình Huống Thật Của Võ Hằng & Tư Duy Đạo Diễn 4 Nhịp
+**Tuyệt đối KHÔNG tự bịa tình huống chung chung và KHÔNG viết kịch bản kiểu sách giáo khoa ("Bước 1 -> Bước 2 -> Bước 3" vô hồn).** Trước khi viết kịch bản cho bất kỳ video nào:
+1. **Đặt 2 - 3 câu hỏi nhanh phỏng vấn Võ Hằng** để lấy đúng chất người thật:
+   - *Tình huống đời thực nào khiến bạn từng bực mình / tốn thời gian với việc này?*
+   - *Trước khi dùng AI, bạn từng làm thủ công ra sao hoặc sợ rủi ro gì?*
+   - *1 câu đúc kết/góc nhìn thật của riêng bạn sau khi tự gỡ được việc này là gì?*
+2. **Dựng kịch bản theo Khung Đạo Diễn 4 Nhịp Có Tính Người** (đúc kết từ nghiên cứu thực tế `@maztheanalsyt` & `Run By Linh`):
+   - **Nhịp 1 — Nỗi đau thật / Đảo ngược nhận thức (`0 - 8s`):** Đưa ngay vào 1 tình huống cụ thể, có cảm xúc thật hoặc hệ quả rõ ràng (không mở đầu bằng *"Hôm nay mình hướng dẫn..."*).
+   - **Nhịp 2 — Góc nhìn & Tư duy riêng của Võ Hằng (`8 - 18s`):** Giải thích *vì sao cách làm cũ bị mệt* và *nguyên tắc tư duy mới là gì* (đây là điểm giúp người xem nhớ **con người** đứng sau video).
+   - **Nhịp 3 — Ứng dụng lõi (Tối đa 3 việc + Mẹo gỡ lỗi, `18 - 52s`):** Cho thấy **đầu vào lộn xộn biến thành kết quả gọn gàng cụ thể**; ưu tiên câu lệnh tiếng Việt trọn gói (người xem sửa tên thư mục/bảng ngay trong câu lệnh tiếng Việt, **không bắt sửa code lắt nhắt**); luôn nhắc mẹo **lỡ thấy lỗi đỏ thì chụp ảnh màn hình lỗi dán thẳng vào ChatGPT để tự sửa**.
+   - **Nhịp 4 — Chốt tư duy nhẹ đầu & Cầu nối bình luận (`52 - 65s`):** 1 câu đọng lại tư duy cho người đi làm nhiều vai + dẫn gọn xuống bình luận ghim để tăng tỉ lệ lưu & chia sẻ.
+
 ### Bước 1: Chốt chủ đề & Xuất Kịch Bản Đọc Ghi Âm (Chuẩn Người Mới Học AI Cơ Bản)
 1. **Chân dung khán giả mục tiêu (BẮT BUỘC bám sát khi viết mọi kịch bản):**
    - Phụ nữ văn phòng / kế toán / hành chính / mẹ bận rộn đang **mới học AI cơ bản**, **chưa từng viết code** và muốn tự làm 1 công cụ Apps Script / tự động hóa nhỏ phục vụ chính công việc hằng ngày của mình.
