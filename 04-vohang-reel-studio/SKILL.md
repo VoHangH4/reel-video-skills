@@ -142,7 +142,11 @@ python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\clone_and
 ---
 
 ## Quy Tắc Khóa Phạm Vi & Tối Ưu Tốc Độ Xưởng Video (Cố Định)
-1. **Tách cứng Khuôn cố định khỏi Dữ liệu từng tập:** Không sửa `compile_reel_minimal_a.py` / `compile_landscape_huong_b.py` khi sản xuất tập mới (trừ khi Võ Hằng yêu cầu đổi hệ thống). Tập mới chỉ tạo thư mục riêng `output/<YYYYMMDD-slug>/` gồm `storyboard.json`, ảnh thật và file tiếng.
+1. **Chống kịch bản cứng kiểu giáo án (Tư duy đạo diễn kiểu Maz + Chất người Võ Hằng):**
+   - **Cấm bỏ qua Bước 0.5:** Tuyệt đối không viết kịch bản hoàn chỉnh trước khi hỏi 2–3 câu về trải nghiệm thật của Võ Hằng cho đúng tập đó.
+   - **Cấm mở bài văn mẫu chung chung** (*"Có bao giờ bạn..."*, *"Cuối tháng mở bảng ra..."*): Bắt buộc mở bằng **1 sự thật cá nhân / trải nghiệm thật** (*"Mình làm kế toán..."*, *"Mình từng bỏ cuộc mấy lần..."*).
+   - **Cấm đọc liệt kê khô khan *"Một:... Hai:... Ba:..."*:** Kể theo mạch **Tư duy giải quyết vấn đề** (*vì sao giữ cái cũ, chế thêm cái gì*) rồi chỉ cách làm bằng giọng nói chuyện tự nhiên với người bạn ngồi cạnh; kết bằng **1 đúc kết thật về cách sống/làm việc**.
+2. **Tách cứng Khuôn cố định khỏi Dữ liệu từng tập:** Không sửa `compile_reel_minimal_a.py` / `compile_landscape_huong_b.py` khi sản xuất tập mới (trừ khi Võ Hằng yêu cầu đổi hệ thống). Tập mới chỉ tạo thư mục riêng `output/<YYYYMMDD-slug>/` gồm `storyboard.json`, ảnh thật và file tiếng.
 2. **Xử lý giọng thật 1 lượt & rút gọn chuẩn Reels không mất lời:**
    - Chỉ chạy Whisper **1 lần duy nhất** trên file thu gốc; khi cắt câu vấp, siết khoảng nghỉ (`> 0.35s` -> `0.16s`) hoặc tăng tốc nhẹ (`1.06x - 1.12x` bằng `atempo` giữ nguyên cao độ giọng), tính lại mốc phụ đề trực tiếp bằng toán học (chỉ mất `3 - 5 giây`).
    - Giữ riêng file gốc, file `_clean.wav` và file `_fast112.wav` để quay lại bản cũ trong 5 giây nếu cần.
