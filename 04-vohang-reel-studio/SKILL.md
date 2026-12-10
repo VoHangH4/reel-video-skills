@@ -138,3 +138,14 @@ Khi Võ Hằng gửi video quay mặt thật:
 ```powershell
 python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\clone_and_sync_drive.py" --rescan
 ```
+
+---
+
+## Quy Tắc Khóa Phạm Vi & Tối Ưu Tốc Độ Xưởng Video (Cố Định)
+1. **Tách cứng Khuôn cố định khỏi Dữ liệu từng tập:** Không sửa `compile_reel_minimal_a.py` / `compile_landscape_huong_b.py` khi sản xuất tập mới (trừ khi Võ Hằng yêu cầu đổi hệ thống). Tập mới chỉ tạo thư mục riêng `output/<YYYYMMDD-slug>/` gồm `storyboard.json`, ảnh thật và file tiếng.
+2. **Xử lý giọng thật 1 lượt & rút gọn chuẩn Reels không mất lời:**
+   - Chỉ chạy Whisper **1 lần duy nhất** trên file thu gốc; khi cắt câu vấp, siết khoảng nghỉ (`> 0.35s` -> `0.16s`) hoặc tăng tốc nhẹ (`1.06x - 1.12x` bằng `atempo` giữ nguyên cao độ giọng), tính lại mốc phụ đề trực tiếp bằng toán học (chỉ mất `3 - 5 giây`).
+   - Giữ riêng file gốc, file `_clean.wav` và file `_fast112.wav` để quay lại bản cũ trong 5 giây nếu cần.
+3. **Cổng xem thử giá rẻ (10 giây) trước khi render MP4 (2 phút):**
+   - Bắt buộc chạy `hyperframes snapshot` xuất bảng 8 khung hình (`contact-sheet.jpg`), tự kiểm tra mắt thường từng khung (mã lệnh đồng bộ, che mờ thông tin cá nhân, vị trí khoanh vàng) và trình Võ Hằng duyệt trước khi chạy `hyperframes render`.
+4. **Đẩy Git sau mỗi lần nâng cấp skill / hoàn tất tập:** Dùng `git -c http.sslBackend=openssl push origin master` để đồng bộ cả máy văn phòng và máy ở nhà.
