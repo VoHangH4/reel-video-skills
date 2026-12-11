@@ -1,0 +1,783 @@
+#!/usr/bin/env python3
+"""Compile a 9:16 (1080x1920 @ 30fps) Hybrid Talking-Head + Real-Screen Tutorial Reel
+(Maz Balanced Proportions + Vo Hang Dai Lam Moc Deep Forest Green #0D261C + Outro 2A).
+
+Separate compiler from compile_reel_minimal_a.py (Scope-Lock Rule):
+- Single continuous background-matted talking-head video (<video muted>) synced with clean WAV (<audio>).
+- Pure GPU transforms (x/y/scale/clipPath/autoAlpha) for 0 StaticGuard pixel-snap errors.
+- 4 scene layouts:
+  1. hero_full             : Full-screen 1080x1920 talking head on real backdrop (Hook & Closing Payoff).
+  2. hero_lower_card       : Speaker shifts up gently while a real screenshot card slides up below.
+  3. split_screen          : Deep Forest Green (#0D261C) canvas -> Big Editorial Title (Sans + Italic Serif Gold)
+                             -> Huge 920x860 real screen stage (supports real PNG, live HTML Web App, or Maz plain
+                             paper prompt card + smooth Screen-Studio zoom + thin red focus ring)
+                             -> Compact auto-width subtitle pill -> Compact 29% Maz-ratio speaker window below.
+  4. brand_signature_outro : Mau 2A — Deep Forest Green canvas + Deep Emerald Glass signature card
+                             (Logo 1 + VO HANG · ME XANH LA + DA LUU gold button + bell + Facebook/Zalo, 0% BGM).
+"""
+import argparse
+import html
+import json
+import re
+import shutil
+import wave
+from pathlib import Path
+
+STUDIO_DIR = Path(__file__).resolve().parent.parent
+RESOURCES_DIR = STUDIO_DIR / "resources"
+
+CURSOR_SVG = (
+    '<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M7 4L29 16.5L18.2 19.8L13.5 30.5L7 4Z" fill="#FFFDF7" stroke="#0D261C" stroke-width="2.4" stroke-linejoin="round"/>'
+    "</svg>"
+)
+
+
+def esc(s: object) -> str:
+    return html.escape(str(s or ""), quote=True)
+
+
+def render_inline_markup(raw: str, cls: str = "sub-accent") -> str:
+    """Escape text and turn [[phrase]] into styled span/em tags."""
+    parts = re.split(r"(\[\[.*?\]\])", str(raw or ""))
+    out = []
+    for p in parts:
+        if p.startswith("[[") and p.endswith("]]"):
+            inner = esc(p[2:-2])
+            if cls == "em":
+                out.append(f"<em>{inner}</em>")
+            else:
+                out.append(f'<span class="{cls}">{inner}</span>')
+        else:
+            out.append(esc(p).replace("\n", "<br/>"))
+    return "".join(out)
+
+
+def strip_markup(raw: str) -> str:
+    return re.sub(r"\[\[(.*?)\]\]", r"\1", str(raw or "")).replace("\n", " ")
+
+
+def copy_if_needed(src: Path, dst: Path) -> None:
+    if not src.exists():
+        return
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        try:
+            if dst.stat().st_size == src.stat().st_size:
+                return
+            dst.unlink()
+        except OSError:
+            return
+    shutil.copy2(src, dst)
+
+
+def format_srt_ts(sec: float) -> str:
+    ms_total = max(0, int(round(sec * 1000)))
+    hh = ms_total // 3600000
+    rem = ms_total % 3600000
+    mm = rem // 60000
+    rem %= 60000
+    ss = rem // 1000
+    ms = rem % 1000
+    return f"{hh:02d}:{mm:02d}:{ss:02d},{ms:03d}"
+
+
+def ensure_minimal_sfx(sfx_dir: Path) -> None:
+    import numpy as np
+
+    sfx_dir.mkdir(parents=True, exist_ok=True)
+    sr = 48000
+
+    click_p = sfx_dir / "ui_click.wav"
+    if not click_p.exists():
+        n = int(0.065 * sr)
+        t = np.arange(n) / sr
+        sig = (np.sin(2 * np.pi * 1450 * t) * np.exp(-t * 110) + 0.4 * np.sin(2 * np.pi * 2600 * t) * np.exp(-t * 170)) * 0.28
+        pcm = np.clip(np.stack([sig, sig], axis=1) * 32767, -32767, 32767).astype(np.int16)
+        with wave.open(str(click_p), "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(pcm.tobytes())
+
+    chime_p = sfx_dir / "soft_chime.wav"
+    if not chime_p.exists():
+        n = int(0.42 * sr)
+        t = np.arange(n) / sr
+        sig = (np.sin(2 * np.pi * 784 * t) * np.exp(-t * 9.5) + 0.4 * np.sin(2 * np.pi * 1174.66 * t) * np.exp(-t * 13)) * 0.20
+        pcm = np.clip(np.stack([sig, sig], axis=1) * 32767, -32767, 32767).astype(np.int16)
+        with wave.open(str(chime_p), "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(pcm.tobytes())
+
+
+def render_stage_inner(sc: dict, sid: str) -> str:
+    """Render inner content of the 920x860 real-frame stage (real image, live HTML app, or Maz prompt card)."""
+    ctype = sc.get("card_type", "image")
+    if ctype == "live_webapp_pair":
+        sheet_name = Path(sc["screen_file"]).name
+        return f"""
+        <div class="live-app-stage">
+          <div class="phone-real">
+            <div class="phone-inner">
+              <div class="wa-sum">
+                <div class="wa-sum-lbl">TỔNG CHI THÁNG NÀY</div>
+                <div class="wa-sum-val">3.450.000 đ</div>
+              </div>
+              <div class="wa-card">
+                <h4>Ghi nhanh khoản chi (3 giây)</h4>
+                <div class="wa-lbl">Nội dung chi</div>
+                <div class="wa-inp">Đi chợ sáng</div>
+                <div class="wa-lbl">Số tiền (VNĐ)</div>
+                <div class="wa-inp">185.000</div>
+                <div class="wa-btn">Lưu vào Google Sheet</div>
+              </div>
+              <div class="wa-card">
+                <h4>Khoản chi gần nhất</h4>
+                <div class="wa-row"><span>Đi chợ sáng</span><span class="wa-amt">185.000 đ</span></div>
+                <div class="wa-row"><span>Sách bài tập con</span><span class="wa-amt">120.000 đ</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-real-side">
+            <img src="assets/screens/{esc(sheet_name)}" alt="" />
+            <div class="sheet-sync-bar"><span>Tự ghi vào Nhật Ký Chung</span><span>&rarr; Báo Cáo</span></div>
+          </div>
+        </div>
+        """
+    if ctype == "maz_prompt":
+        note = esc(sc.get("prompt_note", ""))
+        lead = render_inline_markup(sc.get("prompt_lead", ""), "b-ink")
+        bullets = "".join(f"<p>{render_inline_markup(b, 'b-ink')}</p>" for b in sc.get("prompt_bullets", []))
+        hl = esc(sc.get("prompt_highlight", ""))
+        note_html = f'<p class="p-note">{note}</p>' if note else ""
+        return f"""
+        <div class="maz-prompt-card">
+          {note_html}
+          <p>{lead}</p>
+          <div class="p-list">{bullets}</div>
+          <div class="p-hl">{hl}</div>
+        </div>
+        """
+    # Default: real screenshot image with optional focus ring inside zoomable camera rig
+    scr = Path(sc["screen_file"]).name
+    contain = sc.get("contain_mode", False)
+    img_cls = "screen-img is-contain" if contain else "screen-img"
+    fr = sc.get("focus_ring")
+    fr_html = (
+        f'<div id="{sid}-fr" class="focus-ring" style="left:{fr["left"]}px;top:{fr["top"]}px;width:{fr["width"]}px;height:{fr["height"]}px;"></div>'
+        if fr
+        else ""
+    )
+    return f'<div id="{sid}-cam" class="stage-cam"><img class="{img_cls}" src="assets/screens/{esc(scr)}" alt="" />{fr_html}</div>'
+
+
+def compile_project(sb_path: Path) -> Path:
+    sb = json.loads(sb_path.read_text(encoding="utf-8"))
+    project_dir = sb_path.parent
+    hf_dir = project_dir / "hf_build"
+    assets_dir = hf_dir / "assets"
+    for sub in ("fonts", "js", "brand", "screens", "video", "audio", "sfx", "bg"):
+        (assets_dir / sub).mkdir(parents=True, exist_ok=True)
+
+    for f_font in (RESOURCES_DIR / "fonts").glob("*.ttf"):
+        copy_if_needed(f_font, assets_dir / "fonts" / f_font.name)
+    copy_if_needed(RESOURCES_DIR / "js" / "gsap.min.js", assets_dir / "js" / "gsap.min.js")
+    logo_src = RESOURCES_DIR / "brand" / "vohang-logo-circle.png"
+    if not logo_src.exists():
+        logo_src = RESOURCES_DIR / "brand" / "emblem.png"
+    copy_if_needed(logo_src, assets_dir / "brand" / "vohang-logo-circle.png")
+    ensure_minimal_sfx(assets_dir / "sfx")
+
+    meta = sb["meta"]
+    total_dur = round(float(meta["duration_sec"]), 2)
+
+    # Speaker video
+    vid_rel = meta["speaker_video_file"]
+    vid_src = (project_dir / vid_rel).resolve()
+    if not vid_src.exists():
+        raise FileNotFoundError(f"Speaker video not found: {vid_src}")
+    copy_if_needed(vid_src, assets_dir / "video" / vid_src.name)
+    vid_name = vid_src.name
+    vid_dur = round(float(meta.get("speaker_video_duration_sec", total_dur)), 2)
+
+    # Room backdrop image (for seamless blurred side fill inside compact 29% speaker box)
+    bg_rel = meta.get("room_bg_file", "")
+    bg_name = ""
+    if bg_rel:
+        bg_src = (project_dir / bg_rel).resolve()
+        if bg_src.exists():
+            copy_if_needed(bg_src, assets_dir / "bg" / bg_src.name)
+            bg_name = bg_src.name
+
+    # Clean WAV voiceover
+    vo_rel = meta["voiceover_file"]
+    vo_src = (project_dir / vo_rel).resolve()
+    if not vo_src.exists():
+        raise FileNotFoundError(f"Voiceover not found: {vo_src}")
+    copy_if_needed(vo_src, assets_dir / "audio" / vo_src.name)
+    vo_name = vo_src.name
+
+    # Copy all screen assets
+    for sc in sb["scenes"]:
+        rel = sc.get("screen_file")
+        if rel:
+            s_p = (project_dir / rel).resolve()
+            if not s_p.exists():
+                raise FileNotFoundError(f"Screen asset not found: {s_p}")
+            copy_if_needed(s_p, assets_dir / "screens" / s_p.name)
+
+    scene_sections: list[str] = []
+    sub_sections: list[str] = []
+    sfx_tags: list[str] = []
+    gsap_blocks: list[str] = []
+    srt_entries: list[str] = []
+    srt_idx = 1
+
+    # Pure transform/clipPath presets for #speaker-shell (transform-origin: 50% 100%, bottom center)
+    # split_screen: scale 0.435 (470x835), y +90 -> spans y=1175..2010, clipped cleanly at top y=1356 (416px unscaled)
+    SPEAKER_MODES = {
+        "hero_full": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+        "hero_lower_card": {"x": 0, "y": -90, "scale": 1.08, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+        "split_screen": {"x": 0, "y": 90, "scale": 0.435, "autoAlpha": 1, "clipPath": "inset(416px 0px 206px 0px)", "zIndex": 14},
+        "brand_signature_outro": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+    }
+
+    first_mode = sb["scenes"][0].get("visual_type", "hero_full")
+    ic = SPEAKER_MODES[first_mode]
+    gsap_blocks.append(
+        f"gsap.set('#speaker-shell', {{ transformOrigin: '50% 100%', x: {ic['x']}, y: {ic['y']}, "
+        f"scale: {ic['scale']}, clipPath: '{ic['clipPath']}', autoAlpha: {ic['autoAlpha']}, zIndex: {ic['zIndex']} }});"
+        f"gsap.set('#vid-speaker', {{ maskImage: 'none', webkitMaskImage: 'none' }});"
+    )
+    prev_mode = first_mode
+
+    for idx_s, sc in enumerate(sb["scenes"], start=1):
+        sid = f"sc{idx_s}"
+        s_start = round(float(sc["start"]), 3)
+        s_dur = round(float(sc["duration"]), 3)
+        vtype = sc.get("visual_type", "hero_full")
+
+        if vtype != prev_mode:
+            cfg = SPEAKER_MODES[vtype]
+            if vtype == "brand_signature_outro":
+                gsap_blocks.append(
+                    f"tl.to('#speaker-shell', {{ autoAlpha: 0, duration: 0.30, ease: 'power2.inOut' }}, {s_start:.3f});"
+                )
+            elif vtype == "split_screen" or prev_mode == "split_screen":
+                # Clean crisp switch between full-screen and compact split window (no muddy intermediate frame)
+                feather = (
+                    "linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%)"
+                    if vtype == "split_screen"
+                    else "none"
+                )
+                gsap_blocks.append(
+                    f"tl.set('#speaker-shell', {{ x: {cfg['x']}, y: {cfg['y']}, scale: {cfg['scale']}, "
+                    f"clipPath: '{cfg['clipPath']}', zIndex: {cfg['zIndex']}, autoAlpha: {cfg['autoAlpha']} }}, {s_start:.3f});"
+                    f"tl.set('#vid-speaker', {{ maskImage: '{feather}', webkitMaskImage: '{feather}' }}, {s_start:.3f});"
+                )
+            else:
+                gsap_blocks.append(
+                    f"tl.to('#speaker-shell', {{ x: {cfg['x']}, y: {cfg['y']}, scale: {cfg['scale']}, "
+                    f"clipPath: '{cfg['clipPath']}', duration: 0.40, ease: 'power2.inOut' }}, {max(0.0, s_start - 0.05):.3f});"
+                )
+            prev_mode = vtype
+
+        if vtype == "hero_lower_card":
+            scr = Path(sc["screen_file"]).name
+            fr = sc.get("focus_ring")
+            fr_html = (
+                f'<div class="focus-ring" style="left:{fr["left"]}px;top:{fr["top"]}px;width:{fr["width"]}px;height:{fr["height"]}px;"></div>'
+                if fr
+                else ""
+            )
+            scene_sections.append(
+                f'<section id="{sid}" class="clip" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                f'  <div id="{sid}-lcard" class="lower-real-card">'
+                f'    <img src="assets/screens/{esc(scr)}" alt="" />{fr_html}'
+                f"  </div>"
+                f"</section>"
+            )
+            gsap_blocks.append(
+                f"gsap.set('#{sid}-lcard', {{ autoAlpha: 0, y: 34, scale: 0.97 }});"
+                f"tl.to('#{sid}-lcard', {{ autoAlpha: 1, y: 0, scale: 1, duration: 0.40, ease: 'power3.out' }}, {s_start + 0.06:.3f});"
+            )
+            sfx_tags.append(
+                f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/ui_click.wav" data-start="{s_start + 0.08:.2f}" data-duration="0.065" data-track-index="5" data-volume="0.45"></audio>'
+            )
+
+        elif vtype == "split_screen":
+            step_badge = esc(sc.get("step_badge", ""))
+            badge_html = f'<div class="ed-step-pill"><span><i class="ed-dot"></i>{step_badge}</span></div>' if step_badge else ""
+            title_top = "174px" if step_badge else "148px"
+            title_html = render_inline_markup(sc.get("editorial_title", ""), "em")
+            inner_html = render_stage_inner(sc, sid)
+            contain_cls = " contain-mode" if sc.get("contain_mode", False) else ""
+            sb_bg_html = f'<img class="sb-bg" src="assets/bg/{esc(bg_name)}" alt="" />' if bg_name else ""
+
+            scene_sections.append(
+                f'<section id="{sid}" class="clip split-scene" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                f'  <div class="forest-canvas"></div>'
+                f'  <div class="forest-grid"></div>'
+                f"  {badge_html}"
+                f'  <div id="{sid}-ttl" class="ed-title" style="top:{title_top};">{title_html}</div>'
+                f'  <div id="{sid}-stage" class="real-frame{contain_cls}">{inner_html}</div>'
+                f'  <div class="speaker-window-bg">{sb_bg_html}</div>'
+                f'  <div class="speaker-window-frame"></div>'
+                f"</section>"
+            )
+            gsap_blocks.append(
+                f"gsap.set('#{sid}-ttl', {{ autoAlpha: 0, y: -8 }});"
+                f"gsap.set('#{sid}-stage', {{ autoAlpha: 0, y: 14, scale: 0.985 }});"
+                f"tl.to('#{sid}-ttl', {{ autoAlpha: 1, y: 0, duration: 0.28, ease: 'power2.out' }}, {s_start:.3f});"
+                f"tl.to('#{sid}-stage', {{ autoAlpha: 1, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' }}, {s_start:.3f});"
+            )
+
+            # Smooth Screen-Studio Zoom inside real-frame!
+            z = sc.get("zoom")
+            if z and sc.get("card_type", "image") == "image":
+                z_sc = float(z.get("scale", 1.35))
+                z_orig = str(z.get("origin", "50% 50%"))
+                z_at = round(s_start + float(z.get("at_offset_sec", 0.75)), 3)
+                gsap_blocks.append(
+                    f"gsap.set('#{sid}-cam', {{ transformOrigin: '{z_orig}', scale: 1 }});"
+                    f"tl.to('#{sid}-cam', {{ scale: {z_sc:.3f}, duration: 0.72, ease: 'power2.inOut' }}, {z_at:.3f});"
+                )
+            if sc.get("focus_ring"):
+                gsap_blocks.append(
+                    f"gsap.set('#{sid}-fr', {{ autoAlpha: 0, scale: 0.96 }});"
+                    f"tl.to('#{sid}-fr', {{ autoAlpha: 1, scale: 1, duration: 0.28, ease: 'power2.out' }}, {s_start + 0.35:.3f});"
+                )
+            if sc.get("click_sfx", True):
+                sfx_tags.append(
+                    f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/ui_click.wav" data-start="{s_start + 0.10:.2f}" data-duration="0.065" data-track-index="{5 + (idx_s % 2)}" data-volume="0.46"></audio>'
+                )
+
+        elif vtype == "brand_signature_outro":
+            # MẪU 2A LOCKED: Deep Forest Green + Deep Emerald Glass Card + Cream & Morning-Sun Gold!
+            sig_save = esc(sc.get("save_label", "LƯU VIDEO"))
+            sig_saved = esc(sc.get("saved_label", "ĐÃ LƯU"))
+            scene_sections.append(
+                f'<section id="{sid}" class="clip outro-scene" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                f'  <div class="forest-canvas"></div>'
+                f'  <div class="forest-grid"></div>'
+                f'  <div class="sig-stage">'
+                f'    <div id="{sid}-wm" class="sig-wm-bg">'
+                f'      <div class="sig-wm-row">VÕ HẰNG &middot; MẸ XANH LÁ &middot; VÕ HẰNG</div>'
+                f'      <div class="sig-wm-row is-mid">VÕ HẰNG &middot; MẸ XANH LÁ &middot; VÕ HẰNG</div>'
+                f'      <div class="sig-wm-row">VÕ HẰNG &middot; MẸ XANH LÁ &middot; VÕ HẰNG</div>'
+                f"    </div>"
+                f'    <div id="{sid}-pill" class="sig-pill-2a">'
+                f'      <div class="sig-pill-inner">'
+                f'        <div id="{sid}-name" class="sig-name-2a">VÕ HẰNG &middot; <span>MẸ XANH LÁ</span></div>'
+                f'        <div id="{sid}-line" class="sig-line-2a"></div>'
+                f'        <div id="{sid}-acts" class="sig-actions-2a">'
+                f'          <div class="sig-btn-wrap">'
+                f'            <div id="{sid}-btn-idle" class="sig-btn-2a">{sig_save}</div>'
+                f'            <div id="{sid}-btn-done" class="sig-btn-2a is-saved">{sig_saved}</div>'
+                f"          </div>"
+                f'          <svg id="{sid}-bell" class="sig-ico-2a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
+                f'          <span class="sig-sep-2a"></span>'
+                f'          <div class="sig-socials">'
+                f'            <span class="sig-soc-2a"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></span>'
+                f'            <span class="sig-soc-2a"><span class="sig-zalo-txt">Zalo</span></span>'
+                f"          </div>"
+                f"        </div>"
+                f"      </div>"
+                f"    </div>"
+                f'    <div id="{sid}-logo" class="sig-logo-wrap">'
+                f'      <svg class="sig-ring-svg" viewBox="0 0 320 320">'
+                f'        <circle cx="160" cy="160" r="150" fill="none" stroke="#F7C97E" stroke-width="4.5" stroke-dasharray="80 22 36 22"/>'
+                f"      </svg>"
+                f'      <div class="sig-avatar"><img src="assets/brand/vohang-logo-circle.png" alt="Logo" /></div>'
+                f"    </div>"
+                f'    <div id="{sid}-rip" class="ui-ripple" style="left:456px;top:874px;"></div>'
+                f'    <div id="{sid}-cur" class="ui-cursor">{CURSOR_SVG}</div>'
+                f"  </div>"
+                f"</section>"
+            )
+            t_glide = round(s_start + 0.90, 3)
+            t_text = round(s_start + 1.40, 3)
+            t_click = round(s_start + 2.55, 3)
+            t_bell = round(s_start + 3.30, 3)
+            sfx_tags.append(f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/soft_chime.wav" data-start="{s_start + 0.12:.2f}" data-duration="0.42" data-track-index="5" data-volume="0.50"></audio>')
+            sfx_tags.append(f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/ui_click.wav" data-start="{t_click:.2f}" data-duration="0.065" data-track-index="6" data-volume="0.55"></audio>')
+            gsap_blocks.append(
+                f"gsap.set('#{sid}-wm', {{ autoAlpha: 0, scale: 1.02 }});"
+                f"gsap.set('#{sid}-logo', {{ autoAlpha: 0, scale: 0.48, rotation: -150, x: 0, y: 0 }});"
+                f"gsap.set('#{sid}-logo .sig-ring-svg', {{ rotation: 0, transformOrigin: '50% 50%' }});"
+                f"gsap.set('#{sid}-pill', {{ autoAlpha: 0, scaleX: 0.16, transformOrigin: '0% 50%' }});"
+                f"gsap.set('#{sid}-line', {{ scaleX: 0, transformOrigin: '0% 50%' }});"
+                f"gsap.set('#{sid}-name', {{ autoAlpha: 0, x: -14 }});"
+                f"gsap.set('#{sid}-acts', {{ autoAlpha: 0, y: 6 }});"
+                f"gsap.set('#{sid}-btn-done', {{ autoAlpha: 0 }});"
+                f"gsap.set('#{sid}-cur', {{ autoAlpha: 0, x: 640, y: 1020 }});"
+                f"gsap.set('#{sid}-rip', {{ autoAlpha: 0, scale: 0.35 }});"
+                f"tl.to('#{sid}-wm', {{ autoAlpha: 1, scale: 1, duration: 0.55, ease: 'power2.out' }}, {s_start:.3f});"
+                f"tl.to('#{sid}-logo', {{ autoAlpha: 1, scale: 1, rotation: 0, duration: 0.70, ease: 'back.out(1.3)' }}, {s_start + 0.05:.3f});"
+                f"tl.to('#{sid}-logo .sig-ring-svg', {{ rotation: 180, duration: {max(2.0, s_dur - 0.2):.2f}, ease: 'none' }}, {s_start:.3f});"
+                f"tl.to('#{sid}-logo', {{ x: -292, y: 0, scale: 0.62, duration: 0.60, ease: 'power3.inOut' }}, {t_glide:.3f});"
+                f"tl.to('#{sid}-pill', {{ autoAlpha: 1, scaleX: 1, duration: 0.56, ease: 'power3.out' }}, {t_glide + 0.08:.3f});"
+                f"tl.to('#{sid}-line', {{ scaleX: 1, duration: 0.40, ease: 'power2.out' }}, {t_text:.3f});"
+                f"tl.to('#{sid}-name', {{ autoAlpha: 1, x: 0, duration: 0.38, ease: 'power2.out' }}, {t_text + 0.06:.3f});"
+                f"tl.to('#{sid}-acts', {{ autoAlpha: 1, y: 0, duration: 0.32, ease: 'power2.out' }}, {t_text + 0.18:.3f});"
+                f"tl.to('#{sid}-cur', {{ autoAlpha: 1, duration: 0.14 }}, {t_click - 0.46:.3f});"
+                f"tl.to('#{sid}-cur', {{ x: 456, y: 874, duration: 0.42, ease: 'power2.inOut' }}, {t_click - 0.43:.3f});"
+                f"tl.to('#{sid}-rip', {{ autoAlpha: 0.9, scale: 1.4, duration: 0.24, ease: 'power2.out' }}, {t_click:.3f});"
+                f"tl.to('#{sid}-rip', {{ autoAlpha: 0, duration: 0.18 }}, {t_click + 0.26:.3f});"
+                f"tl.to('#{sid}-btn-done', {{ autoAlpha: 1, duration: 0.16 }}, {t_click + 0.04:.3f});"
+                f"tl.to('#{sid}-cur', {{ x: 586, y: 874, duration: 0.36, ease: 'power2.inOut' }}, {t_bell - 0.38:.3f});"
+                f"tl.to('#{sid}-bell', {{ rotation: -18, duration: 0.10, yoyo: true, repeat: 3, transformOrigin: '50% 15%' }}, {t_bell:.3f});"
+                f"tl.to('#{sid}-cur', {{ autoAlpha: 0, y: 920, duration: 0.28 }}, {t_bell + 0.55:.3f});"
+            )
+
+        # Compact auto-width subtitles positioned cleanly per scene mode
+        sub_pos_cls = {
+            "hero_full": "sub-pos-hero",
+            "hero_lower_card": "sub-pos-lower-card",
+            "split_screen": "sub-pos-split",
+            "brand_signature_outro": "sub-pos-outro",
+        }.get(vtype, "sub-pos-hero")
+
+        for idx_sub, sub in enumerate(sc.get("subtitles", []), start=1):
+            sub_id = f"{sid}_sub{idx_sub}"
+            st = round(float(sub["start"]), 3)
+            sd = round(float(sub["duration"]), 3)
+            raw_txt = str(sub["text"]).strip()
+            sub_sections.append(
+                f'<section id="{sub_id}" class="clip sub-clip" data-start="{st}" data-duration="{sd}" data-track-index="3">'
+                f'  <div class="sub-wrap {sub_pos_cls}"><div class="sub-pill">{render_inline_markup(raw_txt, "sub-accent")}</div></div>'
+                f"</section>"
+            )
+            srt_entries.append(f"{srt_idx}\n{format_srt_ts(st)} --> {format_srt_ts(st + sd)}\n{strip_markup(raw_txt)}\n")
+            srt_idx += 1
+
+    vo_start = float(meta.get("voiceover_start_sec", 0.0))
+    vo_dur = round(min(total_dur - vo_start, float(meta.get("voiceover_duration_sec", total_dur - vo_start))), 2)
+
+    html_doc = f"""<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{esc(meta.get("title", "Võ Hằng · Mẹ Xanh Lá"))}</title>
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      @font-face {{ font-family: "BeVietnamPro"; src: url("assets/fonts/BeVietnamPro-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }}
+      @font-face {{ font-family: "BeVietnamPro"; src: url("assets/fonts/BeVietnamPro-Medium.ttf") format("truetype"); font-weight: 500; font-display: block; }}
+      @font-face {{ font-family: "BeVietnamPro"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: block; }}
+      @font-face {{ font-family: "BeVietnamPro"; src: url("assets/fonts/BeVietnamPro-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }}
+      @font-face {{ font-family: "BeVietnamPro"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: block; }}
+
+      :root {{
+        --forest-deep: #0D261C;
+        --forest-mid: #133326;
+        --card: #FFFDF7;
+        --gold: #D98A1A;
+        --gold-soft: #F7C97E;
+        --accent-red: #D6453A;
+      }}
+      * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+      html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: var(--forest-deep); color: var(--card); font-family: "BeVietnamPro", sans-serif; }}
+      #root {{ position: relative; width: 1080px; height: 1920px; background: var(--forest-deep); overflow: hidden; }}
+
+      /* Continuous Matted Speaker Video Layer */
+      .speaker-shell {{
+        position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+        overflow: hidden; z-index: 4; pointer-events: none;
+      }}
+      .speaker-vid {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+
+      .clip {{ position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 8; }}
+      .outro-scene {{ z-index: 20; }}
+
+      /* Deep Forest Green Dai Lam Moc Canvas */
+      .forest-canvas {{
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(circle at 50% 24%, rgba(36, 94, 68, 0.42) 0%, rgba(14, 41, 30, 0) 62%),
+          linear-gradient(180deg, #0D261C 0%, #133326 52%, #0B1F17 100%);
+      }}
+      .forest-grid {{
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(255,253,247,0.028) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,253,247,0.028) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }}
+
+      /* Act 1 Lower Real Google Sheet Card */
+      .lower-real-card {{
+        position: absolute; left: 80px; top: 910px; width: 920px; height: 440px;
+        border-radius: 24px; overflow: hidden; background: #FFFFFF;
+        border: 3px solid rgba(255,253,247,0.95);
+        box-shadow: 0 24px 54px rgba(19,34,28,0.32);
+      }}
+      .lower-real-card img {{ width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }}
+
+      /* Split-Screen Editorial Header (Sans + Italic Serif Gold) */
+      .ed-step-pill {{
+        position: absolute; top: 100px; left: 0; width: 1080px;
+        display: flex; justify-content: center; z-index: 12;
+      }}
+      .ed-step-pill span {{
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 7px 20px; border-radius: 999px;
+        background: rgba(255,253,247,0.08);
+        border: 1px solid rgba(255,253,247,0.18);
+        font-size: 20px; font-weight: 600; color: #EDE6D6;
+      }}
+      .ed-dot {{ width: 8px; height: 8px; border-radius: 50%; background: var(--gold-soft); }}
+      .ed-title {{
+        position: absolute; left: 70px; width: 940px; z-index: 12;
+        text-align: center; font-size: 56px; font-weight: 800; line-height: 1.24;
+        color: var(--card); letter-spacing: -0.02em;
+      }}
+      .ed-title em {{
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic; font-weight: 700; color: var(--gold-soft);
+        border-bottom: 3.5px solid var(--gold); padding-bottom: 2px;
+      }}
+
+      /* Huge 920x860 Real Tutorial Stage (Maz Tall Proportions!) */
+      .real-frame {{
+        position: absolute; left: 80px; top: 332px; width: 920px; height: 860px;
+        border-radius: 26px; overflow: hidden; background: #FFFFFF; z-index: 12;
+        border: 1.5px solid rgba(255,253,247,0.22);
+        box-shadow: 0 28px 68px rgba(0,0,0,0.46), 0 0 0 1px rgba(255,253,247,0.08);
+      }}
+      .real-frame.contain-mode {{ background: #F5F5F3; }}
+      .stage-cam {{ position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }}
+      .screen-img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+      .screen-img.is-contain {{ object-fit: contain; }}
+
+      .focus-ring {{
+        position: absolute; border-radius: 10px;
+        border: 3px solid var(--accent-red);
+        box-shadow: 0 0 0 4px rgba(214,69,58,0.14);
+        pointer-events: none; z-index: 20;
+      }}
+
+      /* Maz Plain Paper Prompt Card */
+      .maz-prompt-card {{
+        width: 100%; height: 100%; background: #F3F2EE;
+        padding: 50px 56px; display: flex; flex-direction: column; justify-content: center; gap: 22px;
+        color: #1A1F1C; font-size: 27px; line-height: 1.54; font-weight: 500;
+      }}
+      .maz-prompt-card .p-note {{ color: #1A4D38; font-weight: 700; font-size: 23px; }}
+      .maz-prompt-card .b-ink {{ font-weight: 800; color: #111D17; }}
+      .maz-prompt-card .p-list {{ padding-left: 8px; display: flex; flex-direction: column; gap: 11px; }}
+      .maz-prompt-card .p-hl {{
+        margin-top: 8px; padding: 16px 20px; border-radius: 12px;
+        background: #FFFFFF; border: 2.5px solid var(--accent-red);
+        box-shadow: 0 0 0 4px rgba(214,69,58,0.10);
+        font-weight: 700; color: #16231D;
+      }}
+
+      /* Live Web App HTML + Real Google Sheet Pair */
+      .live-app-stage {{
+        width: 100%; height: 100%; background: #EFECE5;
+        display: flex; align-items: center; justify-content: center; gap: 24px; padding: 30px;
+      }}
+      .phone-real {{
+        width: 400px; height: 760px; border-radius: 34px; background: #1B2420; padding: 11px;
+        box-shadow: 0 18px 36px rgba(19,34,28,0.20); flex-shrink: 0;
+      }}
+      .phone-inner {{
+        width: 100%; height: 100%; border-radius: 25px; overflow: hidden;
+        background: #FAF5E8; padding: 20px; font-family: "Segoe UI", sans-serif; color: #13221C;
+      }}
+      .wa-sum {{ background: #1A4D38; color: #FFFDF7; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }}
+      .wa-sum-lbl {{ font-size: 13px; opacity: 0.85; letter-spacing: 0.4px; }}
+      .wa-sum-val {{ font-size: 30px; font-weight: 800; color: #F7C97E; margin-top: 4px; }}
+      .wa-card {{ background: #FFFDF7; border-radius: 16px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(19,34,28,0.06); }}
+      .wa-card h4 {{ font-size: 16px; color: #1E563F; margin-bottom: 12px; }}
+      .wa-lbl {{ font-size: 13px; font-weight: 600; color: #4A5D52; margin-bottom: 5px; }}
+      .wa-inp {{ width: 100%; padding: 11px 13px; border: 1.5px solid #E4DEC9; border-radius: 10px; font-size: 15px; background: #FFF; color: #13221C; margin-bottom: 10px; }}
+      .wa-btn {{ width: 100%; padding: 13px; border-radius: 11px; background: #D98A1A; color: #FFF; font-size: 15px; font-weight: 700; text-align: center; }}
+      .wa-row {{ display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #F0EAD8; font-size: 14px; }}
+      .wa-row:last-child {{ border-bottom: 0; }}
+      .wa-amt {{ font-weight: 700; color: #1A4D38; }}
+      .sheet-real-side {{
+        flex: 1; height: 760px; border-radius: 18px; overflow: hidden; background: #FFF;
+        border: 1px solid rgba(26,77,56,0.15); box-shadow: 0 10px 24px rgba(19,34,28,0.08);
+        display: flex; flex-direction: column;
+      }}
+      .sheet-real-side img {{ width: 100%; flex: 1; object-fit: cover; object-position: left top; }}
+      .sheet-sync-bar {{
+        padding: 14px 18px; background: #FFFFFF; border-top: 1px solid #E6E8E6;
+        font-size: 16px; font-weight: 700; color: #1A4D38; display: flex; justify-content: space-between;
+      }}
+
+      /* Compact 29% Speaker Window Background + Crisp Frame Border */
+      .speaker-window-bg {{
+        position: absolute; left: 100px; top: 1356px; width: 880px; height: 564px;
+        border-radius: 32px 32px 0 0; overflow: hidden; z-index: 10; background: #D8D4C8;
+      }}
+      .speaker-window-bg .sb-bg {{
+        position: absolute; inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px);
+        object-fit: cover; object-position: 50% 25%;
+        filter: blur(12px) brightness(0.98);
+      }}
+      .speaker-window-frame {{
+        position: absolute; left: 100px; top: 1356px; width: 880px; height: 564px;
+        border-radius: 32px 32px 0 0; z-index: 18; pointer-events: none;
+        border: 2px solid rgba(255,253,247,0.22); border-bottom: none;
+        box-shadow: 0 -10px 44px rgba(0,0,0,0.38);
+      }}
+
+      /* Compact Auto-Width Subtitle Pills */
+      .sub-clip {{ z-index: 50; }}
+      .sub-wrap {{
+        position: absolute; left: 60px; width: 960px;
+        display: flex; justify-content: center;
+      }}
+      .sub-pos-hero {{ top: 1340px; }}
+      .sub-pos-lower-card {{ top: 1368px; }}
+      .sub-pos-split {{ top: 1232px; }}
+      .sub-pos-outro {{ top: 1220px; }}
+      .sub-pill {{
+        display: inline-block; max-width: 900px;
+        padding: 14px 32px; border-radius: 14px;
+        background: rgba(9, 24, 18, 0.90);
+        border: 1px solid rgba(255,253,247,0.16);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.34);
+        font-size: 31px; font-weight: 600; line-height: 1.32;
+        color: var(--card); text-align: center;
+      }}
+      .sub-accent {{ color: #F9D17A; font-weight: 800; }}
+
+      /* Outro MẪU 2A (Locked Deep Forest + Deep Emerald Glass Card + Gold Accent) */
+      .ui-cursor {{
+        position: absolute; left: 0; top: 0; width: 42px; height: 42px;
+        z-index: 36; pointer-events: none;
+        filter: drop-shadow(0 5px 10px rgba(0,0,0,0.42));
+      }}
+      .ui-ripple {{
+        position: absolute; width: 64px; height: 64px; margin-left: -32px; margin-top: -32px;
+        border-radius: 50%; border: 3.5px solid var(--gold-soft); background: rgba(247,201,126,0.20);
+        z-index: 34; opacity: 0; pointer-events: none;
+      }}
+      .sig-stage {{ position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }}
+      .sig-wm-bg {{
+        position: absolute; top: 680px; left: -80px; right: -80px;
+        display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0;
+      }}
+      .sig-wm-row {{
+        font-size: 76px; font-weight: 800; letter-spacing: 0.08em; white-space: nowrap;
+        color: transparent; -webkit-text-stroke: 1.5px rgba(255,253,247,0.06); line-height: 1.06;
+      }}
+      .sig-wm-row.is-mid {{ color: rgba(255,253,247,0.075); -webkit-text-stroke: 0px; }}
+      .sig-logo-wrap {{
+        position: absolute; left: 340px; top: 670px; width: 320px; height: 320px;
+        display: flex; align-items: center; justify-content: center; z-index: 12;
+      }}
+      .sig-ring-svg {{ position: absolute; inset: 0; width: 320px; height: 320px; }}
+      .sig-avatar {{
+        width: 280px; height: 280px; border-radius: 50%; overflow: hidden;
+        background: var(--card); border: 5px solid var(--card);
+        box-shadow: 0 18px 42px rgba(0,0,0,0.42);
+      }}
+      .sig-avatar img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+      .sig-pill-2a {{
+        position: absolute; left: 210px; top: 744px; width: 736px; height: 176px;
+        border-radius: 26px;
+        background: linear-gradient(135deg, #174633 0%, #0F3123 100%);
+        border: 2px solid rgba(247,201,126,0.55);
+        box-shadow: 0 26px 60px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,253,247,0.16);
+        display: flex; align-items: center; z-index: 8;
+      }}
+      .sig-pill-inner {{
+        width: 100%; padding: 18px 34px 18px 150px;
+        display: flex; flex-direction: column; justify-content: center; gap: 14px;
+      }}
+      .sig-name-2a {{
+        font-size: 33px; font-weight: 800; color: var(--card);
+        letter-spacing: 0.04em; white-space: nowrap; line-height: 1.15;
+      }}
+      .sig-name-2a span {{ color: var(--gold-soft); }}
+      .sig-line-2a {{
+        width: 100%; height: 2px;
+        background: linear-gradient(90deg, #D98A1A 0%, rgba(247,201,126,0.22) 100%);
+        border-radius: 2px;
+      }}
+      .sig-actions-2a {{ display: flex; align-items: center; gap: 20px; color: var(--card); }}
+      .sig-sep-2a {{ width: 1.5px; height: 26px; background: rgba(255,253,247,0.26); border-radius: 2px; }}
+      .sig-socials {{ display: flex; align-items: center; gap: 14px; }}
+      .sig-soc-2a {{
+        width: 36px; height: 36px; border-radius: 10px;
+        border: 1.8px solid rgba(247,201,126,0.65);
+        display: inline-flex; align-items: center; justify-content: center;
+        color: var(--card);
+      }}
+      .sig-zalo-txt {{ font-size: 12px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--card); }}
+      .sig-btn-wrap {{ position: relative; width: 176px; height: 42px; }}
+      .sig-btn-2a {{
+        position: absolute; inset: 0; border-radius: 999px;
+        background: rgba(255,253,247,0.14); border: 1.5px solid rgba(247,201,126,0.55);
+        color: var(--card); font-size: 16px; font-weight: 800; letter-spacing: 0.05em;
+        display: flex; align-items: center; justify-content: center;
+      }}
+      .sig-btn-2a.is-saved {{
+        background: linear-gradient(135deg, #E59824 0%, #C97A12 100%);
+        border-color: #F7C97E; color: var(--card);
+        box-shadow: 0 6px 18px rgba(217,138,26,0.38);
+      }}
+      .sig-ico-2a {{ width: 26px; height: 26px; color: var(--gold-soft); flex-shrink: 0; }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{total_dur}">
+      <div id="speaker-shell" class="speaker-shell">
+        <video id="vid-speaker" class="speaker-vid" src="assets/video/{esc(vid_name)}" data-start="0" data-duration="{vid_dur:.2f}" data-track-index="0" muted playsinline preload="auto"></video>
+      </div>
+      {"".join(scene_sections)}
+      {"".join(sub_sections)}
+
+      <audio id="aud-voice" src="assets/audio/{esc(vo_name)}" data-start="{vo_start:.2f}" data-duration="{vo_dur:.2f}" data-track-index="2" data-volume="1.0"></audio>
+      {"".join(sfx_tags)}
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {{}};
+      const tl = gsap.timeline({{ paused: true }});
+      {" ".join(gsap_blocks)}
+      window.__timelines["main"] = tl;
+      tl.seek(0, false);
+    </script>
+  </body>
+</html>
+"""
+    idx_file = hf_dir / "index.html"
+    idx_file.unlink(missing_ok=True)
+    idx_file.write_text(html_doc, encoding="utf-8")
+
+    hf_json = hf_dir / "hyperframes.json"
+    hf_json.unlink(missing_ok=True)
+    hf_json.write_text(
+        json.dumps(
+            {"name": sb_path.parent.name, "entry": "index.html", "fps": 30, "width": 1080, "height": 1920, "duration": total_dur},
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    srt_file = hf_dir / "phu-de.srt"
+    srt_file.unlink(missing_ok=True)
+    srt_file.write_text("\n".join(srt_entries), encoding="utf-8")
+    print(f"[COMPILED HYBRID MAZ v2 FOREST+2A] {idx_file} (duration={total_dur}s, scenes={len(sb['scenes'])}, 0% BGM)")
+    return hf_dir
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--storyboard", required=True)
+    args = ap.parse_args()
+    compile_project(Path(args.storyboard).resolve())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

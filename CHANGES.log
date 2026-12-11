@@ -123,3 +123,6 @@
 [2026-12-10 17:12:00] Added 04-vohang-reel-studio/plans/TAP_4_VA_5_KICH_BAN_QUAY_MAT.md (Tap 4 Dashboard & Tap 5 Merge Sheets filming scripts) and pushed to GitHub master.
 [2026-12-10 17:32:20] Updated TAP_3_WEBAPP_CHI_TIEU_KICH_BAN_VA_QUAY.md with approved natural Maz-style script and locked anti-stiffness directorial rules into 04-vohang-reel-studio/SKILL.md (synced global + GitHub).
 [2026-12-10 17:38:30] Locked global rule <RULE[human_director_script_mindset]> into C:\Users\Admin\.gemini\config\AGENTS.md and created workspace AGENTS.md synced to GitHub master.
+
+[2026-12-11 09:01:30] Created separate compiler 04-vohang-reel-studio/scripts/compile_reel_hybrid_maz.py (Scope-Lock: compile_reel_minimal_a.py untouched) and prepared Tap 3 Hybrid Maz project assets + storyboard in output/20261211-reel-hybrid-webapp-chi-tieu/.
+[2026-12-11 11:06:00] Upgraded compile_reel_hybrid_maz.py to v2 (Deep Forest Green #0D261C Dai Lam Moc + Maz 920x860/29% ratio + smooth zoom + Outro 2A), rendered & verified output/CHOT-Reel-Tap3-Hybrid-WebApp-Chi-Tieu-Vo-Hang.mp4 (90.0s, 1080x1920@30fps, 40.3MB, Pinterest Photo 1 backdrop + 100% real screenshots) and updated NOI_DUNG_DANG_REELS_TAP3.md.
