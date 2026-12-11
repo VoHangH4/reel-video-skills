@@ -130,3 +130,4 @@
 [2026-12-11 13:27:30] Live-tested Tap 4 Dashboard Apps Script (dashboard_tai_chinh_gia_dinh.gs) on Vietnamese-locale Google Sheets (0 errors, auto `;` separator + `@` text format), saved verified real screenshots in plans/tap4_real_screens/, finalized plans/TAP_4_DASHBOARD_KICH_BAN_VA_QUAY.md, and pushed to GitHub master.
 [2026-12-11 13:29:15] Rewrote Tap 4 script in plans/TAP_4_DASHBOARD_KICH_BAN_VA_QUAY.md into natural spoken Vietnamese (removed written/essay phrasing) and pushed to GitHub master.
 [2026-12-11 14:07:45] Unified plans/so_chi_tieu_webapp.gs (supports CHI/THU/TRICH QUY/DAU TU, writes directly to NKC_Demo with @ text format so Dashboard auto-updates for both Tap 3 & Tap 4) and pushed to GitHub master.
+[2026-12-11 14:21:15] Added DataValidation dropdowns (Loai GD, Danh muc, Tai khoan) + A1:G500 header filter into plans/dashboard_tai_chinh_gia_dinh.gs, verified live on So_Chi_Tieu_Nhanh_Demo (0 errors), and pushed to GitHub master.

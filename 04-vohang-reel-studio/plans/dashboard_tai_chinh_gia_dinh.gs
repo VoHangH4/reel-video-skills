@@ -57,7 +57,23 @@ function taoDashboardTaiChinh() {
   nkc.getRange(2, 1, mau.length, 2).setNumberFormat("@");
   nkc.getRange(2, 1, mau.length, 7).setValues(mau);
   nkc.getRange("A1:G1").setBackground("#1A4D38").setFontColor("#FFFDF7").setFontWeight("bold");
-  nkc.getRange("F2:F25").setNumberFormat("#,##0");
+  nkc.getRange("F2:F500").setNumberFormat("#,##0");
+
+  // Gắn Dropdown (Xác thực dữ liệu) cho 3 cột Loại GD (C), Danh mục (D), Tài khoản (G) và bật Bộ lọc dòng 1
+  const ruleLoai = SpreadsheetApp.newDataValidation()
+    .requireValueInList(["CHI", "THU", "TRÍCH QUỸ", "ĐẦU TƯ"], true)
+    .setAllowInvalid(false).build();
+  const ruleDM = SpreadsheetApp.newDataValidation()
+    .requireValueInList(["Chi tiêu thiết yếu", "Lương & Thu nhập", "Tích lũy / Quỹ", "Đầu tư / Tài sản"], true)
+    .setAllowInvalid(true).build();
+  const ruleTK = SpreadsheetApp.newDataValidation()
+    .requireValueInList(["Ngân hàng", "Tiết kiệm", "Vàng", "Cổ phiếu / Quỹ mở"], true)
+    .setAllowInvalid(true).build();
+  nkc.getRange("C2:C500").setDataValidation(ruleLoai);
+  nkc.getRange("D2:D500").setDataValidation(ruleDM);
+  nkc.getRange("G2:G500").setDataValidation(ruleTK);
+  if (nkc.getFilter()) { nkc.getFilter().remove(); }
+  nkc.getRange("A1:G500").createFilter();
 
   // 2. Tạo mới hoặc làm sạch sheet Dashboard
   let db = ss.getSheetByName("Dashboard");
