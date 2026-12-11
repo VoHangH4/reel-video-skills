@@ -1,30 +1,29 @@
 # Tập 4 (Hybrid Có Mặt Thật): Dashboard Tài Chính Gia Đình Tự Động Cập Nhật
 
-## 1. Kịch bản quay mặt (~215 từ · ~75–80 giây · Nối mạch từ Tập 3)
-> **Mẹo quay tự nhiên:** Mỉm cười nhẹ ở 3 giây đầu khi mở lời *"Mình làm kế toán..."*, nói từng câu ngắn như trò chuyện với bạn ngồi đối diện, nghỉ nửa giây giữa các dòng để cắt gọn sạch.
+## 1. Kịch bản quay mặt (Văn nói đời thường · ~205 từ · ~72 giây · Nối mạch từ Tập 3)
+> **Mẹo quay tự nhiên:** Mỉm cười nhẹ ở câu đầu, nói chậm rãi như đang kể với bạn ngồi cạnh, nghỉ nửa giây giữa các dòng để cắt gọn sạch.
 
-### Hồi 1 — Sự thật cá nhân & Cái nhìn lớn (`0 – 15s` · Toàn màn hình Ảnh 1)
-- Mình làm kế toán, nên thực ra mình không mệt chuyện tính toán hay cộng trừ.
-- Cái làm mình mệt nhất là ghi chép cả tháng, nhưng mở bảng ra toàn chữ với số, không nhìn thấy bức tranh toàn cảnh.
-- Soi ví xem có lệch vài chục nghìn chỉ là cái nhìn bé.
-- Cái nhìn lớn hơn là 1 năm, 3 năm, 5 năm nữa gia đình tích lũy được bao nhiêu, hay đang bị mấy khoản tủn mủn hằng ngày làm vụn vặt hết.
+### Hồi 1 (`0 – 15s` · Toàn màn hình Ảnh 1)
+- Mình làm kế toán nên thật ra cộng trừ tính toán không làm mình mệt.
+- Cái mệt là ghi chép cả tháng trời, mà cuối cùng vẫn không biết tiền nhà mình đang đi đâu, tích lũy được bao nhiêu.
+- Soi xem ví có lệch vài chục nghìn chỉ là chuyện nhỏ thôi.
+- Cái mình cần nhìn là 1 năm, 3 năm, 5 năm nữa nhà mình gom được bao nhiêu, đừng để mấy khoản lặt vặt hằng ngày ăn hết.
 
-### Hồi 2 — Bước ngoặt tư duy & Show Dashboard thật (`15 – 36s` · Chia đôi Xanh Rừng Sâu + Dashboard thật)
-- Nên sau khi làm xong chiếc App nhập 3 giây ở video trước, mình nhờ AI dựng thêm luôn một màn hình Dashboard tổng quan.
-- Mỗi lần mình nhập một khoản thu chi, bảng này tự cập nhật ngay 3 thứ quan trọng nhất:
-- Dòng tiền vào ra và đối chiếu khớp tiền, tỷ lệ tích lũy so với kế hoạch năm, và các khoản đầu tư đang nằm ở đâu.
-- Mở lên nhìn đúng 5 giây là đủ dữ kiện để quyết định tài chính cho cả gia đình.
+### Hồi 2 (`15 – 34s` · Chia đôi Xanh Rừng Sâu + Dashboard thật)
+- Nên làm xong cái App nhập 3 giây ở video trước, mình nhờ AI dựng thêm luôn một màn hình Dashboard.
+- Cứ nhập một khoản thu chi là trên này tự nhảy hết: tiền vào ra có khớp sổ không, tháng này dư được bao nhiêu, rồi tiết kiệm hay đầu tư đang nằm ở đâu.
+- Mở ra liếc mấy giây là biết ngay tháng này có đang tiêu lố không để còn chỉnh.
 
-### Hồi 3 — Chỉ nhanh cách làm (`36 – 60s` · Chia đôi Xanh Rừng Sâu + Ảnh thật + Zoom)
-- Cách làm vẫn y hệt, bạn không cần biết viết công thức phức tạp.
-- Bạn chỉ cần chụp ảnh dòng tiêu đề bảng Nhật Ký Chung sẵn có, dán vào ChatGPT rồi nói rõ 3 chỉ số bạn muốn nhìn nhất.
-- ChatGPT sẽ trả ra trọn bộ 1 file Apps Script, bạn dán vào rồi bấm Chạy, máy tự dựng sẵn cả bảng Dashboard lẫn biểu đồ luôn.
-- Lỡ có báo lỗi đỏ, cứ chụp ảnh lỗi dán lại vào ChatGPT là sửa xong ngay.
+### Hồi 3 (`34 – 56s` · Chia đôi Xanh Rừng Sâu + Ảnh thật + Zoom)
+- Cách làm cũng chẳng cần biết code hay công thức gì đâu.
+- Bạn chụp ảnh mấy cái cột trong bảng Nhật Ký Chung sẵn có, dán vào ChatGPT rồi bảo nó dựng cho cái Dashboard theo đúng mấy số bạn muốn xem.
+- Nó trả code về, bạn dán vào Apps Script bấm Chạy là máy tự vẽ luôn cả bảng lẫn biểu đồ.
+- Lỡ chạy bị lỗi đỏ thì cứ chụp ảnh lỗi dán lại cho ChatGPT, nó sửa cho tới lúc xong.
 
-### Hồi 4 — Đúc kết thật & Dẫn xuống bình luận (`60 – 78s` · Toàn màn hình Ảnh 1 -> Chữ ký Mẫu 2A)
-- Ghi chép chi tiêu không phải để soi mình tiêu mất bao nhiêu, mà để nhìn rõ con đường tích lũy dài hạn của gia đình.
-- Khi nhìn được toàn cảnh rồi, mình bớt lo chuyện vụn vặt và ra quyết định nhẹ đầu hơn rất nhiều.
-- Câu lệnh mẫu dựng Dashboard mình ghim sẵn dưới bình luận, bạn lấy về thử trên bảng của mình, vướng chỗ nào nhắn mình gỡ cho nhé.
+### Hồi 4 (`56 – 72s` · Toàn màn hình Ảnh 1 -> Chữ ký Mẫu 2A)
+- Mình thấy ghi chi tiêu không phải để tiếc từng đồng, mà để nhìn rõ nhà mình đang đi tới đâu.
+- Nhìn rõ rồi thì bớt lo mấy chuyện lặt vặt, nhẹ đầu hẳn.
+- Câu lệnh mẫu mình để dưới comment cho bạn thử, vướng chỗ nào cứ nhắn mình nhé.
 
 ---
 
