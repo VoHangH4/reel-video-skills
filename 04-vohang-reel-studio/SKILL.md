@@ -106,10 +106,20 @@ python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\prep_user
      ```powershell
      python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_landscape_huong_b.py" --storyboard "<project>\storyboard.json"
      ```
-   - **Bản Dọc `9:16` Facebook Reels (Nắng Mai Tối Giản 4 thành phần):**
+   - **Bản Dọc `9:16` Facebook Reels (Nắng Mai Tối Giản 4 thành phần — chỉ giọng đọc):**
      ```powershell
      python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_minimal_a.py" --storyboard "<project>\storyboard.json"
      ```
+   - **Bản Dọc `9:16` Hybrid Có Mặt Thật Chuẩn Maz v2 (Đã chốt Tập 3 — Xanh Rừng Sâu Đại Lâm Mộc `#0D261C` + Ảnh 1 Cửa Sổ Cây Xanh + 100% Ảnh Màn Hình Thật + Zoom Mượt + Chữ Ký Mẫu 2A):**
+     - Tách nền video quay mặt thật lên phông cửa sổ cây xanh (`resources/backdrops/bg_window_pothos_01.jpg`, hoặc ảnh thật khác do Võ Hằng gửi):
+       ```powershell
+       python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\matte_speaker_backdrop.py" --video "<aroll_cut_rawbg.mp4>" --audio "<voice_clean.wav>" --bg "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\resources\backdrops\bg_window_pothos_01.jpg" --out "<aroll_matted.mp4>"
+       ```
+     - Biên dịch Hybrid Maz v2 (tỷ lệ Maz chuẩn: tiêu đề Sans + *Italic Serif* Vàng Nắng Mai ở trên, màn hình thật lớn `920x860` ở giữa có zoom mượt, phụ đề bo gọn, khung người thu gọn `29%` ở dưới, màn kết chữ ký **Mẫu 2A** thẻ Xanh Ngọc Sâu chữ Trắng–Vàng Nắng Mai):
+       ```powershell
+       python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_hybrid_maz.py" --storyboard "<project>\storyboard.json"
+       ```
+     - **Luật khóa phạm vi:** Không sửa đè `compile_reel_minimal_a.py`; mọi nâng cấp Hybrid có mặt chỉ cập nhật trên `compile_reel_hybrid_maz.py`. Trước khi render MP4 bắt buộc gửi bảng kịch bản gắn ảnh từng đoạn để Võ Hằng duyệt.
 4. Chạy `npx --yes hyperframes check --json` (bắt buộc `0` lỗi lint, `0` lỗi audio) và `npx --yes hyperframes snapshot` chụp từng bước, xuất Artifact Cổng duyệt mở cạnh khung chat.
 
 ### Bước 4: Xuất MP4 Full HD, Kiểm Định, Ghi Log & Đồng Bộ GitHub
