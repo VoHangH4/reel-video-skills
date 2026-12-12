@@ -131,3 +131,6 @@
 [2026-12-11 13:29:15] Rewrote Tap 4 script in plans/TAP_4_DASHBOARD_KICH_BAN_VA_QUAY.md into natural spoken Vietnamese (removed written/essay phrasing) and pushed to GitHub master.
 [2026-12-11 14:07:45] Unified plans/so_chi_tieu_webapp.gs (supports CHI/THU/TRICH QUY/DAU TU, writes directly to NKC_Demo with @ text format so Dashboard auto-updates for both Tap 3 & Tap 4) and pushed to GitHub master.
 [2026-12-11 14:21:15] Added DataValidation dropdowns (Loai GD, Danh muc, Tai khoan) + A1:G500 header filter into plans/dashboard_tai_chinh_gia_dinh.gs, verified live on So_Chi_Tieu_Nhanh_Demo (0 errors), and pushed to GitHub master.
+[2026-12-11 14:55:00] Created 4 full-interface step-by-step guide images + 1 combined overview (with red callouts, privacy masking, and mandatory ChatGPT troubleshooting footer) in output/huong-dan-lay-link-webapp/.
+[2026-12-11 14:59:45] Packaged 4 real-interface guide images + 1-click Copy Sheet link + ChatGPT troubleshooting box into single self-contained HTML file output/huong-dan-lay-link-webapp/HUONG_DAN_LAY_LINK_WEBAPP_VO_HANG.html (1.0 MB).
+[2026-12-12 14:38:15] Updated 04-vohang-reel-studio/SKILL.md (synced global copy) with 4 locked Tap 3 & Tap 4 lessons (0% AI pastel boxes, vi_VN `;`/`@` Sheets rule, natural spoken Vietnamese rubric, real backdrop priority) and pushed to GitHub master.

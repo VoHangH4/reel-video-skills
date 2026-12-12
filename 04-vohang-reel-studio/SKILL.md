@@ -120,6 +120,11 @@ python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\prep_user
        python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_hybrid_maz.py" --storyboard "<project>\storyboard.json"
        ```
      - **Luật khóa phạm vi:** Không sửa đè `compile_reel_minimal_a.py`; mọi nâng cấp Hybrid có mặt chỉ cập nhật trên `compile_reel_hybrid_maz.py`. Trước khi render MP4 bắt buộc gửi bảng kịch bản gắn ảnh từng đoạn để Võ Hằng duyệt.
+     - **4 Luật đúc kết từ Tập 3 & Tập 4 (BẮT BUỘC giữ cho mọi tập sau):**
+       1. **0% thẻ hộp màu AI (1-2-3 đỏ/vàng/xanh):** 100% khung minh họa là **ảnh chụp màn hình thật** (hoặc giao diện HTML thật / thẻ giấy trắng xám tối giản kiểu Maz có 1 viền mảnh khoanh dòng chốt).
+       2. **Chuẩn Google Sheets Tiếng Việt (`vi_VN`) khi viết Apps Script & Prompt:** Luôn tự kiểm tra locale để dùng dấu chấm phẩy `;` trong `SUMIFS`/`IFERROR`, khóa định dạng văn bản `@` cho ô tháng (`"12/2026"`), giữ nguyên cột công thức sẵn và gắn sẵn Dropdown + Bộ lọc ở bảng nhập liệu mẫu.
+       3. **Bài test Văn Nói Đời Thường:** Cấm từ văn viết/triết lý cứng miệng (*"đủ dữ kiện"*, *"bức tranh toàn cảnh"*, *"con đường tích lũy dài hạn"*); mỗi câu 10–18 từ, tự nhiên như kể chuyện với bạn ngồi cạnh.
+       4. **Ưu tiên phông quay thật trước tách nền:** Nếu quay trước tường sáng gọn/rèm cửa thật thì giữ nguyên 100% phông thật (giữ trọn sợi tóc tự nhiên, không bị cứng viền); chỉ chạy `matte_speaker_backdrop.py` khi hậu cảnh quay lộn xộn.
 4. Chạy `npx --yes hyperframes check --json` (bắt buộc `0` lỗi lint, `0` lỗi audio) và `npx --yes hyperframes snapshot` chụp từng bước, xuất Artifact Cổng duyệt mở cạnh khung chat.
 
 ### Bước 4: Xuất MP4 Full HD, Kiểm Định, Ghi Log & Đồng Bộ GitHub
