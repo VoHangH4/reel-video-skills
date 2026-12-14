@@ -12,27 +12,26 @@ Hệ thống dựng video **Ngang `16:9` (`1920x1080`, `30 fps`)** và **Dọc `
 
 - **Thư mục gốc Skill:** `D:\Antigravity\reel-video-skills\04-vohang-reel-studio`
 - **Sổ tay Đạo diễn Nghiêm khắc (BẮT BUỘC đọc trước khi lên phân cảnh):** `D:\Antigravity\reel-video-skills\04-vohang-reel-studio\references\director_playbook.md`
-- **Hồ sơ màu & chữ bắt buộc:** `D:\Antigravity\reel-video-skills\BRAND_KIT_VO_HANG.md` và `resources/brand_kit.json`
-- **Logo cố định:** `resources/brand/vohang-logo-circle.png` (Logo 1 tròn nét bút mực đen, áo linen ấm, vòng lá kép)
+- **Hồ sơ màu & chữ bắt buộc:** `D:\Antigravity\reel-video-skills\BRAND_KIT_VO_HANG.md` và `resources/brand_kit.json` (đồng bộ trực tiếp hệ màu website `byvohang.com`: Giấy màu nước 300gsm loang xanh lá cực nhẹ `paper_watercolor_sage_wash.png` · Xanh rừng trầm `#1F3A2E` · Đất nung `#A84F2F` · Chữ viết tay `Mali` + `Be Vietnam Pro`)
+- **Logo cố định (bản chính thức v2):** `resources/brand/vohang-logo-circle-v2.png` (Logo tròn minh họa chì màu áo xanh jean, bó hoa cúc tươi, má hồng đất nung, viền xanh rêu đậm; giữ bản cũ `vohang-logo-circle.png` để tương thích ngược Tập 1 - Tập 3)
 - **Kho Google Drive độc lập (tách biệt hoàn toàn với `TeleGravity`):** `skill-video-vohang/` (`resources/drive_config.json`, `resources/drive_catalog.json`, bộ nhớ đệm `D:\Antigravity\reel-video-skills\output\_drive_cache\`)
 
 ---
 
 ## Quy Chuẩn Bắt Buộc (Khóa Cứng Cho Mọi Video Tiếp Theo)
 
-1. **Nhận diện thương hiệu tinh gọn (Phục vụ người xem là trung tâm · Không Show Mình Suốt Clip · Không Slogan):**
-   - Chỉ dùng **Logo 1 tròn** (`vohang-logo-circle.png`) và tên **`VÕ HẰNG · MẸ XANH LÁ`**; tuyệt đối **không chèn slogan** (*"Gỡ việc cho người nhiều vai"*, *"Hệ thống số"*...) ở bất kỳ đâu trên video.
-   - **LUẬT CỨNG TỐI GIẢN:** Trong suốt các cảnh hướng dẫn thao tác, **KHÔNG gắn logo nhỏ ở góc trên, KHÔNG gắn thanh tiến độ (progress bar)** vì Facebook Reels đã tự hiển thị avatar/tên trang và thanh chạy video.
-   - **Logo 1 + `VÕ HẰNG · MẸ XANH LÁ`** chỉ xuất hiện **1 lần duy nhất ở cảnh chữ ký cuối video** (`brand_signature_outro`: Logo 1 xoay tròn trên nền chữ chìm -> trượt sang trái, bung thanh Xanh Lá `#1A4D38` + tên `VÕ HẰNG · MẸ XANH LÁ` + con trỏ bấm Lưu & Chuông).
-2. **Bố cục Nắng Mai Tối Giản (4 Thành Phần Duy Nhất) & Vùng Vàng An Toàn Kép:**
-   - **Chỉ giữ ĐÚNG 4 thành phần trong khung hướng dẫn (cấm nhét thừa chi tiết):**
-     1. **Nền Nắng Mai sáng sạch (`#FFFDF7` chuyển cực nhẹ xuống `#FAF1DC`)** — giữ đúng độ ấm Nắng Mai nhưng sáng rõ, không bị xỉn/trầm.
-     2. **1 dòng tiêu đề bước gọn gàng** màu Xanh Lá `#1E563F` (không logo, không nút viên thuốc màu, không progress bar).
-     3. **Ảnh chụp màn hình thật 100% không viền cứng** (nổi bằng bóng đổ nắng mềm) + **1 điểm nhấn duy nhất màu Vàng Mật Nắng Mai (`#D98A1A`)** khi khoanh vùng và zoom mượt `1.35x - 1.55x` vào đúng nút/dòng cần bấm.
-     4. **Thanh phụ đề tối giản bên dưới** nền Xanh Lá sạch `#1A4D38`, chữ trắng kem `#FFFDF7` (không viền, không vạch trang trí), cắt ngắn 6 - 10 chữ/nhịp.
-   - **Dọc `9:16` (`1080x1920`, ưu tiên cho Facebook Reels <= 80s):** Đặt toàn bộ 4 thành phần gọn trong **Vùng Vàng An Toàn Kép (`y = 290..1440`, `x = 60..940`)** để **không bị cắt đầu/đuôi khi lướt News Feed (`4:5`)** và **không bị chữ Reels (`220px` trên) + Caption (`450px` dưới) + Nút tương tác (`140px` phải) che khi bấm xem toàn màn hình**.
+1. **Nhận diện thương hiệu tinh gọn (Lành & Mộc · Đồng bộ 100% `byvohang.com` · Không Slogan):**
+   - Dùng **Logo tròn mới** (`vohang-logo-circle-v2.png`) và tên **`Võ Hằng` (`Mali`) · `MẸ XANH LÁ` · `byvohang.com`**; tuyệt đối **không chèn slogan** (*"Gỡ việc cho người nhiều vai"*, *"Hệ thống số"*...) ở bất kỳ đâu trên video.
+   - **LUẬT CỨNG TỐI GIẢN & TRIỆT YẾU TỐ AI:** Trong suốt các cảnh hướng dẫn thao tác, **KHÔNG gắn logo nhỏ ở góc trên, KHÔNG gắn thanh tiến độ (progress bar), KHÔNG dùng lưới nền phát sáng AI, KHÔNG dùng chữ nghiêng uốn lượn (`&`) hay hộp viên thuốc phát sáng**.
+   - **Logo tròn mới + `Võ Hằng · MẸ XANH LÁ`** chỉ xuất hiện **1 lần duy nhất ở Màn kết bố cục ĐỨNG chuẩn `9:16`** (`brand_signature_outro` trên nền giấy màu nước 300gsm loang xanh lá cực nhẹ có khung viền tạp chí mảnh -> Logo tròn xuất hiện chính giữa tâm -> chữ viết tay `Võ Hằng` + `MẸ XANH LÁ` -> con trỏ bấm `LƯU VIDEO` chuyển sang nút Đất nung `#A84F2F` `ĐÃ LƯU` + rung chuông + `f` / `Zalo` + `byvohang.com`).
+2. **Hệ Màu & Chất Liệu Chuẩn Đã Khóa (Giấy Vẽ Màu Nước 2 · `theme: "watercolor_paper"`):**
+   - **Nền chính (tờ giấy thật, cắt chói 100%):** Giấy vẽ màu nước 300gsm hạt nổi thật loang xanh lá cực nhẹ ở 4 góc (`resources/backdrops/paper_watercolor_sage_wash.png`, sắc ngà dịu `#ECE6D9`).
+   - **Chữ & điểm nhấn (`80% Be Vietnam Pro · 20% Viết tay Mali`):** Chữ tiêu đề chính `#1B2A22`, từ khóa `[[nhấn]]` dùng chữ viết tay `Mali Bold` màu `#1F4432` quẹt bút nhớ vàng nắng dịu (`rgba(242,206,114,0.56)`), chú thích phụ dùng `Mali` màu `#565D54`.
+   - **Khung bảng tính & Vùng nhấn:** Ảnh chụp màn hình thật co **ôm sát đúng tỷ lệ ảnh thật** (0% khoảng trắng thừa trên-dưới) nổi bằng bóng mềm mảnh; vòng khoanh & gợn sóng con trỏ dùng đúng màu **Đất nung `#A84F2F`** của nút CTA trên `byvohang.com`.
+   - **Thanh phụ đề bên dưới:** Nền **Xanh rừng trầm `#1F3A2E`** (đúng mã chân trang `byvohang.com`), chữ kem `#FAF8F4`, từ khóa vàng mật `#F5CF7E`, cắt ngắn 6 - 10 chữ/nhịp.
+   - **Dọc `9:16` (`1080x1920`, ưu tiên cho Facebook Reels <= 85s):** Đặt toàn bộ nội dung quan trọng trong **Vùng Vàng An Toàn Kép** để không bị cắt trên News Feed (`4:5`) và không bị giao diện Reels (trên `220px`, dưới `450px`, phải `140px`) che mất.
    - **Ngang `16:9` (`1920x1080`, dùng cho YouTube dài / bài giảng xem máy tính):** Khung thao tác thật cỡ lớn `1780x904`, bỏ thanh trình duyệt giả và bỏ danh sách bước dài bên dưới.
-   - **Luật 100% Ảnh Chụp Màn Hình Thật & Cổng Duyệt Bảng Ảnh (Contact Sheet):** Mọi bước thao tác trên công cụ (Drive, Gemini, ChatGPT, Apps Script, Hộp thoại quyền, Hẹn giờ) **bắt buộc dùng ảnh chụp màn hình thật khớp đúng tên hàm và cài đặt của bài hiện tại** (tuyệt đối không dùng lại ảnh bài cũ, không thay bằng thẻ vẽ minh họa). Bắt buộc che mờ avatar/email cá nhân, cắt sạch thanh lịch sử chat cá nhân (sidebar Gemini/ChatGPT) và **gửi bảng ảnh kịch bản thật (`contact-sheet.jpg`) để Võ Hằng duyệt trước khi render MP4**.
+   - **Luật 100% Ảnh Chụp Màn Hình Thật & Cổng Duyệt Bảng Ảnh Mở Toàn Bộ:** Mọi bước thao tác trên công cụ **bắt buộc dùng ảnh chụp màn hình thật khớp đúng tên hàm và cài đặt của bài hiện tại** (tuyệt đối không dùng lại ảnh bài cũ, không thay bằng thẻ hộp màu AI). Bắt buộc che mờ avatar/email cá nhân, cắt sạch sidebar chat cá nhân và **trình bảng dải ảnh mở toàn bộ (không ẩn trong carousel)** để Võ Hằng duyệt trước khi render MP4.
 3. **Minh họa bước dùng AI (ChatGPT / Google Gemini):**
    - Khi hướng dẫn dán yêu cầu vào ChatGPT/Gemini, bắt buộc thể hiện và nói rõ **2 nhịp liên tiếp**: (A) dán câu yêu cầu bằng tiếng Việt vào ô chat -> bấm Gửi; (B) **kết quả ChatGPT trả ra là đoạn code / thành phẩm cụ thể** -> bấm nút `Sao chép mã (Copy)`.
 4. **Quy chuẩn giọng đọc & Âm thanh tối giản (Ưu tiên giọng thật của Võ Hằng):**
@@ -111,25 +110,26 @@ python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\prep_user
      ```powershell
      python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_minimal_a.py" --storyboard "<project>\storyboard.json"
      ```
-   - **Bản Dọc `9:16` Hybrid Có Mặt Thật · Tổng Quản Đạo Diễn Chuẩn Maz v3 (Xanh Rừng Sâu Đại Lâm Mộc `#0D261C` + Tách Nền Ảnh 1 Cửa Sổ Cây Xanh + 5 Bố Cục Linh Hoạt `L1–L5` + Chữ Ký Mẫu 2A):**
+   - **Bản Dọc `9:16` Hybrid Có Mặt Thật · Tổng Quản Đạo Diễn Chuẩn Maz v4 (Giấy Vẽ Màu Nước 2 `theme: "watercolor_paper"` Đồng Bộ `byvohang.com` + Tách Nền Ảnh 1 Cửa Sổ Cây Xanh + 5 Bố Cục Linh Hoạt `L1–L5` + Màn Kết Đứng `9:16`):**
      - **Kiến trúc Tổng Quản (KHÔNG tách thành 4 skill rời):** Đọc `references/director_playbook.md` để chẩn đoán khách quan 1 trong 4 dạng video (`D1` Giải pháp thực chiến / `D2` Listicle công cụ / `D3` Phản biện tư duy / `D4` Mẹo nhanh 30-45s), sau đó xuất **Bảng Chọn Từng Shot** để Võ Hằng duyệt từng phân đoạn trước khi biên dịch.
+     - **Cấu hình mặc định bắt buộc trong `meta` của `storyboard.json` cho mọi tập mới:** `"theme": "watercolor_paper"`, `"speaker_window_mode": "balanced"` (khung mặt `700x822px` cân đối).
      - **Tách nền & căn khung chuẩn (khóa cứng đồng bộ từ Tập 3):** Luôn tách nền sang Ảnh 1 cửa sổ cây xanh (`resources/backdrops/bg_window_pothos_01.jpg`, hoặc ảnh thật khác do Võ Hằng chỉ định), quét toàn bộ đầu/cuối các đoạn cắt bỏ sạch khoảnh khắc quay đầu, và crop cắt ngang ngực trên tránh lộ áo trong nhăn:
        ```powershell
        python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\matte_speaker_backdrop.py" --video "<aroll_cut_rawbg.mp4>" --audio "<voice_clean.wav>" --bg "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\resources\backdrops\bg_window_pothos_01.jpg" --out "<aroll_matted.mp4>"
        ```
-     - **Biên dịch Hybrid Maz v3 (đủ 5 bố cục `L1–L5` & 7 hiệu ứng `E1–E7` trên 1 trình biên dịch duy nhất):**
-       - `L1: hero_full` (mặt toàn màn hình + `hook_overlay` `3-4.2s` đầu + `hero_zoom`/`punch_in`, phụ đề `y=1410px` thoáng dưới cằm).
+     - **Biên dịch Hybrid Maz v4 (đủ 5 bố cục `L1–L5` & 7 hiệu ứng `E1–E7` trên 1 trình biên dịch duy nhất):**
+       - `L1: hero_full` (mặt toàn màn hình + `hook_overlay` dòng nhấn `Mali` `3-4.2s` đầu + `hero_zoom`/`punch_in`, phụ đề `#1F3A2E` tại `y=1410px` thoáng dưới cằm).
        - `L2: chapter_reveal` (nhịp mở mục lớn `1.5-2.5s` trên mặt toàn màn hình + thẻ preview dưới cổ `y=1500px`, không che cằm/miệng).
-       - `L3: split_screen` (chia đôi màn hình thật `920x860` ở trên + khung mặt co gọn **`480x564px`** qua `speaker_window_compact: true`, 0% dải mờ trái/phải; tối đa 1-2 cảnh liên tiếp).
-       - `L4: screen_focus` (**ẨN HẲN MẶT** · khung màn hình phóng lớn `960x960px` + zoom cận + `cursor_click` con trỏ di chuyển bấm nút + `soft_pop.wav`; dùng khi cần đọc rõ số liệu/code/nút nhỏ VÀ làm **bộ lọc tự động giấu jump-cut hoặc đoạn mặt quay chưa ưng**).
-       - `L5: maz_prompt` (thẻ giấy kem tối giản đặt trong `L3` hoặc `L4`, 0% hộp màu AI).
+       - `L3: split_screen` (nền Giấy màu nước 300gsm loang xanh lá nhẹ + tiêu đề `Be Vietnam Pro` & từ khóa `Mali` quẹt bút nhớ + màn hình thật **co ôm sát tỷ lệ ảnh thật** không viền trắng thừa + phụ đề `#1F3A2E` căn giữa khe + khung mặt cân đối **`700x822px`** qua `speaker_window_mode: "balanced"`, tối đa 1-2 cảnh liên tiếp).
+       - `L4: screen_focus` (**ẨN HẲN MẶT** · nền Giấy màu nước 300gsm + khung màn hình thật phóng lớn ôm sát tỷ lệ tối đa `996x760px` + vòng khoanh đất nung `#A84F2F` + `cursor_click` con trỏ bấm nút + dòng chú giải đáy `focus_meta` + `soft_pop.wav`; dùng khi cần đọc rõ số liệu/code/nút nhỏ VÀ làm **bộ lọc tự động giấu jump-cut hoặc đoạn mặt quay chưa ưng**).
+       - `L5: maz_prompt` (thẻ giấy kem `#FCFBF7` đặt trong `L3` hoặc `L4`, ghi chú đầu viết tay `Mali`, 1 khung viền đất nung `#A84F2F` mảnh khoanh dòng chốt, 0% hộp màu AI).
        ```powershell
        python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_hybrid_maz.py" --storyboard "<project>\storyboard.json"
        ```
-     - **Luật khóa phạm vi & 4 Cửa Chốt Cứng:** Không sửa đè `compile_reel_minimal_a.py`; mọi nâng cấp Hybrid có mặt chỉ cập nhật tương thích ngược trên `compile_reel_hybrid_maz.py`. **TUYỆT ĐỐI tuân thủ 4 Cửa Chốt:** *(1) Chẩn đoán Dạng Video -> (2) Bảng Chọn Từng Shot để Võ Hằng chọn bố cục từng đoạn -> (3) Cổng Duyệt Bảng Ảnh (`contact-sheet.jpg`) — BẮT BUỘC DỪNG CHỜ VÕ HẰNG GÕ CHỐT trước khi chạy `hyperframes render` -> (4) Render MP4, kiểm định & đẩy GitHub.*
+     - **Luật khóa phạm vi & 4 Cửa Chốt Cứng:** Không sửa đè `compile_reel_minimal_a.py`; mọi nâng cấp Hybrid có mặt chỉ cập nhật tương thích ngược trên `compile_reel_hybrid_maz.py`. **TUYỆT ĐỐI tuân thủ 4 Cửa Chốt:** *(1) Chẩn đoán Dạng Video -> (2) Bảng Chọn Từng Shot để Võ Hằng chọn bố cục từng đoạn -> (3) Cổng Duyệt Dải Ảnh Mở Toàn Bộ — BẮT BUỘC DỪNG CHỜ VÕ HẰNG GÕ CHỐT trước khi chạy `hyperframes render` -> (4) Render MP4, kiểm định & đẩy GitHub.*
      - **5 Luật cốt lõi đúc kết từ Tập 3 & Tập 4 (BẮT BUỘC giữ cho mọi tập sau):**
-       1. **0% thẻ hộp màu AI (1-2-3 đỏ/vàng/xanh):** 100% khung minh họa là **ảnh chụp màn hình thật** (hoặc thẻ giấy kem tối giản kiểu Maz có 1 viền đỏ mảnh khoanh dòng chốt).
-       2. **Minh bạch số liệu minh họa (`demo_badge`):** Mọi cảnh hiển thị bảng số liệu tài chính mẫu bắt buộc gắn nhãn góc trên-phải `BẢN DEMO · SỐ LIỆU MINH HỌA` để tránh khán giả hiểu nhầm thu nhập thật.
+       1. **0% thẻ hộp màu AI & 0% màu phẳng gắt:** 100% khung minh họa là **ảnh chụp màn hình thật ôm sát tỷ lệ** đặt trên **Giấy vẽ màu nước 300gsm loang xanh lá cực nhẹ** + chữ viết tay `Mali` + không dùng ký tự `&` (luôn ghi `và`).
+       2. **Minh bạch số liệu minh họa (`demo_badge`):** Mọi cảnh hiển thị bảng số liệu tài chính mẫu bắt buộc gắn dòng chú thích viết tay nhỏ ngoài mép trên-phải `* Số liệu minh họa (bản demo)` (không đóng hộp viên thuốc AI đè lên bảng).
        3. **Chuẩn Google Sheets Tiếng Việt (`vi_VN`) khi viết Apps Script & Prompt:** Tự kiểm tra locale dùng dấu chấm phẩy `;` trong `SUMIFS`/`IFERROR`, khóa định dạng `@` cho ô tháng, giữ nguyên cột công thức sẵn và gắn sẵn Dropdown + Bộ lọc ở bảng mẫu.
        4. **Bài test Văn Nói Đời Thường & Chống "Hiền/Đều":** Cấm từ văn viết cứng miệng; không kéo dài quá `12s` đầu chưa thấy thành phẩm; không lặp cùng 1 bố cục quá 2 cảnh liên tiếp; ưu tiên `screen_focus` ẩn mặt để phóng to giá trị và che sạch vết cắt jump-cut.
        5. **Tách nền Ảnh 1 & Cắt khung sạch:** Luôn tách nền sang Ảnh 1 cửa sổ cây xanh (đồng bộ nhận diện) trừ khi Võ Hằng yêu cầu giữ phông thật; quét cắt bỏ mọi giây quay đầu, crop cắt ngang ngực trên tránh nhăn áo, và tuyệt đối không để thẻ/bảng che cằm hoặc miệng.

@@ -378,6 +378,138 @@ class TestTask5LandscapeAndUserVoice(unittest.TestCase):
             self.assertNotIn("bgm", html_txt.lower())
             self.assertNotIn("\u2014", html_txt)
 
+    def test_compile_reel_hybrid_maz_warm_stone_mau_b_and_outro_3a(self):
+        import tempfile
+        import compile_reel_hybrid_maz as chm
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "demo_warm_stone"
+            for sub in ("assets/video", "assets/audio", "assets/screens"):
+                (proj / sub).mkdir(parents=True, exist_ok=True)
+            (proj / "assets/video/aroll.mp4").write_bytes(b"fake-mp4")
+            (proj / "assets/audio/voice.wav").write_bytes(b"RIFF0000WAVE")
+            Image.new("RGB", (817, 457), (255, 255, 255)).save(proj / "assets/screens/dash.png")
+
+            sb = {
+                "meta": {
+                    "title": "Demo Warm Stone Mau B",
+                    "brand_name": "Võ Hằng · Mẹ Xanh Lá",
+                    "duration_sec": 18.0,
+                    "theme": "warm_stone",
+                    "speaker_window_mode": "balanced",
+                    "speaker_video_file": "assets/video/aroll.mp4",
+                    "speaker_video_duration_sec": 16.0,
+                    "voiceover_file": "assets/audio/voice.wav",
+                    "voiceover_start_sec": 0.0,
+                    "voiceover_duration_sec": 16.0,
+                },
+                "scenes": [
+                    {
+                        "id": "sc1", "visual_type": "split_screen", "start": 0.0, "duration": 6.0,
+                        "editorial_title": "Nhìn [[1 · 3 · 5 năm]]",
+                        "demo_badge": "* Số liệu minh họa (bản demo)",
+                        "screen_file": "assets/screens/dash.png",
+                        "subtitles": [{"start": 0.0, "duration": 5.0, "text": "Nhìn [[3 năm]]."}],
+                    },
+                    {
+                        "id": "sc2", "visual_type": "screen_focus", "start": 6.0, "duration": 6.0,
+                        "step_badge": "BƯỚC 01",
+                        "editorial_title": "Nối sang [[Dashboard tự nhảy]]",
+                        "demo_badge": "* Số liệu minh họa (bản demo)",
+                        "focus_meta": "Tổng Thu · Tổng Chi · % Tích lũy",
+                        "screen_file": "assets/screens/dash.png",
+                        "subtitles": [{"start": 6.0, "duration": 5.0, "text": "Tự nhảy [[chính xác]]."}],
+                    },
+                    {
+                        "id": "sc3", "visual_type": "brand_signature_outro", "start": 12.0, "duration": 6.0,
+                        "save_label": "LƯU VIDEO", "saved_label": "ĐÃ LƯU",
+                    },
+                ],
+            }
+            sb_path = proj / "storyboard.json"
+            sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+            hf_dir = chm.compile_project(sb_path)
+            html_txt = (hf_dir / "index.html").read_text(encoding="utf-8")
+
+            self.assertIn('class="theme-warm-stone"', html_txt)
+            self.assertIn("#E4DDD0", html_txt)
+            self.assertIn("speaker-window-frame is-balanced", html_txt)
+            self.assertIn("stone-demo-cap", html_txt)
+            self.assertIn("stone-focus-meta", html_txt)
+            self.assertIn("width:972px;height:544px;", html_txt)
+            self.assertIn("width:996px;height:557px;", html_txt)
+            self.assertNotIn('<div class="forest-grid"></div>', html_txt)
+            self.assertNotIn('class="sig-wm-bg"', html_txt)
+            self.assertNotIn("bgm", html_txt.lower())
+            self.assertNotIn("\u2014", html_txt)
+
+    def test_compile_reel_hybrid_maz_watercolor_paper_2_and_web_sync(self):
+        import tempfile
+        import compile_reel_hybrid_maz as chm
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "demo_wc2"
+            for sub in ("assets/video", "assets/audio", "assets/screens"):
+                (proj / sub).mkdir(parents=True, exist_ok=True)
+            (proj / "assets/video/aroll.mp4").write_bytes(b"fake-mp4")
+            (proj / "assets/audio/voice.wav").write_bytes(b"RIFF0000WAVE")
+            Image.new("RGB", (817, 457), (255, 255, 255)).save(proj / "assets/screens/dash.png")
+
+            sb = {
+                "meta": {
+                    "title": "Demo Watercolor 2 Web Sync",
+                    "brand_name": "Võ Hằng · Mẹ Xanh Lá",
+                    "duration_sec": 18.0,
+                    "theme": "watercolor_paper",
+                    "speaker_window_mode": "balanced",
+                    "speaker_video_file": "assets/video/aroll.mp4",
+                    "speaker_video_duration_sec": 16.0,
+                    "voiceover_file": "assets/audio/voice.wav",
+                    "voiceover_start_sec": 0.0,
+                    "voiceover_duration_sec": 16.0,
+                },
+                "scenes": [
+                    {
+                        "id": "sc1", "visual_type": "split_screen", "start": 0.0, "duration": 6.0,
+                        "editorial_title": "Hãy nhìn [[1 · 3 · 5 năm]]",
+                        "demo_badge": "* Số liệu minh họa (bản demo)",
+                        "screen_file": "assets/screens/dash.png",
+                        "subtitles": [{"start": 0.0, "duration": 5.0, "text": "Nhìn [[3 năm]]."}],
+                    },
+                    {
+                        "id": "sc2", "visual_type": "screen_focus", "start": 6.0, "duration": 6.0,
+                        "step_badge": "BƯỚC 01",
+                        "editorial_title": "Nối sang [[Dashboard tự nhảy]]",
+                        "focus_meta": "Tổng Thu · Tổng Chi",
+                        "screen_file": "assets/screens/dash.png",
+                        "subtitles": [{"start": 6.0, "duration": 5.0, "text": "Tự nhảy [[chính xác]]."}],
+                    },
+                    {
+                        "id": "sc3", "visual_type": "brand_signature_outro", "start": 12.0, "duration": 6.0,
+                        "save_label": "LƯU VIDEO", "saved_label": "ĐÃ LƯU", "domain": "byvohang.com",
+                    },
+                ],
+            }
+            sb_path = proj / "storyboard.json"
+            sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+            hf_dir = chm.compile_project(sb_path)
+            html_txt = (hf_dir / "index.html").read_text(encoding="utf-8")
+
+            self.assertIn("theme-watercolor", html_txt)
+            self.assertIn("paper_watercolor_sage_wash.png", html_txt)
+            self.assertIn("vohang-logo-circle-v2.png", html_txt)
+            self.assertIn('font-family: "Mali"', html_txt)
+            self.assertIn("#1F3A2E", html_txt)
+            self.assertIn("#A84F2F", html_txt)
+            self.assertIn("wc-vo-stack", html_txt)
+            self.assertIn("byvohang.com", html_txt)
+            self.assertTrue((hf_dir / "assets/bg/paper_watercolor_sage_wash.png").exists())
+            self.assertTrue((hf_dir / "assets/brand/vohang-logo-circle-v2.png").exists())
+            self.assertNotIn("bgm", html_txt.lower())
+            self.assertNotIn("\u2014", html_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -33,6 +33,16 @@ CURSOR_SVG = (
 )
 
 
+def get_image_size(path: Path) -> tuple[int, int] | None:
+    try:
+        from PIL import Image
+
+        with Image.open(path) as im:
+            return im.size
+    except Exception:
+        return None
+
+
 def esc(s: object) -> str:
     return html.escape(str(s or ""), quote=True)
 
@@ -202,10 +212,24 @@ def compile_project(sb_path: Path) -> Path:
     if not logo_src.exists():
         logo_src = RESOURCES_DIR / "brand" / "emblem.png"
     copy_if_needed(logo_src, assets_dir / "brand" / "vohang-logo-circle.png")
+    logo_v2_src = RESOURCES_DIR / "brand" / "vohang-logo-circle-v2.png"
+    if logo_v2_src.exists():
+        copy_if_needed(logo_v2_src, assets_dir / "brand" / "vohang-logo-circle-v2.png")
     ensure_minimal_sfx(assets_dir / "sfx")
 
     meta = sb["meta"]
     total_dur = round(float(meta["duration_sec"]), 2)
+    theme = str(meta.get("theme", "forest_dark"))
+    is_stone = theme == "warm_stone"
+    is_wc = theme == "watercolor_paper"
+    is_light_tight = is_stone or is_wc
+
+    wc_bg_name = ""
+    if is_wc:
+        wc_src = RESOURCES_DIR / "backdrops" / "paper_watercolor_sage_wash.png"
+        if wc_src.exists():
+            copy_if_needed(wc_src, assets_dir / "bg" / wc_src.name)
+            wc_bg_name = wc_src.name
 
     # Speaker video
     vid_rel = meta["speaker_video_file"]
@@ -250,8 +274,27 @@ def compile_project(sb_path: Path) -> Path:
     srt_idx = 1
 
     # Pure transform/clipPath presets for #speaker-shell (transform-origin: 50% 100%, bottom center)
-    compact_win = bool(meta.get("speaker_window_compact", False))
-    if compact_win:
+    win_mode = str(meta.get("speaker_window_mode", "")).strip()
+    if not win_mode:
+        if is_light_tight:
+            win_mode = "balanced"
+        elif meta.get("speaker_window_compact", False):
+            win_mode = "compact"
+        else:
+            win_mode = "wide"
+    compact_win = win_mode in ("compact", "balanced")
+
+    if win_mode == "balanced":
+        # Balanced 700x822 portrait speaker window centered at x=190..890, y=1098..1920
+        SPEAKER_MODES = {
+            "hero_full": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "chapter_reveal": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "hero_lower_card": {"x": 0, "y": -90, "scale": 1.08, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "split_screen": {"x": 0, "y": 172, "scale": 0.6481, "autoAlpha": 1, "clipPath": "inset(385px 0px 266px 0px round 40px 40px 0px 0px)", "zIndex": 14},
+            "screen_focus": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "brand_signature_outro": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+        }
+    elif win_mode == "compact":
         # Compact portrait speaker window (480x564 centered at x=300..780, y=1356..1920):
         # zero side-blur wings, crisp 28px top rounded corners, chest-up framing
         SPEAKER_MODES = {
@@ -313,6 +356,7 @@ def compile_project(sb_path: Path) -> Path:
                 )
             prev_mode = vtype
 
+        sub_inline_style = ""
         if vtype == "hero_full":
             hz = sc.get("hero_zoom")
             if hz:
@@ -408,18 +452,9 @@ def compile_project(sb_path: Path) -> Path:
         elif vtype in ("split_screen", "screen_focus"):
             is_focus = vtype == "screen_focus"
             step_badge = esc(sc.get("step_badge", ""))
-            badge_cls = "ed-step-pill is-focus" if is_focus else "ed-step-pill"
-            badge_html = f'<div class="{badge_cls}"><span><i class="ed-dot"></i>{step_badge}</span></div>' if step_badge else ""
-            if is_focus:
-                title_top = "194px" if step_badge else "166px"
-            else:
-                title_top = "174px" if step_badge else "148px"
             title_html = render_inline_markup(sc.get("editorial_title", ""), "em")
             inner_html = render_stage_inner(sc, sid)
-            contain_cls = " contain-mode" if sc.get("contain_mode", False) else ""
-
             demo_badge = esc(sc.get("demo_badge", ""))
-            demo_html = f'<div class="demo-tag">{demo_badge}</div>' if demo_badge else ""
 
             # Optional guided cursor click inside stage (E4 Cursor Guide)
             cc = sc.get("cursor_click")
@@ -432,31 +467,127 @@ def compile_project(sb_path: Path) -> Path:
                     f'<div id="{sid}-scur" class="stage-cursor">{CURSOR_SVG}</div>'
                 )
 
-            if is_focus:
-                speaker_layers = ""
-                stage_cls = f"focus-stage{contain_cls}"
-                scene_cls = "clip focus-scene"
-            else:
-                sb_bg_html = (
-                    f'<div class="speaker-window-bg"><img class="sb-bg" src="assets/bg/{esc(bg_name)}" alt="" /></div>'
-                    if (bg_name and not compact_win)
-                    else ('' if compact_win else '<div class="speaker-window-bg"></div>')
-                )
-                win_frame_cls = "speaker-window-frame is-compact" if compact_win else "speaker-window-frame"
-                speaker_layers = f'{sb_bg_html}<div class="{win_frame_cls}"></div>'
-                stage_cls = f"real-frame{contain_cls}"
-                scene_cls = "clip split-scene"
+            if is_light_tight:
+                # Warm Stone / Watercolor Paper zero-AI minimalist tight-fit layout
+                canvas_cls = "wc-canvas" if is_wc else "stone-canvas"
+                ctype = sc.get("card_type", "image")
+                img_dims = None
+                if ctype == "image" and sc.get("screen_file"):
+                    img_dims = get_image_size((project_dir / sc["screen_file"]).resolve())
 
-            scene_sections.append(
-                f'<section id="{sid}" class="{scene_cls}" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
-                f'  <div class="forest-canvas"></div>'
-                f'  <div class="forest-grid"></div>'
-                f"  {badge_html}"
-                f'  <div id="{sid}-ttl" class="ed-title" style="top:{title_top};">{title_html}</div>'
-                f'  <div id="{sid}-stage" class="{stage_cls}">{inner_html}{demo_html}{cursor_html}</div>'
-                f"  {speaker_layers}"
-                f"</section>"
-            )
+                if is_focus:
+                    max_w, max_h = 996, 760
+                    if ctype == "image":
+                        iw, ih = img_dims if img_dims else (817, 457)
+                        sf = min(max_w / iw, max_h / ih)
+                        bw, bh = int(round(iw * sf)), int(round(ih * sf))
+                    else:
+                        bw, bh = 996, 600
+                    bl = (1080 - bw) // 2
+                    if bh <= 600:
+                        tag_top = 216
+                        title_top_px = 266 if step_badge else 244
+                        bt = 468
+                    else:
+                        tag_top = 136
+                        title_top_px = 184 if step_badge else 166
+                        bt = 382
+                    sub_top_px = bt + bh + 44
+                    sub_inline_style = f' style="top:{sub_top_px}px;"'
+                    meta_txt = esc(sc.get("focus_meta", ""))
+                    focus_meta_html = (
+                        f'<div class="stone-focus-meta" style="top:{sub_top_px + 132}px;">{meta_txt}</div>'
+                        if meta_txt
+                        else ""
+                    )
+                    speaker_layers = ""
+                    stage_cls = "focus-stage stone-tight-stage"
+                    scene_cls = "clip focus-scene"
+                else:
+                    max_w, max_h = 972, 594
+                    slot_top = 354
+                    if ctype == "image":
+                        iw, ih = img_dims if img_dims else (817, 457)
+                        sf = min(max_w / iw, max_h / ih)
+                        bw, bh = int(round(iw * sf)), int(round(ih * sf))
+                    else:
+                        bw, bh = 972, 556
+                    bl = (1080 - bw) // 2
+                    bt = slot_top + (max_h - bh) // 2
+                    tag_top = 122
+                    title_top_px = 166 if step_badge else 154
+                    focus_meta_html = ""
+                    win_frame_cls = (
+                        "speaker-window-frame is-balanced"
+                        if win_mode == "balanced"
+                        else ("speaker-window-frame is-compact" if win_mode == "compact" else "speaker-window-frame")
+                    )
+                    speaker_layers = f'<div class="{win_frame_cls}"></div>'
+                    stage_cls = "real-frame stone-tight-stage"
+                    scene_cls = "clip split-scene"
+
+                badge_html = (
+                    f'<div class="stone-step-tag" style="top:{tag_top}px;">{step_badge}</div>'
+                    if step_badge
+                    else ""
+                )
+                title_top = f"{title_top_px}px"
+                stage_style = f' style="left:{bl}px;top:{bt}px;width:{bw}px;height:{bh}px;"'
+                demo_cap_html = (
+                    f'<div class="stone-demo-cap" style="top:{bt - 34}px;right:{1080 - (bl + bw) + 4}px;">{demo_badge}</div>'
+                    if demo_badge
+                    else ""
+                )
+                scene_sections.append(
+                    f'<section id="{sid}" class="{scene_cls}" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                    f'  <div class="{canvas_cls}"></div>'
+                    f"  {badge_html}"
+                    f'  <div id="{sid}-ttl" class="ed-title" style="top:{title_top};">{title_html}</div>'
+                    f"  {demo_cap_html}"
+                    f'  <div id="{sid}-stage" class="{stage_cls}"{stage_style}>{inner_html}{cursor_html}</div>'
+                    f"  {focus_meta_html}"
+                    f"  {speaker_layers}"
+                    f"</section>"
+                )
+            else:
+                badge_cls = "ed-step-pill is-focus" if is_focus else "ed-step-pill"
+                badge_html = f'<div class="{badge_cls}"><span><i class="ed-dot"></i>{step_badge}</span></div>' if step_badge else ""
+                if is_focus:
+                    title_top = "194px" if step_badge else "166px"
+                else:
+                    title_top = "174px" if step_badge else "148px"
+                contain_cls = " contain-mode" if sc.get("contain_mode", False) else ""
+                demo_html = f'<div class="demo-tag">{demo_badge}</div>' if demo_badge else ""
+
+                if is_focus:
+                    speaker_layers = ""
+                    stage_cls = f"focus-stage{contain_cls}"
+                    scene_cls = "clip focus-scene"
+                else:
+                    sb_bg_html = (
+                        f'<div class="speaker-window-bg"><img class="sb-bg" src="assets/bg/{esc(bg_name)}" alt="" /></div>'
+                        if (bg_name and not compact_win)
+                        else ('' if compact_win else '<div class="speaker-window-bg"></div>')
+                    )
+                    win_frame_cls = (
+                        "speaker-window-frame is-balanced"
+                        if win_mode == "balanced"
+                        else ("speaker-window-frame is-compact" if win_mode == "compact" else "speaker-window-frame")
+                    )
+                    speaker_layers = f'{sb_bg_html}<div class="{win_frame_cls}"></div>'
+                    stage_cls = f"real-frame{contain_cls}"
+                    scene_cls = "clip split-scene"
+
+                scene_sections.append(
+                    f'<section id="{sid}" class="{scene_cls}" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                    f'  <div class="forest-canvas"></div>'
+                    f'  <div class="forest-grid"></div>'
+                    f"  {badge_html}"
+                    f'  <div id="{sid}-ttl" class="ed-title" style="top:{title_top};">{title_html}</div>'
+                    f'  <div id="{sid}-stage" class="{stage_cls}">{inner_html}{demo_html}{cursor_html}</div>'
+                    f"  {speaker_layers}"
+                    f"</section>"
+                )
             gsap_blocks.append(
                 f"gsap.set('#{sid}-ttl', {{ autoAlpha: 0, y: -8 }});"
                 f"gsap.set('#{sid}-stage', {{ autoAlpha: 0, y: 14, scale: 0.985 }});"
@@ -503,82 +634,198 @@ def compile_project(sb_path: Path) -> Path:
                 )
 
         elif vtype == "brand_signature_outro":
-            # MẪU 2A LOCKED: Deep Forest Green + Deep Emerald Glass Card + Cream & Morning-Sun Gold!
             sig_save = esc(sc.get("save_label", "LƯU VIDEO"))
             sig_saved = esc(sc.get("saved_label", "ĐÃ LƯU"))
-            scene_sections.append(
-                f'<section id="{sid}" class="clip outro-scene" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
-                f'  <div class="forest-canvas"></div>'
-                f'  <div class="forest-grid"></div>'
-                f'  <div class="sig-stage">'
-                f'    <div id="{sid}-wm" class="sig-wm-bg">'
-                f'      <div class="sig-wm-row">VÕ HẰNG &middot; MẸ XANH LÁ &middot; VÕ HẰNG</div>'
-                f'      <div class="sig-wm-row is-mid">VÕ HẰNG &middot; MẸ XANH LÁ &middot; VÕ HẰNG</div>'
-                f'      <div class="sig-wm-row">VÕ HẰNG &middot; MẸ XANH LÁ &middot; VÕ HẰNG</div>'
-                f"    </div>"
-                f'    <div id="{sid}-pill" class="sig-pill-2a">'
-                f'      <div class="sig-pill-inner">'
-                f'        <div id="{sid}-name" class="sig-name-2a">VÕ HẰNG &middot; <span>MẸ XANH LÁ</span></div>'
-                f'        <div id="{sid}-line" class="sig-line-2a"></div>'
-                f'        <div id="{sid}-acts" class="sig-actions-2a">'
-                f'          <div class="sig-btn-wrap">'
-                f'            <div id="{sid}-btn-idle" class="sig-btn-2a">{sig_save}</div>'
-                f'            <div id="{sid}-btn-done" class="sig-btn-2a is-saved">{sig_saved}</div>'
-                f"          </div>"
-                f'          <svg id="{sid}-bell" class="sig-ico-2a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
-                f'          <span class="sig-sep-2a"></span>'
-                f'          <div class="sig-socials">'
-                f'            <span class="sig-soc-2a"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></span>'
-                f'            <span class="sig-soc-2a"><span class="sig-zalo-txt">Zalo</span></span>'
-                f"          </div>"
-                f"        </div>"
-                f"      </div>"
-                f"    </div>"
-                f'    <div id="{sid}-logo" class="sig-logo-wrap">'
-                f'      <svg class="sig-ring-svg" viewBox="0 0 320 320">'
-                f'        <circle cx="160" cy="160" r="150" fill="none" stroke="#F7C97E" stroke-width="4.5" stroke-dasharray="80 22 36 22"/>'
-                f"      </svg>"
-                f'      <div class="sig-avatar"><img src="assets/brand/vohang-logo-circle.png" alt="Logo" /></div>'
-                f"    </div>"
-                f'    <div id="{sid}-rip" class="ui-ripple" style="left:456px;top:874px;"></div>'
-                f'    <div id="{sid}-cur" class="ui-cursor">{CURSOR_SVG}</div>'
-                f"  </div>"
-                f"</section>"
-            )
             t_glide = round(s_start + 0.90, 3)
             t_text = round(s_start + 1.40, 3)
             t_click = round(s_start + 2.55, 3)
             t_bell = round(s_start + 3.30, 3)
             sfx_tags.append(f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/soft_chime.wav" data-start="{s_start + 0.12:.2f}" data-duration="0.42" data-track-index="5" data-volume="0.50"></audio>')
             sfx_tags.append(f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/ui_click.wav" data-start="{t_click:.2f}" data-duration="0.065" data-track-index="6" data-volume="0.55"></audio>')
-            gsap_blocks.append(
-                f"gsap.set('#{sid}-wm', {{ autoAlpha: 0, scale: 1.02 }});"
-                f"gsap.set('#{sid}-logo', {{ autoAlpha: 0, scale: 0.48, rotation: -150, x: 0, y: 0 }});"
-                f"gsap.set('#{sid}-logo .sig-ring-svg', {{ rotation: 0, transformOrigin: '50% 50%' }});"
-                f"gsap.set('#{sid}-pill', {{ autoAlpha: 0, scaleX: 0.16, transformOrigin: '0% 50%' }});"
-                f"gsap.set('#{sid}-line', {{ scaleX: 0, transformOrigin: '0% 50%' }});"
-                f"gsap.set('#{sid}-name', {{ autoAlpha: 0, x: -14 }});"
-                f"gsap.set('#{sid}-acts', {{ autoAlpha: 0, y: 6 }});"
-                f"gsap.set('#{sid}-btn-done', {{ autoAlpha: 0 }});"
-                f"gsap.set('#{sid}-cur', {{ autoAlpha: 0, x: 640, y: 1020 }});"
-                f"gsap.set('#{sid}-rip', {{ autoAlpha: 0, scale: 0.35 }});"
-                f"tl.to('#{sid}-wm', {{ autoAlpha: 1, scale: 1, duration: 0.55, ease: 'power2.out' }}, {s_start:.3f});"
-                f"tl.to('#{sid}-logo', {{ autoAlpha: 1, scale: 1, rotation: 0, duration: 0.70, ease: 'back.out(1.3)' }}, {s_start + 0.05:.3f});"
-                f"tl.to('#{sid}-logo .sig-ring-svg', {{ rotation: 180, duration: {max(2.0, s_dur - 0.2):.2f}, ease: 'none' }}, {s_start:.3f});"
-                f"tl.to('#{sid}-logo', {{ x: -292, y: 0, scale: 0.62, duration: 0.60, ease: 'power3.inOut' }}, {t_glide:.3f});"
-                f"tl.to('#{sid}-pill', {{ autoAlpha: 1, scaleX: 1, duration: 0.56, ease: 'power3.out' }}, {t_glide + 0.08:.3f});"
-                f"tl.to('#{sid}-line', {{ scaleX: 1, duration: 0.40, ease: 'power2.out' }}, {t_text:.3f});"
-                f"tl.to('#{sid}-name', {{ autoAlpha: 1, x: 0, duration: 0.38, ease: 'power2.out' }}, {t_text + 0.06:.3f});"
-                f"tl.to('#{sid}-acts', {{ autoAlpha: 1, y: 0, duration: 0.32, ease: 'power2.out' }}, {t_text + 0.18:.3f});"
-                f"tl.to('#{sid}-cur', {{ autoAlpha: 1, duration: 0.14 }}, {t_click - 0.46:.3f});"
-                f"tl.to('#{sid}-cur', {{ x: 456, y: 874, duration: 0.42, ease: 'power2.inOut' }}, {t_click - 0.43:.3f});"
-                f"tl.to('#{sid}-rip', {{ autoAlpha: 0.9, scale: 1.4, duration: 0.24, ease: 'power2.out' }}, {t_click:.3f});"
-                f"tl.to('#{sid}-rip', {{ autoAlpha: 0, duration: 0.18 }}, {t_click + 0.26:.3f});"
-                f"tl.to('#{sid}-btn-done', {{ autoAlpha: 1, duration: 0.16 }}, {t_click + 0.04:.3f});"
-                f"tl.to('#{sid}-cur', {{ x: 586, y: 874, duration: 0.36, ease: 'power2.inOut' }}, {t_bell - 0.38:.3f});"
-                f"tl.to('#{sid}-bell', {{ rotation: -18, duration: 0.10, yoyo: true, repeat: 3, transformOrigin: '50% 15%' }}, {t_bell:.3f});"
-                f"tl.to('#{sid}-cur', {{ autoAlpha: 0, y: 920, duration: 0.28 }}, {t_bell + 0.55:.3f});"
-            )
+            if is_wc:
+                # Official Watercolor 2 (300gsm Cold-Press Sage Wash) Vertical 9:16 Signature Outro + New Circle Logo + byvohang.com
+                logo_file = "vohang-logo-circle-v2.png" if (assets_dir / "brand" / "vohang-logo-circle-v2.png").exists() else "vohang-logo-circle.png"
+                domain_txt = esc(sc.get("domain", "byvohang.com"))
+                t_wc_click = round(s_start + 2.40, 3)
+                t_wc_bell = round(s_start + 3.15, 3)
+                sfx_tags[-1] = f'<audio id="sfx-{len(sfx_tags)}" src="assets/sfx/ui_click.wav" data-start="{t_wc_click:.2f}" data-duration="0.065" data-track-index="6" data-volume="0.55"></audio>'
+                scene_sections.append(
+                    f'<section id="{sid}" class="clip outro-scene" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                    f'  <div class="wc-canvas"></div>'
+                    f'  <div class="wc-outro-frame"></div>'
+                    f'  <div class="wc-vo-stack">'
+                    f'    <div id="{sid}-logo" class="wc-vo-logo"><img src="assets/brand/{logo_file}" alt="Logo" /></div>'
+                    f'    <div id="{sid}-name" class="wc-vo-name">Võ Hằng</div>'
+                    f'    <div id="{sid}-subname" class="wc-vo-subname">MẸ XANH LÁ</div>'
+                    f'    <div id="{sid}-line" class="wc-vo-rule"></div>'
+                    f'    <div id="{sid}-acts" class="wc-vo-actions">'
+                    f'      <div class="wc-btn-wrap">'
+                    f'        <div id="{sid}-btn-idle" class="wc-btn">{sig_save}</div>'
+                    f'        <div id="{sid}-btn-done" class="wc-btn is-saved">{sig_saved}</div>'
+                    f"      </div>"
+                    f'      <svg id="{sid}-bell" class="wc-vo-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
+                    f'      <span class="wc-vo-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></span>'
+                    f'      <span class="wc-vo-ico"><span class="wc-zalo-txt">Zalo</span></span>'
+                    f"    </div>"
+                    f'    <div id="{sid}-dom" class="wc-vo-domain">{domain_txt}</div>'
+                    f"  </div>"
+                    f'  <div id="{sid}-rip" class="ui-ripple" style="left:454px;top:922px;"></div>'
+                    f'  <div id="{sid}-cur" class="ui-cursor">{CURSOR_SVG}</div>'
+                    f"</section>"
+                )
+                gsap_blocks.append(
+                    f"gsap.set('#{sid}-logo', {{ autoAlpha: 0, scale: 0.78 }});"
+                    f"gsap.set('#{sid}-name', {{ autoAlpha: 0, y: 10 }});"
+                    f"gsap.set('#{sid}-subname', {{ autoAlpha: 0, y: 8 }});"
+                    f"gsap.set('#{sid}-line', {{ scaleX: 0, transformOrigin: '50% 50%' }});"
+                    f"gsap.set('#{sid}-acts', {{ autoAlpha: 0, y: 10 }});"
+                    f"gsap.set('#{sid}-dom', {{ autoAlpha: 0, y: 6 }});"
+                    f"gsap.set('#{sid}-btn-done', {{ autoAlpha: 0 }});"
+                    f"gsap.set('#{sid}-cur', {{ autoAlpha: 0, x: 640, y: 1060 }});"
+                    f"gsap.set('#{sid}-rip', {{ autoAlpha: 0, scale: 0.35 }});"
+                    f"tl.to('#{sid}-logo', {{ autoAlpha: 1, scale: 1, duration: 0.50, ease: 'power3.out' }}, {s_start + 0.06:.3f});"
+                    f"tl.to('#{sid}-name', {{ autoAlpha: 1, y: 0, duration: 0.38, ease: 'power2.out' }}, {s_start + 0.50:.3f});"
+                    f"tl.to('#{sid}-subname', {{ autoAlpha: 1, y: 0, duration: 0.32, ease: 'power2.out' }}, {s_start + 0.68:.3f});"
+                    f"tl.to('#{sid}-line', {{ scaleX: 1, duration: 0.34, ease: 'power2.out' }}, {s_start + 0.85:.3f});"
+                    f"tl.to('#{sid}-acts', {{ autoAlpha: 1, y: 0, duration: 0.36, ease: 'power2.out' }}, {s_start + 1.00:.3f});"
+                    f"tl.to('#{sid}-dom', {{ autoAlpha: 1, y: 0, duration: 0.32, ease: 'power2.out' }}, {s_start + 1.18:.3f});"
+                    f"tl.to('#{sid}-cur', {{ autoAlpha: 1, duration: 0.14 }}, {t_wc_click - 0.46:.3f});"
+                    f"tl.to('#{sid}-cur', {{ x: 454, y: 922, duration: 0.42, ease: 'power2.inOut' }}, {t_wc_click - 0.43:.3f});"
+                    f"tl.to('#{sid}-rip', {{ autoAlpha: 0.88, scale: 1.45, duration: 0.24, ease: 'power2.out' }}, {t_wc_click:.3f});"
+                    f"tl.to('#{sid}-rip', {{ autoAlpha: 0, duration: 0.18 }}, {t_wc_click + 0.26:.3f});"
+                    f"tl.to('#{sid}-btn-idle', {{ autoAlpha: 0, duration: 0.14 }}, {t_wc_click + 0.04:.3f});"
+                    f"tl.to('#{sid}-btn-done', {{ autoAlpha: 1, duration: 0.16 }}, {t_wc_click + 0.04:.3f});"
+                    f"tl.to('#{sid}-cur', {{ x: 581, y: 922, duration: 0.34, ease: 'power2.inOut' }}, {t_wc_bell - 0.36:.3f});"
+                    f"tl.to('#{sid}-bell', {{ rotation: -16, duration: 0.10, yoyo: true, repeat: 3, transformOrigin: '50% 15%' }}, {t_wc_bell:.3f});"
+                    f"tl.to('#{sid}-cur', {{ autoAlpha: 0, y: 970, duration: 0.28 }}, {t_wc_bell + 0.55:.3f});"
+                )
+            elif is_stone:
+                # Cách 3A: Minimalist Warm Stone (#E4DDD0) + Kem Sua Gao Card + Original Ink Circle Logo (0 grid, 0 watermark)
+                scene_sections.append(
+                    f'<section id="{sid}" class="clip outro-scene" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                    f'  <div class="stone-canvas"></div>'
+                    f'  <div class="sig-stage">'
+                    f'    <div id="{sid}-pill" class="sig-pill-2a">'
+                    f'      <div class="sig-pill-inner">'
+                    f'        <div id="{sid}-name" class="sig-name-2a">VÕ HẰNG &middot; <span>MẸ XANH LÁ</span></div>'
+                    f'        <div id="{sid}-line" class="sig-line-2a"></div>'
+                    f'        <div id="{sid}-acts" class="sig-actions-2a">'
+                    f'          <div class="sig-btn-wrap">'
+                    f'            <div id="{sid}-btn-idle" class="sig-btn-2a">{sig_save}</div>'
+                    f'            <div id="{sid}-btn-done" class="sig-btn-2a is-saved">{sig_saved}</div>'
+                    f"          </div>"
+                    f'          <svg id="{sid}-bell" class="sig-ico-2a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
+                    f'          <span class="sig-sep-2a"></span>'
+                    f'          <div class="sig-socials">'
+                    f'            <span class="sig-soc-2a"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></span>'
+                    f'            <span class="sig-soc-2a"><span class="sig-zalo-txt">Zalo</span></span>'
+                    f"          </div>"
+                    f"        </div>"
+                    f"      </div>"
+                    f"    </div>"
+                    f'    <div id="{sid}-logo" class="sig-logo-wrap">'
+                    f'      <div class="sig-avatar"><img src="assets/brand/vohang-logo-circle.png" alt="Logo" /></div>'
+                    f"    </div>"
+                    f'    <div id="{sid}-rip" class="ui-ripple" style="left:456px;top:874px;"></div>'
+                    f'    <div id="{sid}-cur" class="ui-cursor">{CURSOR_SVG}</div>'
+                    f"  </div>"
+                    f"</section>"
+                )
+                gsap_blocks.append(
+                    f"gsap.set('#{sid}-logo', {{ autoAlpha: 0, scale: 0.72, x: 0, y: 0 }});"
+                    f"gsap.set('#{sid}-pill', {{ autoAlpha: 0, scaleX: 0.20, transformOrigin: '0% 50%' }});"
+                    f"gsap.set('#{sid}-line', {{ scaleX: 0, transformOrigin: '0% 50%' }});"
+                    f"gsap.set('#{sid}-name', {{ autoAlpha: 0, x: -12 }});"
+                    f"gsap.set('#{sid}-acts', {{ autoAlpha: 0, y: 6 }});"
+                    f"gsap.set('#{sid}-btn-done', {{ autoAlpha: 0 }});"
+                    f"gsap.set('#{sid}-cur', {{ autoAlpha: 0, x: 640, y: 1020 }});"
+                    f"gsap.set('#{sid}-rip', {{ autoAlpha: 0, scale: 0.35 }});"
+                    f"tl.to('#{sid}-logo', {{ autoAlpha: 1, scale: 1, duration: 0.52, ease: 'power3.out' }}, {s_start + 0.04:.3f});"
+                    f"tl.to('#{sid}-logo', {{ x: -332, y: 0, scale: 0.62, duration: 0.56, ease: 'power3.inOut' }}, {t_glide:.3f});"
+                    f"tl.to('#{sid}-pill', {{ autoAlpha: 1, scaleX: 1, duration: 0.52, ease: 'power3.out' }}, {t_glide + 0.08:.3f});"
+                    f"tl.to('#{sid}-line', {{ scaleX: 1, duration: 0.38, ease: 'power2.out' }}, {t_text:.3f});"
+                    f"tl.to('#{sid}-name', {{ autoAlpha: 1, x: 0, duration: 0.36, ease: 'power2.out' }}, {t_text + 0.06:.3f});"
+                    f"tl.to('#{sid}-acts', {{ autoAlpha: 1, y: 0, duration: 0.32, ease: 'power2.out' }}, {t_text + 0.16:.3f});"
+                    f"tl.to('#{sid}-cur', {{ autoAlpha: 1, duration: 0.14 }}, {t_click - 0.46:.3f});"
+                    f"tl.to('#{sid}-cur', {{ x: 456, y: 874, duration: 0.42, ease: 'power2.inOut' }}, {t_click - 0.43:.3f});"
+                    f"tl.to('#{sid}-rip', {{ autoAlpha: 0.85, scale: 1.4, duration: 0.24, ease: 'power2.out' }}, {t_click:.3f});"
+                    f"tl.to('#{sid}-rip', {{ autoAlpha: 0, duration: 0.18 }}, {t_click + 0.26:.3f});"
+                    f"tl.to('#{sid}-btn-idle', {{ autoAlpha: 0, duration: 0.14 }}, {t_click + 0.04:.3f});"
+                    f"tl.to('#{sid}-btn-done', {{ autoAlpha: 1, duration: 0.16 }}, {t_click + 0.04:.3f});"
+                    f"tl.to('#{sid}-cur', {{ x: 586, y: 874, duration: 0.36, ease: 'power2.inOut' }}, {t_bell - 0.38:.3f});"
+                    f"tl.to('#{sid}-bell', {{ rotation: -16, duration: 0.10, yoyo: true, repeat: 3, transformOrigin: '50% 15%' }}, {t_bell:.3f});"
+                    f"tl.to('#{sid}-cur', {{ autoAlpha: 0, y: 920, duration: 0.28 }}, {t_bell + 0.55:.3f});"
+                )
+            else:
+                # MẪU 2A LOCKED: Deep Forest Green + Deep Emerald Glass Card + Cream & Morning-Sun Gold!
+                scene_sections.append(
+                    f'<section id="{sid}" class="clip outro-scene" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                    f'  <div class="forest-canvas"></div>'
+                    f'  <div class="forest-grid"></div>'
+                    f'  <div class="sig-stage">'
+                    f'    <div id="{sid}-wm" class="sig-wm-bg">'
+                    f'      <div class="sig-wm-row">VÕ HẰNG &middot; MẸ XANH LÁ &middot; VÕ HẰNG</div>'
+                    f'      <div class="sig-wm-row is-mid">VÕ HẰNG &middot; MẸ XANH LÁ &middot; VÕ HẰNG</div>'
+                    f'      <div class="sig-wm-row">VÕ HẰNG &middot; MẸ XANH LÁ &middot; VÕ HẰNG</div>'
+                    f"    </div>"
+                    f'    <div id="{sid}-pill" class="sig-pill-2a">'
+                    f'      <div class="sig-pill-inner">'
+                    f'        <div id="{sid}-name" class="sig-name-2a">VÕ HẰNG &middot; <span>MẸ XANH LÁ</span></div>'
+                    f'        <div id="{sid}-line" class="sig-line-2a"></div>'
+                    f'        <div id="{sid}-acts" class="sig-actions-2a">'
+                    f'          <div class="sig-btn-wrap">'
+                    f'            <div id="{sid}-btn-idle" class="sig-btn-2a">{sig_save}</div>'
+                    f'            <div id="{sid}-btn-done" class="sig-btn-2a is-saved">{sig_saved}</div>'
+                    f"          </div>"
+                    f'          <svg id="{sid}-bell" class="sig-ico-2a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
+                    f'          <span class="sig-sep-2a"></span>'
+                    f'          <div class="sig-socials">'
+                    f'            <span class="sig-soc-2a"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></span>'
+                    f'            <span class="sig-soc-2a"><span class="sig-zalo-txt">Zalo</span></span>'
+                    f"          </div>"
+                    f"        </div>"
+                    f"      </div>"
+                    f"    </div>"
+                    f'    <div id="{sid}-logo" class="sig-logo-wrap">'
+                    f'      <svg class="sig-ring-svg" viewBox="0 0 320 320">'
+                    f'        <circle cx="160" cy="160" r="150" fill="none" stroke="#F7C97E" stroke-width="4.5" stroke-dasharray="80 22 36 22"/>'
+                    f"      </svg>"
+                    f'      <div class="sig-avatar"><img src="assets/brand/vohang-logo-circle.png" alt="Logo" /></div>'
+                    f"    </div>"
+                    f'    <div id="{sid}-rip" class="ui-ripple" style="left:456px;top:874px;"></div>'
+                    f'    <div id="{sid}-cur" class="ui-cursor">{CURSOR_SVG}</div>'
+                    f"  </div>"
+                    f"</section>"
+                )
+                gsap_blocks.append(
+                    f"gsap.set('#{sid}-wm', {{ autoAlpha: 0, scale: 1.02 }});"
+                    f"gsap.set('#{sid}-logo', {{ autoAlpha: 0, scale: 0.48, rotation: -150, x: 0, y: 0 }});"
+                    f"gsap.set('#{sid}-logo .sig-ring-svg', {{ rotation: 0, transformOrigin: '50% 50%' }});"
+                    f"gsap.set('#{sid}-pill', {{ autoAlpha: 0, scaleX: 0.16, transformOrigin: '0% 50%' }});"
+                    f"gsap.set('#{sid}-line', {{ scaleX: 0, transformOrigin: '0% 50%' }});"
+                    f"gsap.set('#{sid}-name', {{ autoAlpha: 0, x: -14 }});"
+                    f"gsap.set('#{sid}-acts', {{ autoAlpha: 0, y: 6 }});"
+                    f"gsap.set('#{sid}-btn-done', {{ autoAlpha: 0 }});"
+                    f"gsap.set('#{sid}-cur', {{ autoAlpha: 0, x: 640, y: 1020 }});"
+                    f"gsap.set('#{sid}-rip', {{ autoAlpha: 0, scale: 0.35 }});"
+                    f"tl.to('#{sid}-wm', {{ autoAlpha: 1, scale: 1, duration: 0.55, ease: 'power2.out' }}, {s_start:.3f});"
+                    f"tl.to('#{sid}-logo', {{ autoAlpha: 1, scale: 1, rotation: 0, duration: 0.70, ease: 'back.out(1.3)' }}, {s_start + 0.05:.3f});"
+                    f"tl.to('#{sid}-logo .sig-ring-svg', {{ rotation: 180, duration: {max(2.0, s_dur - 0.2):.2f}, ease: 'none' }}, {s_start:.3f});"
+                    f"tl.to('#{sid}-logo', {{ x: -292, y: 0, scale: 0.62, duration: 0.60, ease: 'power3.inOut' }}, {t_glide:.3f});"
+                    f"tl.to('#{sid}-pill', {{ autoAlpha: 1, scaleX: 1, duration: 0.56, ease: 'power3.out' }}, {t_glide + 0.08:.3f});"
+                    f"tl.to('#{sid}-line', {{ scaleX: 1, duration: 0.40, ease: 'power2.out' }}, {t_text:.3f});"
+                    f"tl.to('#{sid}-name', {{ autoAlpha: 1, x: 0, duration: 0.38, ease: 'power2.out' }}, {t_text + 0.06:.3f});"
+                    f"tl.to('#{sid}-acts', {{ autoAlpha: 1, y: 0, duration: 0.32, ease: 'power2.out' }}, {t_text + 0.18:.3f});"
+                    f"tl.to('#{sid}-cur', {{ autoAlpha: 1, duration: 0.14 }}, {t_click - 0.46:.3f});"
+                    f"tl.to('#{sid}-cur', {{ x: 456, y: 874, duration: 0.42, ease: 'power2.inOut' }}, {t_click - 0.43:.3f});"
+                    f"tl.to('#{sid}-rip', {{ autoAlpha: 0.9, scale: 1.4, duration: 0.24, ease: 'power2.out' }}, {t_click:.3f});"
+                    f"tl.to('#{sid}-rip', {{ autoAlpha: 0, duration: 0.18 }}, {t_click + 0.26:.3f});"
+                    f"tl.to('#{sid}-btn-idle', {{ autoAlpha: 0, duration: 0.14 }}, {t_click + 0.04:.3f});"
+                    f"tl.to('#{sid}-btn-done', {{ autoAlpha: 1, duration: 0.16 }}, {t_click + 0.04:.3f});"
+                    f"tl.to('#{sid}-cur', {{ x: 586, y: 874, duration: 0.36, ease: 'power2.inOut' }}, {t_bell - 0.38:.3f});"
+                    f"tl.to('#{sid}-bell', {{ rotation: -18, duration: 0.10, yoyo: true, repeat: 3, transformOrigin: '50% 15%' }}, {t_bell:.3f});"
+                    f"tl.to('#{sid}-cur', {{ autoAlpha: 0, y: 920, duration: 0.28 }}, {t_bell + 0.55:.3f});"
+                )
 
         # Compact auto-width subtitles positioned cleanly per scene mode
         sub_pos_cls = {
@@ -597,7 +844,7 @@ def compile_project(sb_path: Path) -> Path:
             raw_txt = str(sub["text"]).strip()
             sub_sections.append(
                 f'<section id="{sub_id}" class="clip sub-clip" data-start="{st}" data-duration="{sd}" data-track-index="3">'
-                f'  <div class="sub-wrap {sub_pos_cls}"><div class="sub-pill">{render_inline_markup(raw_txt, "sub-accent")}</div></div>'
+                f'  <div class="sub-wrap {sub_pos_cls}"{sub_inline_style}><div class="sub-pill">{render_inline_markup(raw_txt, "sub-accent")}</div></div>'
                 f"</section>"
             )
             srt_entries.append(f"{srt_idx}\n{format_srt_ts(st)} --> {format_srt_ts(st + sd)}\n{strip_markup(raw_txt)}\n")
@@ -605,6 +852,248 @@ def compile_project(sb_path: Path) -> Path:
 
     vo_start = float(meta.get("voiceover_start_sec", 0.0))
     vo_dur = round(min(total_dur - vo_start, float(meta.get("voiceover_duration_sec", total_dur - vo_start))), 2)
+    root_theme_cls = (
+        ' class="theme-warm-stone theme-watercolor"'
+        if is_wc
+        else (' class="theme-warm-stone"' if is_stone else "")
+    )
+    wc_bg_rule = (
+        f'background: #ECE6D9 url("assets/bg/{wc_bg_name}") center / cover no-repeat;'
+        if wc_bg_name
+        else "background: #ECE6D9;"
+    )
+
+    warm_stone_css = """
+      /* ==================== WARM STONE THEME (MAU B · #E4DDD0 · ZERO-AI MINIMALIST · OUTRO 3A) ==================== */
+      #root.theme-warm-stone { background: #E4DDD0; color: #1E2420; }
+      .stone-canvas { position: absolute; inset: 0; background: #E4DDD0; }
+      .stone-step-tag {
+        position: absolute; left: 0; width: 1080px; text-align: center; z-index: 12;
+        font-size: 21px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        color: #635E54;
+      }
+      .stone-demo-cap {
+        position: absolute; z-index: 12;
+        font-size: 18px; font-weight: 500; color: #635E54;
+      }
+      .stone-focus-meta {
+        position: absolute; left: 80px; width: 920px; text-align: center; z-index: 12;
+        font-size: 25px; font-weight: 500; line-height: 1.44; color: #4E4A42;
+      }
+      #root.theme-warm-stone .ed-title {
+        left: 64px; width: 952px; font-size: 52px; font-weight: 800; line-height: 1.24;
+        color: #1E2420; letter-spacing: -0.025em;
+      }
+      #root.theme-warm-stone .ed-title em {
+        font-family: "BeVietnamPro", sans-serif;
+        font-style: normal; font-weight: 800; color: #1B4D38;
+        border-bottom: none; padding-bottom: 0;
+      }
+      #root.theme-warm-stone .hook-top-scrim {
+        background: linear-gradient(180deg, rgba(24,30,27,0.72) 0%, rgba(24,30,27,0.42) 56%, rgba(24,30,27,0) 100%);
+      }
+      #root.theme-warm-stone .hook-line-1 { font-size: 52px; color: #FCFBF7; letter-spacing: -0.02em; }
+      #root.theme-warm-stone .hook-line-2 { font-size: 52px; }
+      #root.theme-warm-stone .hook-line-2 em {
+        font-family: "BeVietnamPro", sans-serif;
+        font-style: normal; font-weight: 800; color: #F3CA74;
+        border-bottom: none; padding-bottom: 0;
+      }
+      #root.theme-warm-stone .chapter-title em {
+        font-family: "BeVietnamPro", sans-serif;
+        font-style: normal; font-weight: 800; color: #F3CA74; border-bottom: none;
+      }
+      #root.theme-warm-stone .stone-tight-stage {
+        border-radius: 18px; overflow: hidden; background: #FFFFFF; z-index: 12;
+        border: 1.5px solid #CEC6B7;
+        box-shadow: 0 14px 36px rgba(30, 36, 32, 0.11);
+      }
+      #root.theme-warm-stone .stone-tight-stage .screen-img {
+        width: 100%; height: 100%; object-fit: fill; display: block;
+      }
+      #root.theme-warm-stone .focus-ring {
+        border-radius: 7px; border: 3.5px solid #C83E33; box-shadow: none;
+      }
+      #root.theme-warm-stone .stage-ripple {
+        border: 3.5px solid #1B4D38; background: rgba(27, 77, 56, 0.18);
+      }
+      #root.theme-warm-stone .maz-prompt-card {
+        background: #FCFBF7; padding: 36px 46px; gap: 15px;
+        color: #1E2420; font-size: 24px; line-height: 1.48;
+      }
+      #root.theme-warm-stone .maz-prompt-card .p-note { color: #5B564D; font-size: 20px; font-weight: 600; }
+      #root.theme-warm-stone .maz-prompt-card .b-ink { color: #1B4D38; font-weight: 800; }
+      #root.theme-warm-stone .maz-prompt-card .p-list { gap: 9px; }
+      #root.theme-warm-stone .maz-prompt-card .p-hl {
+        margin-top: 6px; padding: 14px 18px; border-radius: 10px;
+        background: #F4EFE5; border: 2px solid #C83E33; box-shadow: none;
+        font-size: 23px; font-weight: 700; color: #1E2420;
+      }
+      .speaker-window-frame.is-balanced {
+        left: 190px; top: 1098px; width: 700px; height: 822px;
+        border-radius: 26px 26px 0 0; z-index: 18;
+        border: 2px solid #D0C8B9; border-bottom: none;
+        box-shadow: 0 12px 32px rgba(30, 36, 32, 0.13);
+      }
+      #root.theme-warm-stone .sub-pos-split {
+        top: 948px; height: 150px; align-items: center;
+      }
+      #root.theme-warm-stone .sub-pos-outro { top: 1044px; }
+      #root.theme-warm-stone .sub-pill {
+        max-width: 960px; padding: 14px 30px; border-radius: 12px;
+        background: #222B26; border: none;
+        box-shadow: 0 8px 22px rgba(30, 36, 32, 0.16);
+        font-size: 31px; font-weight: 600; color: #FCFBF7;
+      }
+      #root.theme-warm-stone .sub-accent { color: #F3CA74; font-weight: 800; }
+
+      /* Outro 3A Minimalist Warm Stone */
+      #root.theme-warm-stone .sig-logo-wrap { left: 380px; }
+      #root.theme-warm-stone .sig-avatar {
+        background: #FCFBF7; border: 4px solid #FCFBF7;
+        box-shadow: 0 12px 30px rgba(30, 36, 32, 0.14), 0 0 0 2px #CFC7B8;
+      }
+      #root.theme-warm-stone .sig-pill-2a {
+        background: #FCFBF7; border: 1.5px solid #CEC6B7;
+        box-shadow: 0 16px 38px rgba(30, 36, 32, 0.10);
+      }
+      #root.theme-warm-stone .sig-name-2a { color: #1E2420; }
+      #root.theme-warm-stone .sig-name-2a span { color: #1B4D38; }
+      #root.theme-warm-stone .sig-line-2a { background: #DDD6C8; height: 1.5px; }
+      #root.theme-warm-stone .sig-actions-2a { color: #1E2420; }
+      #root.theme-warm-stone .sig-sep-2a { background: #D5CEC0; }
+      #root.theme-warm-stone .sig-soc-2a {
+        border: 1.5px solid #C6BEB0; background: #F5F1E9; color: #1B4D38;
+      }
+      #root.theme-warm-stone .sig-zalo-txt { color: #1B4D38; }
+      #root.theme-warm-stone .sig-btn-2a {
+        background: #F1ECE2; border: 1.5px solid #C8C0B1; color: #1E2420;
+      }
+      #root.theme-warm-stone .sig-btn-2a.is-saved {
+        background: #1B4D38; border-color: #1B4D38; color: #FCFBF7;
+        box-shadow: 0 6px 16px rgba(27, 77, 56, 0.24);
+      }
+      #root.theme-warm-stone .sig-ico-2a { color: #1B4D38; }
+      #root.theme-warm-stone .ui-ripple {
+        border: 3px solid #1B4D38; background: rgba(27, 77, 56, 0.16);
+      }
+    """ if is_light_tight else ""
+
+    wc_extra_css = (
+        """
+      /* ==================== WATERCOLOR PAPER 2 (300GSM SAGE WASH · MALI HANDWRITING · BYVOHANG.COM SYNC) ==================== */
+      @font-face { font-family: "Mali"; src: url("assets/fonts/Mali-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: block; }
+      @font-face { font-family: "Mali"; src: url("assets/fonts/Mali-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+
+      #root.theme-watercolor { background: #ECE6D9; color: #1B2A22; }
+      .wc-canvas { position: absolute; inset: 0; """ + wc_bg_rule + """ }
+      #root.theme-watercolor .stone-step-tag { color: #565D54; }
+      #root.theme-watercolor .stone-demo-cap {
+        font-family: "Mali", cursive; font-size: 20px; font-weight: 600; color: #565D54;
+      }
+      #root.theme-watercolor .stone-focus-meta { color: #444D46; }
+      #root.theme-watercolor .ed-title {
+        font-size: 50px; line-height: 1.28; color: #1B2A22; letter-spacing: -0.02em;
+      }
+      #root.theme-watercolor .ed-title em {
+        font-family: "Mali", cursive; font-style: normal; font-weight: 700; font-size: 54px;
+        color: #1F4432; padding: 0 8px; border-radius: 4px; border-bottom: none;
+        background: linear-gradient(180deg, transparent 58%, rgba(242, 206, 114, 0.56) 58%, rgba(242, 206, 114, 0.56) 92%, transparent 92%);
+      }
+      #root.theme-watercolor .hook-line-2 em {
+        font-family: "Mali", cursive; font-style: normal; font-weight: 700; font-size: 56px;
+        color: #F5CF7E; border-bottom: none;
+      }
+      #root.theme-watercolor .chapter-title em {
+        font-family: "Mali", cursive; font-style: normal; font-weight: 700; color: #F5CF7E; border-bottom: none;
+      }
+      #root.theme-watercolor .stone-tight-stage {
+        border-radius: 14px; border: 1.5px solid rgba(31, 58, 46, 0.16);
+        box-shadow: 0 16px 38px rgba(27, 42, 34, 0.14);
+      }
+      #root.theme-watercolor .focus-ring {
+        border-radius: 8px; border: 3.5px solid #A84F2F; box-shadow: none;
+      }
+      #root.theme-watercolor .stage-ripple {
+        border: 3.5px solid #A84F2F; background: rgba(168, 79, 47, 0.20);
+      }
+      #root.theme-watercolor .maz-prompt-card {
+        background: #FCFBF7; color: #1B2A22;
+      }
+      #root.theme-watercolor .maz-prompt-card .p-note {
+        font-family: "Mali", cursive; color: #565D54; font-size: 21px;
+      }
+      #root.theme-watercolor .maz-prompt-card .b-ink { color: #1F3A2E; }
+      #root.theme-watercolor .maz-prompt-card .p-hl {
+        background: #F4EFE5; border: 2px solid #A84F2F; color: #1B2A22;
+      }
+      #root.theme-watercolor .speaker-window-frame.is-balanced {
+        border: 2px solid rgba(31, 58, 46, 0.16); border-bottom: none;
+        box-shadow: 0 14px 36px rgba(27, 42, 34, 0.15);
+      }
+      #root.theme-watercolor .sub-pill {
+        background: #1F3A2E; color: #FAF8F4;
+        box-shadow: 0 10px 26px rgba(27, 42, 34, 0.18);
+      }
+      #root.theme-watercolor .sub-accent { color: #F5CF7E; }
+      #root.theme-watercolor .sub-pos-outro { top: 1120px; }
+
+      /* Vertical 9:16 Watercolor Signature Outro */
+      .wc-outro-frame {
+        position: absolute; inset: 62px; border-radius: 24px;
+        border: 1.5px solid rgba(31, 58, 46, 0.22); pointer-events: none; z-index: 6;
+      }
+      .wc-vo-stack {
+        position: absolute; left: 90px; top: 430px; width: 900px; z-index: 10;
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+      }
+      .wc-vo-logo {
+        width: 274px; height: 274px; border-radius: 50%; overflow: hidden;
+        background: #FFFFFF; box-shadow: 0 18px 42px rgba(27, 42, 34, 0.17);
+      }
+      .wc-vo-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .wc-vo-name {
+        margin-top: 32px; font-family: "Mali", cursive; font-size: 56px; font-weight: 700;
+        color: #1B2A22; line-height: 1.16;
+      }
+      .wc-vo-subname {
+        margin-top: 8px; font-family: "BeVietnamPro", sans-serif; font-size: 24px; font-weight: 700;
+        letter-spacing: 0.18em; color: #1F4432; text-transform: uppercase;
+      }
+      .wc-vo-rule {
+        margin-top: 24px; width: 110px; height: 1.5px; background: rgba(31, 58, 46, 0.28);
+      }
+      .wc-vo-actions {
+        margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 16px;
+      }
+      .wc-btn-wrap { position: relative; width: 190px; height: 52px; }
+      .wc-btn {
+        position: absolute; inset: 0; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.90); border: 1.5px solid rgba(31, 58, 46, 0.28);
+        color: #1F3A2E; font-size: 18px; font-weight: 800; letter-spacing: 0.06em;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .wc-btn.is-saved {
+        background: #A84F2F; border-color: #A84F2F; color: #FAF8F4;
+        box-shadow: 0 10px 24px rgba(168, 79, 47, 0.24);
+      }
+      .wc-vo-bell { width: 32px; height: 32px; color: #1F3A2E; flex-shrink: 0; }
+      .wc-vo-ico {
+        width: 46px; height: 46px; border-radius: 50%;
+        border: 1.5px solid rgba(31, 58, 46, 0.25); background: rgba(255, 255, 255, 0.88);
+        display: inline-flex; align-items: center; justify-content: center; color: #1F3A2E;
+      }
+      .wc-zalo-txt { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; color: #1F3A2E; }
+      .wc-vo-domain {
+        margin-top: 30px; font-family: "Mali", cursive; font-size: 26px; font-weight: 600; color: #4A544C;
+      }
+      #root.theme-watercolor .ui-ripple {
+        border: 3px solid #A84F2F; background: rgba(168, 79, 47, 0.20);
+      }
+    """
+        if is_wc
+        else ""
+    )
 
     html_doc = f"""<!doctype html>
 <html lang="vi">
@@ -961,10 +1450,12 @@ def compile_project(sb_path: Path) -> Path:
         box-shadow: 0 6px 18px rgba(217,138,26,0.38);
       }}
       .sig-ico-2a {{ width: 26px; height: 26px; color: var(--gold-soft); flex-shrink: 0; }}
+{warm_stone_css}
+{wc_extra_css}
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{total_dur}">
+    <div id="root"{root_theme_cls} data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{total_dur}">
       <div id="speaker-shell" class="speaker-shell">
         <video id="vid-speaker" class="speaker-vid" src="assets/video/{esc(vid_name)}" data-start="0" data-duration="{vid_dur:.2f}" data-track-index="0" muted playsinline preload="auto"></video>
       </div>
@@ -1002,7 +1493,8 @@ def compile_project(sb_path: Path) -> Path:
     srt_file = hf_dir / "phu-de.srt"
     srt_file.unlink(missing_ok=True)
     srt_file.write_text("\n".join(srt_entries), encoding="utf-8")
-    print(f"[COMPILED HYBRID MAZ v2 FOREST+2A] {idx_file} (duration={total_dur}s, scenes={len(sb['scenes'])}, 0% BGM)")
+    tag_mode = "WATERCOLOR2+BYVOHANG" if is_wc else ("WARM_STONE+3A" if is_stone else "FOREST+2A")
+    print(f"[COMPILED HYBRID MAZ v4 {tag_mode}] {idx_file} (duration={total_dur}s, scenes={len(sb['scenes'])}, 0% BGM)")
     return hf_dir
 
 
