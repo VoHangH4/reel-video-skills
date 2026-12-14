@@ -112,6 +112,19 @@ def ensure_minimal_sfx(sfx_dir: Path) -> None:
             wf.setframerate(sr)
             wf.writeframes(pcm.tobytes())
 
+    pop_p = sfx_dir / "soft_pop.wav"
+    if not pop_p.exists():
+        n = int(0.095 * sr)
+        t = np.arange(n) / sr
+        freq = 420 + 520 * (t / 0.095)
+        sig = np.sin(2 * np.pi * freq * t) * np.exp(-t * 48) * 0.24
+        pcm = np.clip(np.stack([sig, sig], axis=1) * 32767, -32767, 32767).astype(np.int16)
+        with wave.open(str(pop_p), "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(pcm.tobytes())
+
 
 def render_stage_inner(sc: dict, sid: str) -> str:
     """Render inner content of the 920x860 real-frame stage (real image, live HTML app, or Maz prompt card)."""
@@ -243,16 +256,20 @@ def compile_project(sb_path: Path) -> Path:
         # zero side-blur wings, crisp 28px top rounded corners, chest-up framing
         SPEAKER_MODES = {
             "hero_full": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "chapter_reveal": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
             "hero_lower_card": {"x": 0, "y": -90, "scale": 1.08, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
             "split_screen": {"x": 0, "y": 118, "scale": 0.4444, "autoAlpha": 1, "clipPath": "inset(385px 0px 266px 0px round 64px 64px 0px 0px)", "zIndex": 14},
+            "screen_focus": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
             "brand_signature_outro": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
         }
     else:
         # Default wide 880x564 window (Tap 3 backwards-compatible)
         SPEAKER_MODES = {
             "hero_full": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "chapter_reveal": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
             "hero_lower_card": {"x": 0, "y": -90, "scale": 1.08, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
             "split_screen": {"x": 0, "y": 90, "scale": 0.435, "autoAlpha": 1, "clipPath": "inset(416px 0px 206px 0px)", "zIndex": 14},
+            "screen_focus": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
             "brand_signature_outro": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
         }
 
@@ -277,8 +294,8 @@ def compile_project(sb_path: Path) -> Path:
                 gsap_blocks.append(
                     f"tl.to('#speaker-shell', {{ autoAlpha: 0, duration: 0.30, ease: 'power2.inOut' }}, {s_start:.3f});"
                 )
-            elif vtype == "split_screen" or prev_mode == "split_screen":
-                # Clean crisp switch between full-screen and compact split window (no muddy intermediate frame)
+            elif vtype in ("split_screen", "screen_focus") or prev_mode in ("split_screen", "screen_focus"):
+                # Clean crisp switch between full-screen, compact split window, and speaker-hidden screen_focus
                 feather = (
                     "linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%)"
                     if (vtype == "split_screen" and not compact_win)
@@ -292,11 +309,80 @@ def compile_project(sb_path: Path) -> Path:
             else:
                 gsap_blocks.append(
                     f"tl.to('#speaker-shell', {{ x: {cfg['x']}, y: {cfg['y']}, scale: {cfg['scale']}, "
-                    f"clipPath: '{cfg['clipPath']}', duration: 0.40, ease: 'power2.inOut' }}, {max(0.0, s_start - 0.05):.3f});"
+                    f"clipPath: '{cfg['clipPath']}', autoAlpha: {cfg['autoAlpha']}, duration: 0.40, ease: 'power2.inOut' }}, {max(0.0, s_start - 0.05):.3f});"
                 )
             prev_mode = vtype
 
-        if vtype == "hero_lower_card":
+        if vtype == "hero_full":
+            hz = sc.get("hero_zoom")
+            if hz:
+                zf = float(hz.get("from", 1.0))
+                zt = float(hz.get("to", 1.05))
+                gsap_blocks.append(
+                    f"tl.fromTo('#speaker-shell', {{ scale: {zf:.3f} }}, {{ scale: {zt:.3f}, duration: {s_dur:.3f}, ease: 'none' }}, {s_start:.3f});"
+                )
+            pi = sc.get("punch_in")
+            if pi:
+                pi_at = round(s_start + float(pi.get("at_offset_sec", 3.5)), 3)
+                pi_sc = float(pi.get("scale", 1.08))
+                gsap_blocks.append(
+                    f"tl.set('#speaker-shell', {{ scale: {pi_sc:.3f} }}, {pi_at:.3f});"
+                )
+            ho = sc.get("hook_overlay")
+            if ho:
+                ho_top = esc(ho.get("top_line", ""))
+                ho_acc = esc(ho.get("accent_line", ""))
+                ho_dur = round(min(s_dur, float(ho.get("duration", 4.2))), 3)
+                scene_sections.append(
+                    f'<section id="{sid}-hook" class="clip hook-scene" data-start="{s_start}" data-duration="{ho_dur}" data-track-index="1">'
+                    f'  <div class="hook-top-scrim"></div>'
+                    f'  <div id="{sid}-hook-box" class="hook-title-box">'
+                    f'    <div class="hook-line-1">{ho_top}</div>'
+                    f'    <div class="hook-line-2"><em>{ho_acc}</em></div>'
+                    f"  </div>"
+                    f"</section>"
+                )
+                gsap_blocks.append(
+                    f"gsap.set('#{sid}-hook-box', {{ autoAlpha: 0, y: -14, scale: 0.97 }});"
+                    f"tl.to('#{sid}-hook-box', {{ autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out' }}, {s_start + 0.04:.3f});"
+                    f"tl.to('#{sid}-hook-box', {{ autoAlpha: 0, y: -8, duration: 0.28, ease: 'power2.in' }}, {max(s_start + 0.5, s_start + ho_dur - 0.30):.3f});"
+                )
+
+        elif vtype == "chapter_reveal":
+            # L2 Maz Chapter Reveal: full talking head + bold chapter banner above head + compact preview card below neck
+            ch_num = esc(sc.get("chapter_num", ""))
+            ch_title = render_inline_markup(sc.get("editorial_title", ""), "em")
+            ch_scr = Path(sc["screen_file"]).name if sc.get("screen_file") else ""
+            ch_card_html = (
+                f'<div id="{sid}-chcard" class="chapter-preview-card"><img src="assets/screens/{esc(ch_scr)}" alt="" /></div>'
+                if ch_scr
+                else ""
+            )
+            ch_pill_html = f'<div class="chapter-num-pill">{ch_num}</div>' if ch_num else ""
+            scene_sections.append(
+                f'<section id="{sid}" class="clip chapter-scene" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                f'  <div class="hook-top-scrim"></div>'
+                f'  <div id="{sid}-chbox" class="chapter-header-box">'
+                f"    {ch_pill_html}"
+                f'    <div class="chapter-title">{ch_title}</div>'
+                f"  </div>"
+                f"  {ch_card_html}"
+                f"</section>"
+            )
+            gsap_blocks.append(
+                f"gsap.set('#{sid}-chbox', {{ autoAlpha: 0, y: -14, scale: 0.96 }});"
+                f"tl.to('#{sid}-chbox', {{ autoAlpha: 1, y: 0, scale: 1, duration: 0.30, ease: 'back.out(1.2)' }}, {s_start + 0.04:.3f});"
+            )
+            if ch_scr:
+                gsap_blocks.append(
+                    f"gsap.set('#{sid}-chcard', {{ autoAlpha: 0, y: 28, scale: 0.95 }});"
+                    f"tl.to('#{sid}-chcard', {{ autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out' }}, {s_start + 0.14:.3f});"
+                )
+            sfx_tags.append(
+                f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/soft_pop.wav" data-start="{s_start + 0.06:.2f}" data-duration="0.095" data-track-index="{5 + (idx_s % 2)}" data-volume="0.46"></audio>'
+            )
+
+        elif vtype == "hero_lower_card":
             scr = Path(sc["screen_file"]).name
             fr = sc.get("focus_ring")
             fr_html = (
@@ -319,29 +405,56 @@ def compile_project(sb_path: Path) -> Path:
                 f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/ui_click.wav" data-start="{s_start + 0.08:.2f}" data-duration="0.065" data-track-index="5" data-volume="0.45"></audio>'
             )
 
-        elif vtype == "split_screen":
+        elif vtype in ("split_screen", "screen_focus"):
+            is_focus = vtype == "screen_focus"
             step_badge = esc(sc.get("step_badge", ""))
-            badge_html = f'<div class="ed-step-pill"><span><i class="ed-dot"></i>{step_badge}</span></div>' if step_badge else ""
-            title_top = "174px" if step_badge else "148px"
+            badge_cls = "ed-step-pill is-focus" if is_focus else "ed-step-pill"
+            badge_html = f'<div class="{badge_cls}"><span><i class="ed-dot"></i>{step_badge}</span></div>' if step_badge else ""
+            if is_focus:
+                title_top = "194px" if step_badge else "166px"
+            else:
+                title_top = "174px" if step_badge else "148px"
             title_html = render_inline_markup(sc.get("editorial_title", ""), "em")
             inner_html = render_stage_inner(sc, sid)
             contain_cls = " contain-mode" if sc.get("contain_mode", False) else ""
-            sb_bg_html = (
-                f'<div class="speaker-window-bg"><img class="sb-bg" src="assets/bg/{esc(bg_name)}" alt="" /></div>'
-                if (bg_name and not compact_win)
-                else ('' if compact_win else '<div class="speaker-window-bg"></div>')
-            )
-            win_frame_cls = "speaker-window-frame is-compact" if compact_win else "speaker-window-frame"
+
+            demo_badge = esc(sc.get("demo_badge", ""))
+            demo_html = f'<div class="demo-tag">{demo_badge}</div>' if demo_badge else ""
+
+            # Optional guided cursor click inside stage (E4 Cursor Guide)
+            cc = sc.get("cursor_click")
+            cursor_html = ""
+            if cc:
+                cx = int(cc.get("x", 480))
+                cy = int(cc.get("y", 480))
+                cursor_html = (
+                    f'<div id="{sid}-srip" class="stage-ripple" style="left:{cx}px;top:{cy}px;"></div>'
+                    f'<div id="{sid}-scur" class="stage-cursor">{CURSOR_SVG}</div>'
+                )
+
+            if is_focus:
+                speaker_layers = ""
+                stage_cls = f"focus-stage{contain_cls}"
+                scene_cls = "clip focus-scene"
+            else:
+                sb_bg_html = (
+                    f'<div class="speaker-window-bg"><img class="sb-bg" src="assets/bg/{esc(bg_name)}" alt="" /></div>'
+                    if (bg_name and not compact_win)
+                    else ('' if compact_win else '<div class="speaker-window-bg"></div>')
+                )
+                win_frame_cls = "speaker-window-frame is-compact" if compact_win else "speaker-window-frame"
+                speaker_layers = f'{sb_bg_html}<div class="{win_frame_cls}"></div>'
+                stage_cls = f"real-frame{contain_cls}"
+                scene_cls = "clip split-scene"
 
             scene_sections.append(
-                f'<section id="{sid}" class="clip split-scene" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
+                f'<section id="{sid}" class="{scene_cls}" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
                 f'  <div class="forest-canvas"></div>'
                 f'  <div class="forest-grid"></div>'
                 f"  {badge_html}"
                 f'  <div id="{sid}-ttl" class="ed-title" style="top:{title_top};">{title_html}</div>'
-                f'  <div id="{sid}-stage" class="real-frame{contain_cls}">{inner_html}</div>'
-                f'  {sb_bg_html}'
-                f'  <div class="{win_frame_cls}"></div>'
+                f'  <div id="{sid}-stage" class="{stage_cls}">{inner_html}{demo_html}{cursor_html}</div>'
+                f"  {speaker_layers}"
                 f"</section>"
             )
             gsap_blocks.append(
@@ -351,7 +464,7 @@ def compile_project(sb_path: Path) -> Path:
                 f"tl.to('#{sid}-stage', {{ autoAlpha: 1, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' }}, {s_start:.3f});"
             )
 
-            # Smooth Screen-Studio Zoom inside real-frame!
+            # Smooth Screen-Studio Zoom inside stage
             z = sc.get("zoom")
             if z and sc.get("card_type", "image") == "image":
                 z_sc = float(z.get("scale", 1.35))
@@ -366,9 +479,27 @@ def compile_project(sb_path: Path) -> Path:
                     f"gsap.set('#{sid}-fr', {{ autoAlpha: 0, scale: 0.96 }});"
                     f"tl.to('#{sid}-fr', {{ autoAlpha: 1, scale: 1, duration: 0.28, ease: 'power2.out' }}, {s_start + 0.35:.3f});"
                 )
-            if sc.get("click_sfx", True):
+            if cc:
+                cx = int(cc.get("x", 480))
+                cy = int(cc.get("y", 480))
+                c_at = round(s_start + float(cc.get("at_offset_sec", 1.15)), 3)
+                gsap_blocks.append(
+                    f"gsap.set('#{sid}-scur', {{ autoAlpha: 0, x: {cx + 140}, y: {cy + 120} }});"
+                    f"gsap.set('#{sid}-srip', {{ autoAlpha: 0, scale: 0.35 }});"
+                    f"tl.to('#{sid}-scur', {{ autoAlpha: 1, duration: 0.14 }}, {max(s_start + 0.1, c_at - 0.48):.3f});"
+                    f"tl.to('#{sid}-scur', {{ x: {cx}, y: {cy}, duration: 0.44, ease: 'power2.inOut' }}, {max(s_start + 0.12, c_at - 0.45):.3f});"
+                    f"tl.to('#{sid}-srip', {{ autoAlpha: 0.92, scale: 1.45, duration: 0.24, ease: 'power2.out' }}, {c_at:.3f});"
+                    f"tl.to('#{sid}-srip', {{ autoAlpha: 0, duration: 0.20 }}, {c_at + 0.26:.3f});"
+                    f"tl.to('#{sid}-scur', {{ autoAlpha: 0, duration: 0.24 }}, {min(s_start + s_dur - 0.15, c_at + 0.95):.3f});"
+                )
                 sfx_tags.append(
-                    f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/ui_click.wav" data-start="{s_start + 0.10:.2f}" data-duration="0.065" data-track-index="{5 + (idx_s % 2)}" data-volume="0.46"></audio>'
+                    f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/ui_click.wav" data-start="{c_at:.2f}" data-duration="0.065" data-track-index="{5 + ((idx_s + 1) % 2)}" data-volume="0.52"></audio>'
+                )
+            if sc.get("click_sfx", True):
+                sfx_file = "soft_pop.wav" if is_focus else "ui_click.wav"
+                sfx_dur = "0.095" if is_focus else "0.065"
+                sfx_tags.append(
+                    f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/{sfx_file}" data-start="{s_start + 0.10:.2f}" data-duration="{sfx_dur}" data-track-index="{5 + (idx_s % 2)}" data-volume="0.46"></audio>'
                 )
 
         elif vtype == "brand_signature_outro":
@@ -451,9 +582,11 @@ def compile_project(sb_path: Path) -> Path:
 
         # Compact auto-width subtitles positioned cleanly per scene mode
         sub_pos_cls = {
-            "hero_full": "sub-pos-hero",
+            "hero_full": "sub-pos-hero-compact" if compact_win else "sub-pos-hero",
+            "chapter_reveal": "sub-pos-hero-compact" if compact_win else "sub-pos-hero",
             "hero_lower_card": "sub-pos-lower-card",
             "split_screen": "sub-pos-split",
+            "screen_focus": "sub-pos-focus",
             "brand_signature_outro": "sub-pos-outro",
         }.get(vtype, "sub-pos-hero")
 
@@ -524,6 +657,30 @@ def compile_project(sb_path: Path) -> Path:
         background-size: 48px 48px;
       }}
 
+      /* Optional Opening Hook Headline Overlay on Hero Full (top safe zone y=225..445 above head) */
+      .hook-scene {{ z-index: 16; }}
+      .hook-top-scrim {{
+        position: absolute; left: 0; top: 0; width: 1080px; height: 520px;
+        background: linear-gradient(180deg, rgba(13,38,28,0.82) 0%, rgba(13,38,28,0.54) 55%, rgba(13,38,28,0) 100%);
+      }}
+      .hook-title-box {{
+        position: absolute; left: 60px; top: 236px; width: 960px;
+        text-align: center;
+      }}
+      .hook-line-1 {{
+        font-size: 54px; font-weight: 800; line-height: 1.22; color: var(--card);
+        letter-spacing: -0.02em; text-shadow: 0 6px 22px rgba(0,0,0,0.45);
+      }}
+      .hook-line-2 {{
+        margin-top: 4px; font-size: 56px; line-height: 1.22;
+        text-shadow: 0 6px 22px rgba(0,0,0,0.45);
+      }}
+      .hook-line-2 em {{
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic; font-weight: 700; color: var(--gold-soft);
+        border-bottom: 4px solid var(--gold); padding-bottom: 3px;
+      }}
+
       /* Act 1 Lower Real Google Sheet Card */
       .lower-real-card {{
         position: absolute; left: 80px; top: 910px; width: 920px; height: 440px;
@@ -565,10 +722,66 @@ def compile_project(sb_path: Path) -> Path:
         box-shadow: 0 28px 68px rgba(0,0,0,0.46), 0 0 0 1px rgba(255,253,247,0.08);
       }}
       .real-frame.contain-mode {{ background: #F5F5F3; }}
+      /* L4 Speaker-Hidden Full Focus Stage (960x960 centered in Reels dual safe zone) */
+      .ed-step-pill.is-focus {{ top: 120px; }}
+      .focus-stage {{
+        position: absolute; left: 60px; top: 372px; width: 960px; height: 960px;
+        border-radius: 28px; overflow: hidden; background: #FFFFFF; z-index: 12;
+        border: 2px solid rgba(247,201,126,0.30);
+        box-shadow: 0 30px 76px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,253,247,0.10);
+      }}
+      .focus-stage.contain-mode {{ background: #F5F5F3; }}
+      /* L2 Maz Chapter Reveal (above head + compact preview card below neck) */
+      .chapter-scene {{ z-index: 16; }}
+      .chapter-header-box {{
+        position: absolute; left: 60px; top: 226px; width: 960px;
+        display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+      }}
+      .chapter-num-pill {{
+        display: inline-block; padding: 6px 22px; border-radius: 999px;
+        background: rgba(217,138,26,0.92); color: #FFFDF7;
+        font-size: 22px; font-weight: 800; letter-spacing: 0.06em;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+      }}
+      .chapter-title {{
+        font-size: 54px; font-weight: 800; line-height: 1.22; color: var(--card);
+        text-shadow: 0 6px 22px rgba(0,0,0,0.48);
+      }}
+      .chapter-title em {{
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic; font-weight: 700; color: var(--gold-soft);
+        border-bottom: 3.5px solid var(--gold); padding-bottom: 2px;
+      }}
+      .chapter-preview-card {{
+        position: absolute; left: 190px; top: 1500px; width: 700px; height: 310px;
+        border-radius: 22px; overflow: hidden; background: #FFFFFF;
+        border: 2.5px solid rgba(247,201,126,0.80);
+        box-shadow: 0 22px 48px rgba(0,0,0,0.42);
+      }}
+      .chapter-preview-card img {{ width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }}
+      /* E4 Guided Stage Cursor + Ripple */
+      .stage-cursor {{
+        position: absolute; left: 0; top: 0; width: 46px; height: 46px;
+        z-index: 30; pointer-events: none;
+        filter: drop-shadow(0 5px 10px rgba(0,0,0,0.45));
+      }}
+      .stage-ripple {{
+        position: absolute; width: 68px; height: 68px; margin-left: -34px; margin-top: -34px;
+        border-radius: 50%; border: 4px solid var(--gold); background: rgba(217,138,26,0.24);
+        z-index: 28; opacity: 0; pointer-events: none;
+      }}
       .stage-cam {{ position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }}
       .screen-img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
       .screen-img.is-contain {{ object-fit: contain; }}
 
+      .demo-tag {{
+        position: absolute; right: 16px; top: 16px; z-index: 25;
+        padding: 6px 14px; border-radius: 999px;
+        background: rgba(13, 38, 28, 0.88);
+        border: 1px solid rgba(247, 201, 126, 0.55);
+        color: #F7C97E; font-size: 16px; font-weight: 700; letter-spacing: 0.04em;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      }}
       .focus-ring {{
         position: absolute; border-radius: 10px;
         border: 3px solid var(--accent-red);
@@ -655,8 +868,10 @@ def compile_project(sb_path: Path) -> Path:
         display: flex; justify-content: center;
       }}
       .sub-pos-hero {{ top: 1340px; }}
+      .sub-pos-hero-compact {{ top: 1410px; }}
       .sub-pos-lower-card {{ top: 1368px; }}
       .sub-pos-split {{ top: 1232px; }}
+      .sub-pos-focus {{ top: 1380px; }}
       .sub-pos-outro {{ top: 1220px; }}
       .sub-pill {{
         display: inline-block; max-width: 900px;

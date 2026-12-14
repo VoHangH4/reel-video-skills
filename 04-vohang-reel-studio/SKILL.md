@@ -11,6 +11,7 @@ description: >
 Hệ thống dựng video **Ngang `16:9` (`1920x1080`, `30 fps`)** và **Dọc `9:16` (`1080x1920`, `30 fps`)** chuẩn H.264 + AAC `48 kHz` kèm phụ đề `.srt`, thiết kế riêng cho thương hiệu **`Võ Hằng · Mẹ Xanh Lá`** theo hệ màu **Hướng B · Nắng Sớm Xuyên Tán Lá**.
 
 - **Thư mục gốc Skill:** `D:\Antigravity\reel-video-skills\04-vohang-reel-studio`
+- **Sổ tay Đạo diễn Nghiêm khắc (BẮT BUỘC đọc trước khi lên phân cảnh):** `D:\Antigravity\reel-video-skills\04-vohang-reel-studio\references\director_playbook.md`
 - **Hồ sơ màu & chữ bắt buộc:** `D:\Antigravity\reel-video-skills\BRAND_KIT_VO_HANG.md` và `resources/brand_kit.json`
 - **Logo cố định:** `resources/brand/vohang-logo-circle.png` (Logo 1 tròn nét bút mực đen, áo linen ấm, vòng lá kép)
 - **Kho Google Drive độc lập (tách biệt hoàn toàn với `TeleGravity`):** `skill-video-vohang/` (`resources/drive_config.json`, `resources/drive_catalog.json`, bộ nhớ đệm `D:\Antigravity\reel-video-skills\output\_drive_cache\`)
@@ -110,21 +111,28 @@ python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\prep_user
      ```powershell
      python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_minimal_a.py" --storyboard "<project>\storyboard.json"
      ```
-   - **Bản Dọc `9:16` Hybrid Có Mặt Thật Chuẩn Maz v2 (Đã chốt Tập 3 — Xanh Rừng Sâu Đại Lâm Mộc `#0D261C` + Ảnh 1 Cửa Sổ Cây Xanh + 100% Ảnh Màn Hình Thật + Zoom Mượt + Chữ Ký Mẫu 2A):**
-     - Tách nền video quay mặt thật lên phông cửa sổ cây xanh (`resources/backdrops/bg_window_pothos_01.jpg`, hoặc ảnh thật khác do Võ Hằng gửi):
+   - **Bản Dọc `9:16` Hybrid Có Mặt Thật · Tổng Quản Đạo Diễn Chuẩn Maz v3 (Xanh Rừng Sâu Đại Lâm Mộc `#0D261C` + Tách Nền Ảnh 1 Cửa Sổ Cây Xanh + 5 Bố Cục Linh Hoạt `L1–L5` + Chữ Ký Mẫu 2A):**
+     - **Kiến trúc Tổng Quản (KHÔNG tách thành 4 skill rời):** Đọc `references/director_playbook.md` để chẩn đoán khách quan 1 trong 4 dạng video (`D1` Giải pháp thực chiến / `D2` Listicle công cụ / `D3` Phản biện tư duy / `D4` Mẹo nhanh 30-45s), sau đó xuất **Bảng Chọn Từng Shot** để Võ Hằng duyệt từng phân đoạn trước khi biên dịch.
+     - **Tách nền & căn khung chuẩn (khóa cứng đồng bộ từ Tập 3):** Luôn tách nền sang Ảnh 1 cửa sổ cây xanh (`resources/backdrops/bg_window_pothos_01.jpg`, hoặc ảnh thật khác do Võ Hằng chỉ định), quét toàn bộ đầu/cuối các đoạn cắt bỏ sạch khoảnh khắc quay đầu, và crop cắt ngang ngực trên tránh lộ áo trong nhăn:
        ```powershell
        python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\matte_speaker_backdrop.py" --video "<aroll_cut_rawbg.mp4>" --audio "<voice_clean.wav>" --bg "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\resources\backdrops\bg_window_pothos_01.jpg" --out "<aroll_matted.mp4>"
        ```
-     - Biên dịch Hybrid Maz v2 (tỷ lệ Maz chuẩn: tiêu đề Sans + *Italic Serif* Vàng Nắng Mai ở trên, màn hình thật lớn `920x860` ở giữa có zoom mượt, phụ đề bo gọn, khung người thu gọn `29%` ở dưới, màn kết chữ ký **Mẫu 2A** thẻ Xanh Ngọc Sâu chữ Trắng–Vàng Nắng Mai):
+     - **Biên dịch Hybrid Maz v3 (đủ 5 bố cục `L1–L5` & 7 hiệu ứng `E1–E7` trên 1 trình biên dịch duy nhất):**
+       - `L1: hero_full` (mặt toàn màn hình + `hook_overlay` `3-4.2s` đầu + `hero_zoom`/`punch_in`, phụ đề `y=1410px` thoáng dưới cằm).
+       - `L2: chapter_reveal` (nhịp mở mục lớn `1.5-2.5s` trên mặt toàn màn hình + thẻ preview dưới cổ `y=1500px`, không che cằm/miệng).
+       - `L3: split_screen` (chia đôi màn hình thật `920x860` ở trên + khung mặt co gọn **`480x564px`** qua `speaker_window_compact: true`, 0% dải mờ trái/phải; tối đa 1-2 cảnh liên tiếp).
+       - `L4: screen_focus` (**ẨN HẲN MẶT** · khung màn hình phóng lớn `960x960px` + zoom cận + `cursor_click` con trỏ di chuyển bấm nút + `soft_pop.wav`; dùng khi cần đọc rõ số liệu/code/nút nhỏ VÀ làm **bộ lọc tự động giấu jump-cut hoặc đoạn mặt quay chưa ưng**).
+       - `L5: maz_prompt` (thẻ giấy kem tối giản đặt trong `L3` hoặc `L4`, 0% hộp màu AI).
        ```powershell
        python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\compile_reel_hybrid_maz.py" --storyboard "<project>\storyboard.json"
        ```
-     - **Luật khóa phạm vi:** Không sửa đè `compile_reel_minimal_a.py`; mọi nâng cấp Hybrid có mặt chỉ cập nhật trên `compile_reel_hybrid_maz.py`. Trước khi render MP4 bắt buộc gửi bảng kịch bản gắn ảnh từng đoạn để Võ Hằng duyệt.
-     - **4 Luật đúc kết từ Tập 3 & Tập 4 (BẮT BUỘC giữ cho mọi tập sau):**
-       1. **0% thẻ hộp màu AI (1-2-3 đỏ/vàng/xanh):** 100% khung minh họa là **ảnh chụp màn hình thật** (hoặc giao diện HTML thật / thẻ giấy trắng xám tối giản kiểu Maz có 1 viền mảnh khoanh dòng chốt).
-       2. **Chuẩn Google Sheets Tiếng Việt (`vi_VN`) khi viết Apps Script & Prompt:** Luôn tự kiểm tra locale để dùng dấu chấm phẩy `;` trong `SUMIFS`/`IFERROR`, khóa định dạng văn bản `@` cho ô tháng (`"12/2026"`), giữ nguyên cột công thức sẵn và gắn sẵn Dropdown + Bộ lọc ở bảng nhập liệu mẫu.
-       3. **Bài test Văn Nói Đời Thường:** Cấm từ văn viết/triết lý cứng miệng (*"đủ dữ kiện"*, *"bức tranh toàn cảnh"*, *"con đường tích lũy dài hạn"*); mỗi câu 10–18 từ, tự nhiên như kể chuyện với bạn ngồi cạnh.
-       4. **Ưu tiên phông quay thật trước tách nền:** Nếu quay trước tường sáng gọn/rèm cửa thật thì giữ nguyên 100% phông thật (giữ trọn sợi tóc tự nhiên, không bị cứng viền); chỉ chạy `matte_speaker_backdrop.py` khi hậu cảnh quay lộn xộn.
+     - **Luật khóa phạm vi & 4 Cửa Chốt Cứng:** Không sửa đè `compile_reel_minimal_a.py`; mọi nâng cấp Hybrid có mặt chỉ cập nhật tương thích ngược trên `compile_reel_hybrid_maz.py`. **TUYỆT ĐỐI tuân thủ 4 Cửa Chốt:** *(1) Chẩn đoán Dạng Video -> (2) Bảng Chọn Từng Shot để Võ Hằng chọn bố cục từng đoạn -> (3) Cổng Duyệt Bảng Ảnh (`contact-sheet.jpg`) — BẮT BUỘC DỪNG CHỜ VÕ HẰNG GÕ CHỐT trước khi chạy `hyperframes render` -> (4) Render MP4, kiểm định & đẩy GitHub.*
+     - **5 Luật cốt lõi đúc kết từ Tập 3 & Tập 4 (BẮT BUỘC giữ cho mọi tập sau):**
+       1. **0% thẻ hộp màu AI (1-2-3 đỏ/vàng/xanh):** 100% khung minh họa là **ảnh chụp màn hình thật** (hoặc thẻ giấy kem tối giản kiểu Maz có 1 viền đỏ mảnh khoanh dòng chốt).
+       2. **Minh bạch số liệu minh họa (`demo_badge`):** Mọi cảnh hiển thị bảng số liệu tài chính mẫu bắt buộc gắn nhãn góc trên-phải `BẢN DEMO · SỐ LIỆU MINH HỌA` để tránh khán giả hiểu nhầm thu nhập thật.
+       3. **Chuẩn Google Sheets Tiếng Việt (`vi_VN`) khi viết Apps Script & Prompt:** Tự kiểm tra locale dùng dấu chấm phẩy `;` trong `SUMIFS`/`IFERROR`, khóa định dạng `@` cho ô tháng, giữ nguyên cột công thức sẵn và gắn sẵn Dropdown + Bộ lọc ở bảng mẫu.
+       4. **Bài test Văn Nói Đời Thường & Chống "Hiền/Đều":** Cấm từ văn viết cứng miệng; không kéo dài quá `12s` đầu chưa thấy thành phẩm; không lặp cùng 1 bố cục quá 2 cảnh liên tiếp; ưu tiên `screen_focus` ẩn mặt để phóng to giá trị và che sạch vết cắt jump-cut.
+       5. **Tách nền Ảnh 1 & Cắt khung sạch:** Luôn tách nền sang Ảnh 1 cửa sổ cây xanh (đồng bộ nhận diện) trừ khi Võ Hằng yêu cầu giữ phông thật; quét cắt bỏ mọi giây quay đầu, crop cắt ngang ngực trên tránh nhăn áo, và tuyệt đối không để thẻ/bảng che cằm hoặc miệng.
 4. Chạy `npx --yes hyperframes check --json` (bắt buộc `0` lỗi lint, `0` lỗi audio) và `npx --yes hyperframes snapshot` chụp từng bước, xuất Artifact Cổng duyệt mở cạnh khung chat.
 
 ### Bước 4: Xuất MP4 Full HD, Kiểm Định, Ghi Log & Đồng Bộ GitHub

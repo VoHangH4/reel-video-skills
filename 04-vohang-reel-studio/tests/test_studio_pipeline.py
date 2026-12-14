@@ -302,6 +302,82 @@ class TestTask5LandscapeAndUserVoice(unittest.TestCase):
             self.assertNotIn("Gỡ việc cho người nhiều vai", html_txt)
             self.assertNotIn("\u2014", html_txt)
 
+    def test_compile_reel_hybrid_maz_all_5_layouts_and_effects(self):
+        import tempfile
+        import compile_reel_hybrid_maz as chm
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "demo_hybrid_v3"
+            for sub in ("assets/video", "assets/audio", "assets/screens", "assets/bg"):
+                (proj / sub).mkdir(parents=True, exist_ok=True)
+            (proj / "assets/video/aroll.mp4").write_bytes(b"fake-mp4")
+            (proj / "assets/audio/voice.wav").write_bytes(b"RIFF0000WAVE")
+            (proj / "assets/screens/s1.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            (proj / "assets/bg/bg1.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+
+            sb = {
+                "meta": {
+                    "title": "Demo Hybrid Maz v3",
+                    "brand_name": "Võ Hằng · Mẹ Xanh Lá",
+                    "duration_sec": 24.0,
+                    "speaker_video_file": "assets/video/aroll.mp4",
+                    "speaker_video_duration_sec": 22.0,
+                    "room_bg_file": "assets/bg/bg1.jpg",
+                    "voiceover_file": "assets/audio/voice.wav",
+                    "voiceover_start_sec": 0.0,
+                    "voiceover_duration_sec": 22.0,
+                    "speaker_window_compact": True,
+                },
+                "scenes": [
+                    {
+                        "id": "sc1", "visual_type": "hero_full", "start": 0.0, "duration": 4.0,
+                        "hook_overlay": {"top_line": "Ghi chi tiêu", "accent_line": "vẫn mù mờ?", "duration": 3.5},
+                        "punch_in": {"at_offset_sec": 2.0, "scale": 1.08},
+                        "subtitles": [{"start": 0.0, "duration": 3.5, "text": "Mình làm [[kế toán]]."}],
+                    },
+                    {
+                        "id": "sc2", "visual_type": "chapter_reveal", "start": 4.0, "duration": 2.5,
+                        "chapter_num": "MỤC 01", "editorial_title": "Mở [[Dashboard]]",
+                        "screen_file": "assets/screens/s1.png",
+                        "subtitles": [{"start": 4.0, "duration": 2.4, "text": "Mở [[Dashboard]]."}],
+                    },
+                    {
+                        "id": "sc3", "visual_type": "split_screen", "start": 6.5, "duration": 5.0,
+                        "editorial_title": "Nhìn [[1 · 3 · 5 năm]]", "demo_badge": "BẢN DEMO · SỐ LIỆU MINH HỌA",
+                        "screen_file": "assets/screens/s1.png", "contain_mode": True,
+                        "subtitles": [{"start": 6.5, "duration": 4.5, "text": "Nhìn [[3 năm]]."}],
+                    },
+                    {
+                        "id": "sc4", "visual_type": "screen_focus", "start": 11.5, "duration": 6.5,
+                        "step_badge": "BƯỚC 02", "editorial_title": "Bấm [[Chạy]]",
+                        "demo_badge": "BẢN DEMO · SỐ LIỆU MINH HỌA",
+                        "screen_file": "assets/screens/s1.png", "contain_mode": True,
+                        "cursor_click": {"x": 420, "y": 240, "at_offset_sec": 1.2},
+                        "subtitles": [{"start": 11.5, "duration": 6.0, "text": "Bấm [[Chạy]]."}],
+                    },
+                    {
+                        "id": "sc5", "visual_type": "brand_signature_outro", "start": 18.0, "duration": 6.0,
+                        "save_label": "LƯU VIDEO", "saved_label": "ĐÃ LƯU",
+                    },
+                ],
+            }
+            sb_path = proj / "storyboard.json"
+            sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+            hf_dir = chm.compile_project(sb_path)
+            html_txt = (hf_dir / "index.html").read_text(encoding="utf-8")
+
+            self.assertIn("hook-title-box", html_txt)
+            self.assertIn("chapter-preview-card", html_txt)
+            self.assertIn("speaker-window-frame is-compact", html_txt)
+            self.assertIn("focus-stage", html_txt)
+            self.assertIn("BẢN DEMO · SỐ LIỆU MINH HỌA", html_txt)
+            self.assertIn("stage-cursor", html_txt)
+            self.assertIn("soft_pop.wav", html_txt)
+            self.assertIn("sub-pos-focus", html_txt)
+            self.assertTrue((hf_dir / "assets/sfx/soft_pop.wav").exists())
+            self.assertNotIn("bgm", html_txt.lower())
+            self.assertNotIn("\u2014", html_txt)
+
 
 if __name__ == "__main__":
     unittest.main()
