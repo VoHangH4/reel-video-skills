@@ -237,13 +237,24 @@ def compile_project(sb_path: Path) -> Path:
     srt_idx = 1
 
     # Pure transform/clipPath presets for #speaker-shell (transform-origin: 50% 100%, bottom center)
-    # split_screen: scale 0.435 (470x835), y +90 -> spans y=1175..2010, clipped cleanly at top y=1356 (416px unscaled)
-    SPEAKER_MODES = {
-        "hero_full": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
-        "hero_lower_card": {"x": 0, "y": -90, "scale": 1.08, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
-        "split_screen": {"x": 0, "y": 90, "scale": 0.435, "autoAlpha": 1, "clipPath": "inset(416px 0px 206px 0px)", "zIndex": 14},
-        "brand_signature_outro": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
-    }
+    compact_win = bool(meta.get("speaker_window_compact", False))
+    if compact_win:
+        # Compact portrait speaker window (480x564 centered at x=300..780, y=1356..1920):
+        # zero side-blur wings, crisp 28px top rounded corners, chest-up framing
+        SPEAKER_MODES = {
+            "hero_full": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "hero_lower_card": {"x": 0, "y": -90, "scale": 1.08, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "split_screen": {"x": 0, "y": 118, "scale": 0.4444, "autoAlpha": 1, "clipPath": "inset(385px 0px 266px 0px round 64px 64px 0px 0px)", "zIndex": 14},
+            "brand_signature_outro": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+        }
+    else:
+        # Default wide 880x564 window (Tap 3 backwards-compatible)
+        SPEAKER_MODES = {
+            "hero_full": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "hero_lower_card": {"x": 0, "y": -90, "scale": 1.08, "autoAlpha": 1, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+            "split_screen": {"x": 0, "y": 90, "scale": 0.435, "autoAlpha": 1, "clipPath": "inset(416px 0px 206px 0px)", "zIndex": 14},
+            "brand_signature_outro": {"x": 0, "y": 0, "scale": 1.0, "autoAlpha": 0, "clipPath": "inset(0px 0px 0px 0px)", "zIndex": 4},
+        }
 
     first_mode = sb["scenes"][0].get("visual_type", "hero_full")
     ic = SPEAKER_MODES[first_mode]
@@ -270,7 +281,7 @@ def compile_project(sb_path: Path) -> Path:
                 # Clean crisp switch between full-screen and compact split window (no muddy intermediate frame)
                 feather = (
                     "linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%)"
-                    if vtype == "split_screen"
+                    if (vtype == "split_screen" and not compact_win)
                     else "none"
                 )
                 gsap_blocks.append(
@@ -315,7 +326,12 @@ def compile_project(sb_path: Path) -> Path:
             title_html = render_inline_markup(sc.get("editorial_title", ""), "em")
             inner_html = render_stage_inner(sc, sid)
             contain_cls = " contain-mode" if sc.get("contain_mode", False) else ""
-            sb_bg_html = f'<img class="sb-bg" src="assets/bg/{esc(bg_name)}" alt="" />' if bg_name else ""
+            sb_bg_html = (
+                f'<div class="speaker-window-bg"><img class="sb-bg" src="assets/bg/{esc(bg_name)}" alt="" /></div>'
+                if (bg_name and not compact_win)
+                else ('' if compact_win else '<div class="speaker-window-bg"></div>')
+            )
+            win_frame_cls = "speaker-window-frame is-compact" if compact_win else "speaker-window-frame"
 
             scene_sections.append(
                 f'<section id="{sid}" class="clip split-scene" data-start="{s_start}" data-duration="{s_dur}" data-track-index="1">'
@@ -324,8 +340,8 @@ def compile_project(sb_path: Path) -> Path:
                 f"  {badge_html}"
                 f'  <div id="{sid}-ttl" class="ed-title" style="top:{title_top};">{title_html}</div>'
                 f'  <div id="{sid}-stage" class="real-frame{contain_cls}">{inner_html}</div>'
-                f'  <div class="speaker-window-bg">{sb_bg_html}</div>'
-                f'  <div class="speaker-window-frame"></div>'
+                f'  {sb_bg_html}'
+                f'  <div class="{win_frame_cls}"></div>'
                 f"</section>"
             )
             gsap_blocks.append(
@@ -626,6 +642,10 @@ def compile_project(sb_path: Path) -> Path:
         border-radius: 32px 32px 0 0; z-index: 18; pointer-events: none;
         border: 2px solid rgba(255,253,247,0.22); border-bottom: none;
         box-shadow: 0 -10px 44px rgba(0,0,0,0.38);
+      }}
+      .speaker-window-frame.is-compact {{
+        left: 300px; width: 480px; border-radius: 28px 28px 0 0;
+        border: 2px solid rgba(247,201,126,0.38); border-bottom: none;
       }}
 
       /* Compact Auto-Width Subtitle Pills */
