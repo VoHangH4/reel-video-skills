@@ -24,3 +24,11 @@
 3. **Luôn có đường lùi trước thay đổi lớn:** Giữ bản gốc / đặt tên `_v1`, `_v2` hoặc commit Git trước khi thử hướng mới.
 4. **Phân 2 mức linh hoạt:** Bật đủ 3 khóa cho file nền tảng và thao tác tốn thời gian/có rủi ro; việc nhỏ trong thư mục nháp chạy thẳng.
 </RULE[ai_scope_lock_and_optimization]>
+
+
+<RULE[auto_handoff_with_pdca_hq]>
+# Quy tắc Tự Động Giao Nhận Với Sở Chỉ Huy PDCA (`handoff/`)
+Để Võ Hằng KHÔNG phải nhớ tên file hay câu lệnh:
+1. **Khi Võ Hằng nhắn bất kỳ câu tự nhiên nào kiểu *"làm video tiếp theo"*, *"viết kịch bản tập mới"*, *"làm tập 5/6..."*:** Trước khi bắt đầu, **tự động** chạy `git pull` (nếu cần) và kiểm tra thư mục `handoff/` để đọc file `VID-*_BRIEF.md` mới nhất (lấy mục tiêu K4, ranh giới bảo mật, góc chạm và CTA từ Sở chỉ huy), rồi viết kịch bản có hồn theo `human_director_script_mindset` và `director_playbook.md`.
+2. **Khi Võ Hằng duyệt xong kịch bản hoặc dựng xong video MP4:** **Tự động** lưu bản chốt (lời thoại cuối, caption, bình luận #1, đường dẫn file `.mp4`) vào `handoff/VID-XX_CHOT.md`, ghi `CHANGES.log` và đẩy GitHub mà không cần Võ Hằng phải nhắc tên file.
+</RULE[auto_handoff_with_pdca_hq]>

@@ -203,3 +203,5 @@
 [2026-12-15 17:27:00] UPDATE output/20261214-reel-hybrid-dashboard-tai-chinh/NOI_DUNG_DANG_REELS_TAP4.md - Thay cụm tên kỹ thuật "Google Apps Script" ở phần bình luận dẫn link bằng đúng tên khóa dễ hiểu trên byvohang.com ("Khóa thực hành miễn phí: Tự tạo Ứng dụng Nhập liệu Điện thoại & Nhắc việc Tự động từ Google Trang tính").
 
 [2026-12-16 13:45:30] CREATE handoff/README.md & handoff/VID-05_BRIEF.md - Tao cua giao nhan 2 chieu voi So chi huy PDCA (Personal_Assistant) va gui De bai (Brief) Video Tap 5 sach bao mat (Goc A) sang xuong reel-video-skills viet kich ban co hon & dung video.
+
+[2026-12-16 13:56:00] UPDATE AGENTS.md - Them quy tac tu dong doc handoff/VID-*_BRIEF.md va tu dong luu handoff/VID-*_CHOT.md de Vo Hang chi can nhan "Lam video tiep theo" ma khong can nho ten file.
