@@ -205,3 +205,5 @@
 [2026-12-16 13:45:30] CREATE handoff/README.md & handoff/VID-05_BRIEF.md - Tao cua giao nhan 2 chieu voi So chi huy PDCA (Personal_Assistant) va gui De bai (Brief) Video Tap 5 sach bao mat (Goc A) sang xuong reel-video-skills viet kich ban co hon & dung video.
 
 [2026-12-16 13:56:00] UPDATE AGENTS.md - Them quy tac tu dong doc handoff/VID-*_BRIEF.md va tu dong luu handoff/VID-*_CHOT.md de Vo Hang chi can nhan "Lam video tiep theo" ma khong can nho ten file.
+
+[2026-12-16 16:59:50] UPDATE handoff/VID-05_BRIEF.md & CREATE handoff/VID-07_BRIEF.md - Doi uu tien Tap 5 sang Case Co giao (theo doi hoc sinh + gui bao cao rieng tu Google Trang tinh, che sach ten/avatar, day phu de >=450px) va lui Brief NotebookLM sang Tap 7 (co cau cau noi muot).

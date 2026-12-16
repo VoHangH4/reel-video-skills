@@ -1,46 +1,46 @@
-# ĐỀ BÀI SẢN XUẤT (BRIEF) — VIDEO TẬP 5 (`VID-05`)
+# ĐỀ BÀI SẢN XUẤT (BRIEF) — VIDEO TẬP 5 (`VID-05` · CASE CÔ GIÁO · MÓN #7 + #3)
 
 - **Gửi từ:** Sở chỉ huy PDCA (`Personal_Assistant` · `me-xanh-la-content`)
-- **Ngày gửi:** 16/12/2026
+- **Ngày cập nhật:** 16/12/2026 *(Đã đổi ưu tiên lên Tập 5 theo tín hiệu nóng từ Video 3–4 và bình luận thật của cô giáo `CV-07`; bài NotebookLM lùi sang `handoff/VID-07_BRIEF.md`)*
 - **Lịch đăng dự kiến:** 18–19/12/2026 (khung 7h00–8h30 sáng hoặc 19h30–20h30 tối)
-- **Độ dài & Khổ khung:** `55–70 giây` · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, hệ màu Giấy màu nước `#ECE6D9` đồng bộ `byvohang.com`, 0% BGM theo luật 09/12)
+- **Độ dài & Khổ khung:** `55–70 giây` · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy màu nước `#ECE6D9` đồng bộ `byvohang.com`, 0% BGM theo luật 09/12)
 
 ---
 
 ## 1. Mục Tiêu Chiến Lược (PDCA + Content Chạm K4)
-- **Trục nội dung:** Chuyển mạch kênh sau 4 tập làm App Google Trang tính sang **Hướng 1** — *Kế toán đi làm fulltime, người dùng AI ứng dụng thực tế giải việc lặp văn phòng (không phải chuyên gia AI/IT, không dạy code).*
-- **Insight & Góc K4:** `Insight chìm 2 (Trục chính)` · **`Góc 2: Phân tích lý do`** (cho người xem hiểu AI lấy sai số không phải do công cụ dở hay mình dốt prompt, mà do cách chia đầu vào khi làm nhiều file giống nhau).
-- **Mục tiêu kéo người xem:** Xây uy tín thực chiến cho Workshop B2 sáng 90 phút đầu tháng 1/2027 (chưa bán hàng ở tập này).
+- **Vì sao làm tập này ngay bây giờ:** Video 3 (App 3 giây) sau 4 ngày vẫn tăng lên 32 cảm xúc / 21 cmt, bài ra mắt `byvohang.com` đạt 7 lượt share, và có 1 chị giáo viên bình luận đặt bài toán thật (`CV-07`). Làm tập này ngay để **ăn trọn đà đang nóng**, vừa kéo người vào khóa miễn phí 6 bước trên `byvohang.com`, vừa **thoát hẳn mác "chỉ làm bảng thu chi cá nhân"** (chứng minh 1 lõi Google Trang tính + AI áp dụng được cho nhiều nghề: giáo viên, kế toán, hành chính).
+- **Nguồn & Góc K4:** `Khách hàng thật (CV-07)` · **`Góc 4: Hướng dẫn giải pháp`** (giải đúng 1 nhu cầu có thật bằng bản demo gọn 1 màn hình chạy thật, 0đ, không cần tải app ngoài).
 
 ---
 
-## 2. Chất Liệu Thật Của Võ Hằng (Để Xưởng Reel Nhào Nặn Có Hồn)
-- **Tình huống thật:** Ai cũng khen NotebookLM rất chuẩn, chỉ bám theo tài liệu đưa vào. Thực tế Võ Hằng thử đưa **từng file lẻ** vào nhờ trích bảng ra Excel thì chạy rất êm; nhưng vừa đưa **cùng lúc 10 file có bố cục bảng biểu & mốc thời gian giống nhau** lên là AI bắt đầu **loạn số / ghép nhầm chéo từ file này sang file kia**.
-- **3 kinh nghiệm thực tế cần lồng tự nhiên vào mạch kể chuyện** *(lưu ý: bên Sở chỉ huy viết nháp trước bị thô kiểu liệt kê "Một là... Hai là... Ba là...", nhờ bên Reel vận dụng `director_playbook.md` & chất kể chuyện tự nhiên của Tập 1–4 để viết lại cho mượt, có nhịp thở và tính người thật; hỏi thêm Võ Hằng 1–2 chi tiết nhỏ nếu cần)*:
-  1. **Chia nhỏ nguồn:** Chỉ bật tick chọn `1–3 file` mỗi lần trích bảng số liệu, không bật cùng lúc cả 10 file giống bố cục.
-  2. **Khóa nguồn kiểm chứng:** Ép AI ghi rõ `Tên file + Số trang` cho từng con số; chỗ nào thiếu thì ghi `CHƯA RÕ`, tuyệt đối không tự suy đoán ghép số.
-  3. **Phân vai đúng chỗ:** Để NotebookLM trích từng dòng/đơn giá gốc, còn phép cộng trừ tính tổng luôn để Excel/Google Sheets làm.
+## 2. Chất Liệu Thật Để Xưởng Reel Viết Kịch Bản Có Hồn
+- **Câu hỏi thật của khán giả (`CV-07` — BẮT BUỘC ẨN DANH 100%):**
+  > *"Theo dõi tiến độ trả bài, kết quả học tập, đi học chuyên cần, kq các bài test tuần, tháng.. của từng học sinh đi Hằng."*
+- **Bài toán giải gọn trên 1 Google Sheet (Ghép Món #7 Web App nhập/xem + Món #3 Gửi email cá nhân hóa):**
+  1. **Giữ 1 bảng Google Trang tính gọn** (4–5 cột giả lập sạch: `Học sinh · Buổi/Tuần · Chuyên cần · Trả bài · Điểm test · Email phụ huynh`).
+  2. **Nhờ AI gắn 2 thứ nhỏ gọn chạy trên chính Google Trang tính đó (chi phí 0đ, dữ liệu nằm trong Drive của cô giáo):**
+     - Giao diện nhỏ gọn bấm chọn từng học sinh trên điện thoại/máy tính (đỡ phải kéo bảng dài).
+     - Bấm 1 nút tự động gửi email báo cáo tiến độ tuần riêng cho từng phụ huynh (đọc đúng dòng của học sinh nào gửi phụ huynh đó).
+  3. **Chốt tư duy mở rộng (1 câu tự nhiên):** Không phải chỉ thu chi gia đình hay lớp học — dân văn phòng, kế toán, hành chính có danh sách theo dõi định kỳ cũng dùng đúng 1 tư duy này được.
+- **Lưu ý phong cách kịch bản (theo `human_director_script_mindset` & `director_playbook.md`):**
+  - Mở bài tự nhiên từ chuyện thật *"Hôm trước có một chị giáo viên bình luận hỏi mình..."* (KHÔNG dùng văn mẫu AI *"Có bao giờ bạn..."*, KHÔNG liệt kê khô cứng *"Một là... Hai là... Ba là..."*).
+  - Nên hỏi Võ Hằng 1–2 câu ngắn trước khi chốt lời thoại (ví dụ: chị đã từng dựng thử bản mẫu cho cô giáo/tủ sách/bài test nào để quay màn hình demo chưa).
 
 ---
 
-## 3. Ranh Giới Bảo Mật Bắt Buộc (Võ Hằng Đã Chốt Góc A)
-- **CẤM nhắc cụm "hợp đồng công ty" hay "10 hợp đồng"** (rủi ro nhạy cảm với công việc kế toán fulltime).
-- **Đổi ví dụ sang Góc A sạch 100%:** Dùng ngữ cảnh **10 file văn bản quy định chung, chính sách, biểu mẫu công khai hoặc bản mẫu đã xóa sạch tên/số thật** (có thể thêm 1 ý ngắn là cách này áp dụng được cả cho tài liệu cá nhân/cuộc sống).
-- **Lồng tự nhiên 1 câu khẳng định kỷ luật bảo mật:** *Tài liệu mật của cơ quan tuyệt đối không tải lên AI, chỉ dùng tài liệu mở hoặc bản đã xóa sạch thông tin nhạy cảm.*
-- **Hình ảnh trên màn hình:** 100% dữ liệu giả lập (`Tài liệu 01` → `Tài liệu 10`), tuyệt đối không quay màn hình tài liệu thật của công ty.
+## 3. Ranh Giới Bảo Mật & Kỹ Thuật Bắt Buộc
+1. **Bảo mật 100%:** Khi trích câu hỏi của cô giáo lên khung hình, **tuyệt đối che xóa sạch tên riêng, ảnh đại diện và thông tin thật** (chỉ ghi *"Một chị giáo viên hỏi:"* hoặc khung chữ minh họa sạch). Dữ liệu trong bảng demo dùng 100% tên học sinh giả lập (`Bé Minh A`, `Bé Lan B`, `email-mau@example.com`).
+2. **Sửa lỗi kỹ thuật rút ra từ Video 3:** Đẩy thanh phụ đề lên hẳn **Vùng Vàng An Toàn Kép (cách đáy ≥ 450px)** để **KHÔNG bị đè chạm vào dòng tên `Võ Hằng`** của giao diện Facebook Reels góc dưới-trái!
+3. **Đồng nhất tên khóa học (KHÔNG nhắc chữ "Google Apps Script"):** Mọi chỗ dẫn về web đều gọi đúng tên mới đã đồng bộ trên `byvohang.com/courses/`: **`Khóa thực hành miễn phí 6 bước: Tự tạo Ứng dụng Nhập liệu & Nhắc việc Tự động từ Google Trang tính`**.
+4. **Chính tả:** 100% xưng *"mình"*, 0 dấu gạch ngang dài (`—`), không chèn slogan.
 
 ---
 
-## 4. Gợi Ý Định Dạng & Cầu Nối Bình Luận #1
-- **Format đề xuất (đổi nhịp sau Tập 4):** **`F3 · So sánh Trước – Sau`** (`hero_talking` + `split_comparison` Đỏ vs Xanh + thẻ quy tắc gọn) — bên Reel chủ động tối ưu bố cục sao cho tự nhiên nhất, không trùng lặp khuôn Tập 4.
-- **Giọng văn & Chính tả:** 100% xưng *"mình"* (kiểm soát gọn), 0 dấu gạch ngang dài (`—`), không slogan, không nhắc cụm *"Google Apps Script"*.
-- **Bình luận #1 (Quà lưu lại + Câu hỏi chọn 1/2):** Tặng câu lệnh tiếng Việt khóa lỗi khi trích bảng trên NotebookLM (`Chỉ đọc file đang tích chọn · Kèm tên file & số trang · Thiếu ghi CHƯA RÕ · Không tự cộng nhẩm`) + hỏi người xem đã từng bị AI ghép nhầm số giữa các file giống nhau chưa.
+## 4. Cầu Nối Bình Luận #1 (CTA)
+- Dẫn nhẹ về khóa thực hành miễn phí 6 bước tại `https://byvohang.com/courses/` *(đã sửa sạch `og:title` không còn chữ Apps Script)* + hỏi ngược khán giả:
+  > *"Bạn đang làm nghề gì và muốn biến Google Trang tính thành công cụ theo dõi việc nào nhất? Để lại bình luận, bài toán nào hay mình làm tiếp video demo nhé."*
 
 ---
 
-## 5. Đầu Ra Cần Trả Về Cho Sở Chỉ Huy Sau Khi Chốt
-Khi Võ Hằng duyệt kịch bản (hoặc dựng xong video) bên `reel-video-skills`, nhờ bên Reel lưu bản chốt vào **`handoff/VID-05_CHOT.md`** gồm:
-1. Lời thoại cuối cùng đã chốt
-2. Caption & Bình luận #1 cuối cùng
-3. Đường dẫn file `.mp4` thành phẩm (nếu đã dựng)
-→ Võ Hằng quay lại Sở chỉ huy chỉ cần nhắn *"Đọc handoff/VID-05_CHOT.md"* là bên này tự rà bảo mật/K4 và cập nhật Google Sheets 4 tab.
+## 5. Trả Kết Quả Về Sở Chỉ Huy
+Sau khi Võ Hằng duyệt kịch bản hoặc xuất xong MP4, xưởng Reel tự lưu lời thoại cuối + Caption + Bình luận #1 + đường dẫn MP4 vào **`handoff/VID-05_CHOT.md`**.
