@@ -64,6 +64,7 @@ Trước khi gửi **Bảng Chọn Từng Shot** cho Võ Hằng, Tổng Quản t
 
 ## 5. Quy Trình 5 Cửa Chốt Cứng (KHÓA PHẠM VI · CẤM NHẢY CÓC)
 
+0. **Cửa 0 (BẮT BUỘC TRƯỚC KHI DỰNG HÌNH) · Dựng File Thật & Chụp Thẳng Từ File Thật (Real-First Asset Rule):** Với mọi video hướng dẫn công cụ/ứng dụng, bắt buộc tạo và chạy thử xong **file thật trên Google Drive của Võ Hằng** (`voh288256@gmail.com`, dữ liệu giả lập sạch + tab `HuongDan_SuDung` + gắn sẵn mã & chạy thử thành công Web App / Email thật), chụp toàn bộ màn hình minh họa **trực tiếp từ chính file thật đó** (cấm vẽ HTML giả lập cục bộ) và lưu sẵn link `/copy` vào `handoff/VID-XX_CHOT.md` để tặng khán giả ngay khi cần.
 1. **Cửa 1 · Chẩn đoán & Đề xuất Dạng Video:** Đọc yêu cầu / quét video thô -> chốt Dạng (`D1-D4`) + chỉ thẳng lỗi cần cắt/sửa.
 2. **Cửa 2 · Bảng Chọn Từng Shot (Shot-by-Shot Selector):** Xuất bảng đầy đủ từng shot gồm: *Mốc · Lời nói · Phụ đề · Bố cục đề xuất (`L1-L5`) + Lý do · Phương án thay thế* -> **Chờ Võ Hằng duyệt chọn từng shot.**
 3. **Cửa 2.5 (BẮT BUỘC VỚI MỌI VIDEO QUAY THẬT) · Khóa Kiểm Định Bản Cắt Thô (`scripts/audit_rough_cut.py`):** Trước khi chạy tách nền MediaPipe hoặc biên dịch Cửa 3, **bắt buộc** thực hiện đủ 4 bước chống lọt lỗi lặp câu & quay đầu:

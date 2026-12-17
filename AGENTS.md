@@ -32,3 +32,14 @@
 1. **Khi Võ Hằng nhắn bất kỳ câu tự nhiên nào kiểu *"làm video tiếp theo"*, *"viết kịch bản tập mới"*, *"làm tập 5/6..."*:** Trước khi bắt đầu, **tự động** chạy `git pull` (nếu cần) và kiểm tra thư mục `handoff/` để đọc file `VID-*_BRIEF.md` mới nhất (lấy mục tiêu K4, ranh giới bảo mật, góc chạm và CTA từ Sở chỉ huy), rồi viết kịch bản có hồn theo `human_director_script_mindset` và `director_playbook.md`.
 2. **Khi Võ Hằng duyệt xong kịch bản hoặc dựng xong video MP4:** **Tự động** lưu bản chốt (lời thoại cuối, caption, bình luận #1, đường dẫn file `.mp4`) vào `handoff/VID-XX_CHOT.md`, ghi `CHANGES.log` và đẩy GitHub mà không cần Võ Hằng phải nhắc tên file.
 </RULE[auto_handoff_with_pdca_hq]>
+
+<RULE[real_live_asset_before_video]>
+# Quy tắc Bắt Buộc Có File Thật Chạy Thật Trước Khi Dựng Video (Real-First Asset Rule)
+Áp dụng BẮT BUỘC cho MỌI video hướng dẫn / giải pháp công cụ (Google Trang tính, Web App, Email tự động, NotebookLM, Notion...) từ Tập 6 trở đi:
+1. **Dựng file thật trước, làm video sau (Cấm vẽ màn hình giả lập HTML cục bộ):**
+   - Trước khi dựng ảnh minh họa hay `storyboard.json` cho video, **bắt buộc** tạo và chạy thử hoàn chỉnh **file thật trên chính Google Drive của Võ Hằng** (`voh288256@gmail.com` qua `gsheets` / `gdrive` + gắn mã Apps Script / triển khai Web App chạy thật, dùng 100% dữ liệu giả lập sạch và kèm sẵn tab `HuongDan_SuDung`).
+2. **Chụp ảnh màn hình thẳng từ chính file thật đó:**
+   - 100% ảnh bảng tính, giao diện Web App, hộp thoại thao tác và email kết quả đưa vào video (và ảnh minh họa bình luận) phải chụp trực tiếp từ chính file/ứng dụng đang chạy thật đó (cắt gọn vùng thừa, che sạch thông tin riêng tư nếu có).
+3. **Sẵn sàng link `/copy` đem tặng ngay khi đăng video:**
+   - Ngay khi hoàn tất file thật, lưu sẵn đường link chỉnh sửa và link `/copy` (chế độ riêng tư để Võ Hằng tự bật `Bất kỳ ai có đường liên kết -> Người xem` khi cần tặng) vào hồ sơ tập `handoff/VID-XX_CHOT.md` để hễ khán giả bình luận xin bản mẫu là có gửi ngay, khớp 100% với những gì họ thấy trong video.
+</RULE[real_live_asset_before_video]>

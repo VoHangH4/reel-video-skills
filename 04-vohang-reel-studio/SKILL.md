@@ -56,12 +56,12 @@ Hệ thống dựng video **Ngang `16:9` (`1920x1080`, `30 fps`)** và **Dọc `
 
 Áp dụng khi Võ Hằng muốn làm video hướng dẫn (ngang `16:9` hoặc dọc `9:16`) bằng **chính giọng đọc của mình**:
 
-### Bước 0 (BẮT BUỘC): Kiểm Thử Thực Tế Trên Nền Tảng Thật (Live End-to-End Test Gate)
-Trước khi viết kịch bản đọc ghi âm cho bất kỳ video hướng dẫn công cụ / ChatGPT / Apps Script nào, **tuyệt đối KHÔNG chỉ kiểm thử lý thuyết hay chạy giả lập cục bộ**:
-1. Mở trình duyệt thực tế (`browser` subagent, `Model: "flash"`), dán **đúng nguyên văn câu lệnh mẫu** vào ChatGPT/Gemini thật.
-2. Bấm nút **Sao chép mã (Copy code)** lấy đúng kết quả thật ChatGPT trả ra, dán vào Google Apps Script / công cụ đích thật.
-3. Bấm **Lưu** và **Chạy thử thật**: xác minh **0 lỗi cú pháp đỏ (`SyntaxError`)**, thanh công cụ nhận đúng tên hàm (không báo `Không có hàm nào`), và ghi nhận toàn bộ màn hình thực tế (kể cả hộp thoại cấp quyền hay lỗi người mới hay gặp) để đưa chính xác vào hướng dẫn.
-4. Trình kết quả Test Thật + khung các bước làm cho Võ Hằng duyệt xong mới xuất Kịch bản đọc ghi âm ở Bước 1.
+### Bước 0 (BẮT BUỘC): Dựng File Thật Chạy Thật Trước Khi Làm Video & Kiểm Thử Thực Tế (Real-First Asset Gate)
+Trước khi chụp ảnh minh họa, lên `storyboard.json` hoặc dựng bất kỳ video hướng dẫn công cụ / Google Trang tính / Web App / Email tự động nào, **tuyệt đối KHÔNG dựng màn hình HTML giả lập cục bộ hay chỉ kiểm thử lý thuyết**:
+1. **Tạo file thật ngay trên Google Drive của Võ Hằng (`voh288256@gmail.com`):** Tạo sẵn Google Trang tính thật (100% dữ liệu mẫu giả lập sạch, có sẵn dropdown xác thực và tab `HuongDan_SuDung`), gắn trọn bộ mã `Code.gs` + `Index.html` (nếu là Web App), triển khai và chạy thử thật cho đến khi **0 lỗi đỏ (`SyntaxError`)** và bấm thử mọi nút hoạt động thật (lưu dòng vào bảng, gửi email thật về hộp thư test).
+2. **Chụp màn hình trực tiếp từ chính file thật đó:** Toàn bộ ảnh bảng tính, giao diện Web App, thao tác bấm menu và email kết quả đưa vào video (cũng như ảnh ghép minh họa dưới bình luận) phải chụp thẳng từ chính file thật vừa chạy (che sạch thông tin cá nhân/tài khoản, giữ dòng chú thích ngoài mép `* Số liệu minh họa (bản demo)`).
+3. **Sẵn sàng đường link `/copy` để Võ Hằng tặng khán giả ngay khi đăng video:** Lưu sẵn link file gốc và link `/copy` vào `handoff/VID-XX_CHOT.md` (giữ quyền riêng tư mặc định để Võ Hằng tự bật `Người xem` khi muốn chia sẻ), đảm bảo bản khán giả nhận được khớp 100% với hình ảnh trong video.
+4. Trình kết quả Test Thật + link file thật + khung các bước làm cho Võ Hằng duyệt xong mới xuất Kịch bản quay/ghi âm ở Bước 1.
 
 ### Bước 0.5 (BẮT BUỘC · LUẬT CỨNG): Phỏng Vấn Lấy Tình Huống Thật Của Võ Hằng & Tư Duy Đạo Diễn 4 Nhịp
 **Tuyệt đối KHÔNG tự bịa tình huống chung chung và KHÔNG viết kịch bản kiểu sách giáo khoa ("Bước 1 -> Bước 2 -> Bước 3" vô hồn).** Trước khi viết kịch bản cho bất kỳ video nào:

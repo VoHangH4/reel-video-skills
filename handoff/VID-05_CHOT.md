@@ -89,3 +89,7 @@ Bạn đang làm nghề gì và muốn biến Google Trang tính thành công c�
   - **File phụ đề SRT:** `output/20261217-reel-tap5-co-giao-hoc-sinh/phu-de.srt`
   - **Thẻ bình luận thật đã che sạch tên + avatar:** `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_04_cmt_that_final.png`
   - **2 sơ đồ giấy xé trong suốt RGBA:** `tap5_05_giayxe_2cach_rgba.png`, `tap5_06_giayxe_3nghe_rgba.png`
+  - **File Google Trang tính dùng thật trên Google Drive (`voh288256@gmail.com`, đã gắn sẵn `Code.gs` + `Index.html` bản tặng & triển khai Web App chạy thật):**
+    - Link chỉnh sửa của Võ Hằng: `https://docs.google.com/spreadsheets/d/1Q4LPcpVUlY2jVXMuL8tRrJU85xmIlSQvZvXrFk4ohTE/edit`
+    - Link `/copy` tặng khán giả (sau khi bật quyền xem): `https://docs.google.com/spreadsheets/d/1Q4LPcpVUlY2jVXMuL8tRrJU85xmIlSQvZvXrFk4ohTE/copy`
+    - Ảnh ghép minh họa bình luận (từ ảnh chụp thật): `output/20261217-reel-tap5-co-giao-hoc-sinh/Anh-Binh-Luan-Tap5-Bang-Va-WebApp-Vo-Hang-v2.jpg`
