@@ -83,7 +83,8 @@ Bạn đang làm nghề gì và muốn biến Google Trang tính thành công c�
   - `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_02_webapp_hocsinh.png`
   - `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_03_email_phuhuynh.png`
 - **Đường dẫn file `.mp4` thành phẩm & phụ đề đã kiểm định:**
-  - **Bản chốt giao đăng (v2 · 60,00s · sạch 100% lặp & quay đầu):** `output/CHOT-Reel-Tap5-Case-Co-Giao-Hoc-Sinh-Vo-Hang.mp4` (`27,04 MB`, `60,00s`, `1080×1920 @ 30fps`, `H.264 CRF 16 + AAC 48kHz stereo`, `mean -17,6 dB / max -1,4 dB`, `SHA256` khớp bản dựng gốc)
+  - **Bản chốt giao đăng #1 (bản nhịp gọn 1,09x · 60,00s · 12 cảnh):** `output/CHOT-Reel-Tap5-Case-Co-Giao-Hoc-Sinh-Vo-Hang.mp4` (`27,04 MB`, `60,00s`, `1080×1920 @ 30fps`, `H.264 CRF 16 + AAC 48kHz stereo`, `mean -17,6 dB / max -1,4 dB`)
+  - **Bản chốt giao đăng #2 (bản mượt 1,00x · 71,20s · 11 cảnh · acrossfade + room tone thật · 4 SFX nhẹ · không đè bản #1):** `output/CHOT-Reel-Tap5-Case-Co-Giao-Hoc-Sinh-Vo-Hang-v2.mp4` (`29,33 MB`, `71,20s`, `1080×1920 @ 30fps`, `H.264 CRF 16 + AAC 48kHz stereo`, `mean -17,9 dB / max -1,4 dB`, `SHA256` khớp bản dựng gốc; phụ đề `output/20261217-reel-tap5-co-giao-hoc-sinh/phu-de-v2.srt`)
   - **Bản lưu trong thư mục dự án:** `output/20261217-reel-tap5-co-giao-hoc-sinh/Reel-Tap5-Case-Co-Giao-Hoc-Sinh-Vo-Hang.mp4`
   - **File phụ đề SRT:** `output/20261217-reel-tap5-co-giao-hoc-sinh/phu-de.srt`
   - **Thẻ bình luận thật đã che sạch tên + avatar:** `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_04_cmt_that_final.png`
