@@ -135,6 +135,27 @@ def ensure_minimal_sfx(sfx_dir: Path) -> None:
             wf.setframerate(sr)
             wf.writeframes(pcm.tobytes())
 
+    paper_p = sfx_dir / "paper_flick.wav"
+    if not paper_p.exists():
+        n = int(0.20 * sr)
+        t = np.arange(n) / sr
+        rng = np.random.default_rng(42)
+        noise = rng.normal(0.0, 1.0, n)
+        # Warm mid-band organic paper tap/rustle (smoothed moving-diff filter, zero harsh sibilance)
+        k_smooth = np.ones(14) / 14.0
+        lp = np.convolve(noise, k_smooth, mode="same")
+        k_sub = np.ones(64) / 64.0
+        bp = lp - np.convolve(lp, k_sub, mode="same")
+        env = np.minimum(t / 0.018, 1.0) * np.exp(-t * 20.0)
+        thump = np.sin(2 * np.pi * 240 * t) * np.exp(-t * 42.0) * 0.22
+        sig = (bp * env * 0.55 + thump) * 0.24
+        pcm = np.clip(np.stack([sig, sig], axis=1) * 32767, -32767, 32767).astype(np.int16)
+        with wave.open(str(paper_p), "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(pcm.tobytes())
+
 
 def render_stage_inner(sc: dict, sid: str) -> str:
     """Render inner content of the 920x860 real-frame stage (real image, live HTML app, or Maz prompt card)."""
@@ -259,12 +280,12 @@ def compile_project(sb_path: Path) -> Path:
 
     # Copy all screen assets
     for sc in sb["scenes"]:
-        rel = sc.get("screen_file")
-        if rel:
-            s_p = (project_dir / rel).resolve()
-            if not s_p.exists():
-                raise FileNotFoundError(f"Screen asset not found: {s_p}")
-            copy_if_needed(s_p, assets_dir / "screens" / s_p.name)
+        for key_path in (sc.get("screen_file"), (sc.get("torn_question_card") or {}).get("image")):
+            if key_path:
+                s_p = (project_dir / key_path).resolve()
+                if not s_p.exists():
+                    raise FileNotFoundError(f"Screen asset not found: {s_p}")
+                copy_if_needed(s_p, assets_dir / "screens" / s_p.name)
 
     scene_sections: list[str] = []
     sub_sections: list[str] = []
@@ -391,6 +412,26 @@ def compile_project(sb_path: Path) -> Path:
                     f"tl.to('#{sid}-hook-box', {{ autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out' }}, {s_start + 0.04:.3f});"
                     f"tl.to('#{sid}-hook-box', {{ autoAlpha: 0, y: -8, duration: 0.28, ease: 'power2.in' }}, {max(s_start + 0.5, s_start + ho_dur - 0.30):.3f});"
                 )
+            tqc = sc.get("torn_question_card")
+            if tqc and tqc.get("image"):
+                tq_img = Path(tqc["image"]).name
+                tq_at = round(s_start + float(tqc.get("at_offset_sec", 1.2)), 3)
+                tq_dur = round(min(s_start + s_dur - tq_at, float(tqc.get("duration", s_dur))), 3)
+                tq_top = int(tqc.get("top_px", 104))
+                scene_sections.append(
+                    f'<section id="{sid}-tqc" class="clip tqc-scene" data-start="{tq_at}" data-duration="{tq_dur}" data-track-index="1">'
+                    f'  <div id="{sid}-tqc-card" class="torn-q-card" style="top:{tq_top}px;">'
+                    f'    <img src="assets/screens/{esc(tq_img)}" alt="" />'
+                    f"  </div>"
+                    f"</section>"
+                )
+                gsap_blocks.append(
+                    f"gsap.set('#{sid}-tqc-card', {{ autoAlpha: 0, y: -22, scale: 0.92, rotation: -2.2 }});"
+                    f"tl.to('#{sid}-tqc-card', {{ autoAlpha: 1, y: 0, scale: 1, rotation: 0, duration: 0.36, ease: 'back.out(1.25)' }}, {tq_at + 0.02:.3f});"
+                )
+                sfx_tags.append(
+                    f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/paper_flick.wav" data-start="{tq_at + 0.02:.2f}" data-duration="0.20" data-track-index="5" data-volume="0.58"></audio>'
+                )
 
         elif vtype == "chapter_reveal":
             # L2 Maz Chapter Reveal: full talking head + bold chapter banner above head + compact preview card below neck
@@ -501,7 +542,7 @@ def compile_project(sb_path: Path) -> Path:
                         else ""
                     )
                     speaker_layers = ""
-                    stage_cls = "focus-stage stone-tight-stage"
+                    stage_cls = "focus-stage stone-tight-stage" + (" is-seamless-paper" if sc.get("seamless_paper") else "")
                     scene_cls = "clip focus-scene"
                 else:
                     max_w, max_h = 972, 594
@@ -523,7 +564,7 @@ def compile_project(sb_path: Path) -> Path:
                         else ("speaker-window-frame is-compact" if win_mode == "compact" else "speaker-window-frame")
                     )
                     speaker_layers = f'<div class="{win_frame_cls}"></div>'
-                    stage_cls = "real-frame stone-tight-stage"
+                    stage_cls = "real-frame stone-tight-stage" + (" is-seamless-paper" if sc.get("seamless_paper") else "")
                     scene_cls = "clip split-scene"
 
                 badge_html = (
@@ -627,10 +668,15 @@ def compile_project(sb_path: Path) -> Path:
                     f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/ui_click.wav" data-start="{c_at:.2f}" data-duration="0.065" data-track-index="{5 + ((idx_s + 1) % 2)}" data-volume="0.52"></audio>'
                 )
             if sc.get("click_sfx", True):
-                sfx_file = "soft_pop.wav" if is_focus else "ui_click.wav"
-                sfx_dur = "0.095" if is_focus else "0.065"
+                req_sfx = sc.get("sfx_type", "")
+                if req_sfx == "paper_flick":
+                    sfx_file, sfx_dur, sfx_vol = "paper_flick.wav", "0.20", "0.56"
+                else:
+                    sfx_file = "soft_pop.wav" if is_focus else "ui_click.wav"
+                    sfx_dur = "0.095" if is_focus else "0.065"
+                    sfx_vol = "0.46"
                 sfx_tags.append(
-                    f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/{sfx_file}" data-start="{s_start + 0.10:.2f}" data-duration="{sfx_dur}" data-track-index="{5 + (idx_s % 2)}" data-volume="0.46"></audio>'
+                    f'<audio id="sfx-{len(sfx_tags)+1}" src="assets/sfx/{sfx_file}" data-start="{s_start + 0.10:.2f}" data-duration="{sfx_dur}" data-track-index="{5 + (idx_s % 2)}" data-volume="{sfx_vol}"></audio>'
                 )
 
         elif vtype == "brand_signature_outro":
@@ -852,11 +898,15 @@ def compile_project(sb_path: Path) -> Path:
 
     vo_start = float(meta.get("voiceover_start_sec", 0.0))
     vo_dur = round(min(total_dur - vo_start, float(meta.get("voiceover_duration_sec", total_dur - vo_start))), 2)
-    root_theme_cls = (
-        ' class="theme-warm-stone theme-watercolor"'
-        if is_wc
-        else (' class="theme-warm-stone"' if is_stone else "")
-    )
+    lift_safe = str(meta.get("subtitle_lift_mode", "")) == "reels_double_safe"
+    root_classes = []
+    if is_wc:
+        root_classes.extend(["theme-warm-stone", "theme-watercolor"])
+    elif is_stone:
+        root_classes.append("theme-warm-stone")
+    if lift_safe:
+        root_classes.append("sub-lift-safe")
+    root_theme_cls = f' class="{" ".join(root_classes)}"' if root_classes else ""
     wc_bg_rule = (
         f'background: #ECE6D9 url("assets/bg/{wc_bg_name}") center / cover no-repeat;'
         if wc_bg_name
@@ -1011,6 +1061,16 @@ def compile_project(sb_path: Path) -> Path:
         border-radius: 14px; border: 1.5px solid rgba(31, 58, 46, 0.16);
         box-shadow: 0 16px 38px rgba(27, 42, 34, 0.14);
       }
+      #root.theme-watercolor .stone-tight-stage.is-seamless-paper {
+        border: none; box-shadow: none; background: transparent; border-radius: 0;
+      }
+      .torn-q-card {
+        position: absolute; left: 48px; width: 984px; z-index: 18; pointer-events: none;
+      }
+      .torn-q-card img { width: 100%; height: auto; display: block; }
+      #root.sub-lift-safe .sub-pos-hero { top: 1370px; }
+      #root.sub-lift-safe .sub-pos-hero-compact { top: 1370px; }
+      #root.sub-lift-safe .sub-pos-focus { top: 1320px; }
       #root.theme-watercolor .focus-ring {
         border-radius: 8px; border: 3.5px solid #A84F2F; box-shadow: none;
       }

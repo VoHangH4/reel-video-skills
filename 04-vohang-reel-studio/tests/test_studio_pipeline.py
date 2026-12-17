@@ -510,6 +510,75 @@ class TestTask5LandscapeAndUserVoice(unittest.TestCase):
             self.assertNotIn("bgm", html_txt.lower())
             self.assertNotIn("\u2014", html_txt)
 
+    def test_compile_reel_hybrid_maz_torn_card_paper_flick_and_reels_double_safe(self):
+        import tempfile
+        import compile_reel_hybrid_maz as chm
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "demo_tap5_features"
+            for sub in ("assets/video", "assets/audio", "assets/screens"):
+                (proj / sub).mkdir(parents=True, exist_ok=True)
+            (proj / "assets/video/aroll.mp4").write_bytes(b"fake-mp4")
+            (proj / "assets/audio/voice.wav").write_bytes(b"RIFF0000WAVE")
+            Image.new("RGBA", (1840, 620), (255, 255, 255, 0)).save(proj / "assets/screens/cmt.png")
+            Image.new("RGBA", (1944, 1100), (255, 255, 255, 0)).save(proj / "assets/screens/giayxe.png")
+
+            sb = {
+                "meta": {
+                    "title": "Demo Tap 5 Torn Card + Paper Flick + Double Safe",
+                    "brand_name": "Võ Hằng · Mẹ Xanh Lá",
+                    "duration_sec": 18.0,
+                    "theme": "watercolor_paper",
+                    "speaker_window_mode": "balanced",
+                    "subtitle_lift_mode": "reels_double_safe",
+                    "speaker_video_file": "assets/video/aroll.mp4",
+                    "speaker_video_duration_sec": 16.0,
+                    "voiceover_file": "assets/audio/voice.wav",
+                    "voiceover_start_sec": 0.0,
+                    "voiceover_duration_sec": 16.0,
+                },
+                "scenes": [
+                    {
+                        "id": "sc1", "visual_type": "hero_full", "start": 0.0, "duration": 6.0,
+                        "torn_question_card": {
+                            "image": "assets/screens/cmt.png",
+                            "at_offset_sec": 1.5,
+                            "duration": 4.5,
+                            "top_px": 86,
+                        },
+                        "subtitles": [{"start": 0.0, "duration": 5.0, "text": "Câu hỏi [[thật]]."}],
+                    },
+                    {
+                        "id": "sc2", "visual_type": "split_screen", "start": 6.0, "duration": 6.0,
+                        "editorial_title": "2 cách trên [[1 bảng]]",
+                        "screen_file": "assets/screens/giayxe.png",
+                        "seamless_paper": True,
+                        "sfx_type": "paper_flick",
+                        "click_sfx": True,
+                        "subtitles": [{"start": 6.0, "duration": 5.0, "text": "Tách bạch [[2 cách]]."}],
+                    },
+                    {
+                        "id": "sc3", "visual_type": "brand_signature_outro", "start": 12.0, "duration": 6.0,
+                        "save_label": "LƯU VIDEO", "saved_label": "ĐÃ LƯU", "domain": "byvohang.com",
+                    },
+                ],
+            }
+            sb_path = proj / "storyboard.json"
+            sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+            hf_dir = chm.compile_project(sb_path)
+            html_txt = (hf_dir / "index.html").read_text(encoding="utf-8")
+
+            self.assertIn("sub-lift-safe", html_txt)
+            self.assertIn("paper_flick.wav", html_txt)
+            self.assertIn("torn-q-card", html_txt)
+            self.assertIn("assets/screens/cmt.png", html_txt)
+            self.assertIn("is-seamless-paper", html_txt)
+            self.assertTrue((hf_dir / "assets/sfx/paper_flick.wav").exists())
+            self.assertTrue((hf_dir / "assets/screens/cmt.png").exists())
+            self.assertNotIn("bgm", html_txt.lower())
+            self.assertNotIn("\u2014", html_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

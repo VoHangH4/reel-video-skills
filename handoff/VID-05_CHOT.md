@@ -2,12 +2,12 @@
 
 - **Ngày chốt kịch bản & bản mẫu demo:** 17/12/2026
 - **Gửi từ:** Xưởng Reel (`d:\Antigravity\reel-video-skills`) về Sở chỉ huy PDCA (`me-xanh-la-content`)
-- **Trạng thái sản xuất:** Đã chốt kịch bản 60-67 giây (bản chuẩn "How" tách bạch 2 cách · 100% ngôi "mình") + Đã dựng xong bộ Web App chạy thật (`Code.gs` + `Index.html`) và 3 màn hình demo sạch 100% dữ liệu giả lập. **Đang chờ Võ Hằng quay video thô A-roll để dựng MP4.**
+- **Trạng thái sản xuất:** **ĐÃ XUẤT HOÀN TẤT MP4 FULL HD & KIỂM ĐỊNH ĐẠT CHUẨN** (1080×1920 @ 30fps, 70,20 giây, 28,74 MB, H.264 CRF 16 + AAC 48kHz stereo, mean `-17,8 dB` / max `-1,3 dB`, 0% BGM, 0% quay đầu, 0% chữ `"Google Apps Script"`).
 - **Thông số kỹ thuật khóa cứng:**
-  - Khổ khung: Dọc `9:16` (`1080×1920 @ 30fps`), nền **Giấy Màu Nước 2** (`theme: "watercolor_paper"`), **0% BGM**, âm thanh mảnh (`paper_flick` cho mảnh giấy xé · `ui_click` cho màn hình thật · `soft_chime` cho Màn kết đứng `9:16`).
-  - Bố cục: 80% Màn hình thật chuẩn Tập 4 (`L3`/`L4`) + 20% Mảnh giấy xé dán băng keo (Shot 01 chỉ tay lên bật câu hỏi ẩn danh · Shot 03 sơ đồ tách 2 cách · Shot 06 sơ đồ mở rộng 3 nghề). Người nói giữ chính giữa (`L1` và `L3 700px`).
-  - Vùng Vàng An Toàn Kép (rút kinh nghiệm Video 3): Đẩy thanh phụ đề cách đáy `>= 450px` để không chạm dòng tên `Võ Hằng` của giao diện Facebook Reels.
-  - Ranh giới bảo mật & tên khóa: Ẩn danh 100% chị giáo viên `CV-07`; 100% dữ liệu bảng/email giả lập (`Bé Minh A`, `Bé Lan B`, `phuhuynh.minha@example.com`); **0 lần nhắc chữ "Google Apps Script"**; **0 dấu gạch ngang dài**; **0 slogan**; **100% xưng "mình"**.
+  - Khổ khung: Dọc `9:16` (`1080×1920 @ 30fps`), nền **Giấy Màu Nước 2** (`theme: "watercolor_paper"`), **0% BGM**, âm thanh mảnh (`paper_flick` cho thẻ bình luận & mảnh giấy xé · `ui_click` cho màn hình thật · `soft_chime` cho Màn kết đứng `9:16`).
+  - Bố cục: 80% Màn hình thật chuẩn Tập 4 (`L3`/`L4`) + 20% Thẻ bình luận thật đã che sạch tên/avatar (Cảnh 01) và Mảnh giấy xé dán băng keo nổi trong suốt trên Giấy Màu Nước 2 (Cảnh 03 tách 2 cách · Cảnh 06 mở rộng 3 nghề). Người nói giữ chính giữa (`L1` và `L3 700px`).
+  - Vùng Vàng An Toàn Kép (`subtitle_lift_mode: "reels_double_safe"`): Đẩy toàn bộ thanh phụ đề cách mép đáy `>= 480px` để không chạm dòng tên `Võ Hằng` góc dưới-trái Facebook Reels.
+  - Ranh giới bảo mật & tên khóa: Đã xóa sạch 100% pixel tên riêng + ảnh đại diện trên bình luận thật của chị giáo viên `CV-07` (dán băng keo mộc che tên + thay biểu tượng ẩn danh xanh rêu); 100% dữ liệu bảng/email giả lập (`Bé Minh A`, `Bé Lan B`, `Bé Nam C`, `Bé An D`, `phuhuynh.*@example.com`); **0 lần nhắc chữ "Google Apps Script"**; **0 dấu gạch ngang dài**; **0 slogan**; **100% xưng "mình"**.
 
 ---
 
@@ -82,4 +82,9 @@ Bạn đang làm nghề gì và muốn biến Google Trang tính thành công c�
   - `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_01_sheet_6cot.png`
   - `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_02_webapp_hocsinh.png`
   - `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_03_email_phuhuynh.png`
-- **Đường dẫn file `.mp4` thành phẩm:** *(Sẽ cập nhật ngay sau khi Võ Hằng gửi video quay thô và dựng xong MP4).*
+- **Đường dẫn file `.mp4` thành phẩm & phụ đề đã kiểm định:**
+  - **Bản chốt giao đăng:** `output/CHOT-Reel-Tap5-Case-Co-Giao-Hoc-Sinh-Vo-Hang.mp4` (`28,74 MB`, `70,20s`, `1080×1920 @ 30fps`, `H.264 CRF 16 + AAC 48kHz stereo`, `mean -17,8 dB / max -1,3 dB`, `SHA256` khớp bản dựng gốc)
+  - **Bản lưu trong thư mục dự án:** `output/20261217-reel-tap5-co-giao-hoc-sinh/Reel-Tap5-Case-Co-Giao-Hoc-Sinh-Vo-Hang.mp4`
+  - **File phụ đề SRT:** `output/20261217-reel-tap5-co-giao-hoc-sinh/phu-de.srt`
+  - **Thẻ bình luận thật đã che sạch tên + avatar:** `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_04_cmt_that_final.png`
+  - **2 sơ đồ giấy xé trong suốt RGBA:** `tap5_05_giayxe_2cach_rgba.png`, `tap5_06_giayxe_3nghe_rgba.png`
