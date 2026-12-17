@@ -579,6 +579,26 @@ class TestTask5LandscapeAndUserVoice(unittest.TestCase):
             self.assertNotIn("bgm", html_txt.lower())
             self.assertNotIn("\u2014", html_txt)
 
+    def test_audit_rough_cut_detects_hidden_repeats_and_phrase_dups(self):
+        import audit_rough_cut as arc
+
+        sample_words = [
+            {"word": "Mình", "start": 8.10, "end": 8.32},
+            {"word": "vừa", "start": 8.32, "end": 8.68},
+            {"word": "dựng", "start": 8.68, "end": 9.82},  # 1.14s stretched repeat risk
+            {"word": "thử", "start": 9.82, "end": 10.00},
+            {"word": "Bạn", "start": 63.04, "end": 63.20},
+            {"word": "muốn", "start": 63.20, "end": 63.36},
+            {"word": "dùng", "start": 63.36, "end": 63.52},
+            {"word": "Bạn", "start": 63.60, "end": 63.76},
+            {"word": "muốn", "start": 63.76, "end": 63.92},
+            {"word": "dùng", "start": 63.92, "end": 64.08},
+        ]
+        flags = arc.detect_word_anomalies(sample_words, max_syllable_sec=0.45)
+        types = {f["type"] for f in flags}
+        self.assertIn("long_word_hidden_repeat_risk", types)
+        self.assertIn("consecutive_phrase_repeat", types)
+
 
 if __name__ == "__main__":
     unittest.main()

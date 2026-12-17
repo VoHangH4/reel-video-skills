@@ -2,7 +2,7 @@
 
 - **Ngày chốt kịch bản & bản mẫu demo:** 17/12/2026
 - **Gửi từ:** Xưởng Reel (`d:\Antigravity\reel-video-skills`) về Sở chỉ huy PDCA (`me-xanh-la-content`)
-- **Trạng thái sản xuất:** **ĐÃ XUẤT HOÀN TẤT MP4 FULL HD & KIỂM ĐỊNH ĐẠT CHUẨN** (1080×1920 @ 30fps, 70,20 giây, 28,74 MB, H.264 CRF 16 + AAC 48kHz stereo, mean `-17,8 dB` / max `-1,3 dB`, 0% BGM, 0% quay đầu, 0% chữ `"Google Apps Script"`).
+- **Trạng thái sản xuất:** **ĐÃ XUẤT HOÀN TẤT MP4 FULL HD BẢN V2 & KIỂM ĐỊNH ĐẠT CHUẨN CỬA 2.5 + CỬA 4** (1080×1920 @ 30fps, **60,00 giây**, **27,04 MB**, H.264 CRF 16 + AAC 48kHz stereo, mean `-17,6 dB` / max `-1,4 dB`, 0% BGM, **đã nghe trực tiếp lại toàn bộ 60s âm thanh giải mã từ chính file MP4 v2 xác nhận 0% lặp câu**, đã soi 122 khung dày `0,25s/khung` xác nhận 0% quay đầu, 0% chữ `"Google Apps Script"`).
 - **Thông số kỹ thuật khóa cứng:**
   - Khổ khung: Dọc `9:16` (`1080×1920 @ 30fps`), nền **Giấy Màu Nước 2** (`theme: "watercolor_paper"`), **0% BGM**, âm thanh mảnh (`paper_flick` cho thẻ bình luận & mảnh giấy xé · `ui_click` cho màn hình thật · `soft_chime` cho Màn kết đứng `9:16`).
   - Bố cục: 80% Màn hình thật chuẩn Tập 4 (`L3`/`L4`) + 20% Thẻ bình luận thật đã che sạch tên/avatar (Cảnh 01) và Mảnh giấy xé dán băng keo nổi trong suốt trên Giấy Màu Nước 2 (Cảnh 03 tách 2 cách · Cảnh 06 mở rộng 3 nghề). Người nói giữ chính giữa (`L1` và `L3 700px`).
@@ -83,7 +83,7 @@ Bạn đang làm nghề gì và muốn biến Google Trang tính thành công c�
   - `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_02_webapp_hocsinh.png`
   - `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_03_email_phuhuynh.png`
 - **Đường dẫn file `.mp4` thành phẩm & phụ đề đã kiểm định:**
-  - **Bản chốt giao đăng:** `output/CHOT-Reel-Tap5-Case-Co-Giao-Hoc-Sinh-Vo-Hang.mp4` (`28,74 MB`, `70,20s`, `1080×1920 @ 30fps`, `H.264 CRF 16 + AAC 48kHz stereo`, `mean -17,8 dB / max -1,3 dB`, `SHA256` khớp bản dựng gốc)
+  - **Bản chốt giao đăng (v2 · 60,00s · sạch 100% lặp & quay đầu):** `output/CHOT-Reel-Tap5-Case-Co-Giao-Hoc-Sinh-Vo-Hang.mp4` (`27,04 MB`, `60,00s`, `1080×1920 @ 30fps`, `H.264 CRF 16 + AAC 48kHz stereo`, `mean -17,6 dB / max -1,4 dB`, `SHA256` khớp bản dựng gốc)
   - **Bản lưu trong thư mục dự án:** `output/20261217-reel-tap5-co-giao-hoc-sinh/Reel-Tap5-Case-Co-Giao-Hoc-Sinh-Vo-Hang.mp4`
   - **File phụ đề SRT:** `output/20261217-reel-tap5-co-giao-hoc-sinh/phu-de.srt`
   - **Thẻ bình luận thật đã che sạch tên + avatar:** `output/20261217-reel-tap5-co-giao-hoc-sinh/assets/screens/tap5_04_cmt_that_final.png`

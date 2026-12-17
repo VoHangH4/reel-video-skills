@@ -62,9 +62,14 @@ Trước khi gửi **Bảng Chọn Từng Shot** cho Võ Hằng, Tổng Quản t
 
 ---
 
-## 5. Quy Trình 4 Cửa Chốt Cứng (KHÓA PHẠM VI · CẤM NHẢY CÓC)
+## 5. Quy Trình 5 Cửa Chốt Cứng (KHÓA PHẠM VI · CẤM NHẢY CÓC)
 
 1. **Cửa 1 · Chẩn đoán & Đề xuất Dạng Video:** Đọc yêu cầu / quét video thô -> chốt Dạng (`D1-D4`) + chỉ thẳng lỗi cần cắt/sửa.
 2. **Cửa 2 · Bảng Chọn Từng Shot (Shot-by-Shot Selector):** Xuất bảng đầy đủ từng shot gồm: *Mốc · Lời nói · Phụ đề · Bố cục đề xuất (`L1-L5`) + Lý do · Phương án thay thế* -> **Chờ Võ Hằng duyệt chọn từng shot.**
-3. **Cửa 3 · Cổng Duyệt Dải Ảnh Mở Toàn Bộ:** Biên dịch bản xem thử đúng theo bảng shot đã chọn -> chụp ảnh toàn bộ các shot + 5 nhịp Màn kết đứng, ghép thành dải ảnh mở toàn bộ (không ẩn trong carousel) + kiểm định `0` lỗi -> **BẮT BUỘC DỪNG CHỜ VÕ HẰNG GÕ CHỐT.** *(Tuyệt đối không tự ý render MP4 khi Võ Hằng mới đang góp ý chỉnh sửa).*
-4. **Cửa 4 · Xuất MP4 Full HD, Kiểm Định & Đồng Bộ:** Render MP4 -> kiểm tra `ffprobe` + `volumedetect` + giải mã ảnh kiểm chứng -> ghi `CHANGES.log` -> đẩy GitHub -> hỏi tải Google Drive.
+3. **Cửa 2.5 (BẮT BUỘC VỚI MỌI VIDEO QUAY THẬT) · Khóa Kiểm Định Bản Cắt Thô (`scripts/audit_rough_cut.py`):** Trước khi chạy tách nền MediaPipe hoặc biên dịch Cửa 3, **bắt buộc** thực hiện đủ 4 bước chống lọt lỗi lặp câu & quay đầu:
+   - Chạy `python scripts/audit_rough_cut.py --video <aroll_cut.mp4> --audio <voice_clean.wav> --out-dir <_audit> --whisper-json <whisper.json> --visible-intervals <start-end,...> --step 0.25` để tự động bắt mọi từ kéo dài `> 0,45s` (bẫy Whisper tự nuốt câu lặp) và mọi cụm từ trùng lặp liên tiếp.
+   - **Nghe trực tiếp 100% các đoạn MP3 sau cắt** (`audit_listen_part*.mp3`, `<= 35s/đoạn`) để chép bản văn nguyên văn từng giây, đối chiếu khớp từng chữ với phụ đề (tuyệt đối không chỉ tin bản chữ Whisper gộp câu).
+   - **Quét dày `0,25 giây/khung`** toàn bộ các khoảng lộ mặt (`L1` / `L3`), ưu tiên bám đúng nhịp **mỉm cười chuyển đoạn** của Võ Hằng để chọn điểm cắt gọn sạch `0% quay đầu`.
+   - Xuất file bản cắt thô ngắn `XEM-Ban-Cat-Tho-Sach.mp4` (~5 giây FFmpeg) để Võ Hằng nghe đối chiếu nhanh trước khi tách nền & xuất MP4.
+4. **Cửa 3 · Cổng Duyệt Dải Ảnh Mở Toàn Bộ:** Biên dịch bản xem thử đúng theo bảng shot đã chọn -> chụp ảnh toàn bộ các shot + Màn kết đứng, ghép thành dải ảnh mở toàn bộ (không ẩn trong carousel) + kiểm định `0` lỗi -> **BẮT BUỘC DỪNG CHỜ VÕ HẰNG GÕ CHỐT.** *(Tuyệt đối không tự ý render MP4 khi Võ Hằng mới đang góp ý chỉnh sửa).*
+5. **Cửa 4 · Xuất MP4 Full HD, Kiểm Định & Đồng Bộ:** Render MP4 -> kiểm tra `ffprobe` + `volumedetect` + giải mã ảnh kiểm chứng + **tách nghe lại trực tiếp âm thanh từ chính file MP4 thành phẩm** -> ghi `CHANGES.log` -> đẩy GitHub -> hỏi tải Google Drive.
