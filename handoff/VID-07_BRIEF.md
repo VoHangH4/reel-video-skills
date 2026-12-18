@@ -3,7 +3,8 @@
 - **Gửi từ:** Sở chỉ huy PDCA (`Personal_Assistant` · `me-xanh-la-content`)
 - **Ngày cập nhật:** 16/12/2026 *(Đã dời từ Tập 5 sang Tập 7 để sau chuỗi 6 tập Google Trang tính + AI có câu cầu nối chuyển sang NotebookLM thật tự nhiên, không bị đường đột)*
 - **Lịch đăng dự kiến:** 27/12/2026 (khung 7h00–8h30 sáng hoặc 19h30–20h30 tối)
-- **Độ dài & Khổ khung:** `55–70 giây` · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy màu nước `#ECE6D9`, 0% BGM, thanh phụ đề cách đáy ≥ 450px)
+- **Độ dài & Khổ khung:** `55–70 giây` · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy màu nước 2 `#ECE6D9`, 0% BGM, thanh phụ đề cách đáy `>= 480px` theo `reels_double_safe`)
+- **Tuân thủ Rule Real-First (Cửa 0):** Bắt buộc mở thật NotebookLM với bộ tài liệu quy định/biểu mẫu công khai hoặc giả lập sạch (`TaiLieu_01` → `TaiLieu_10`), chạy thử lệnh trích nguồn thật và chụp trực tiếp màn hình kết quả trước khi dựng video.
 
 ---
 

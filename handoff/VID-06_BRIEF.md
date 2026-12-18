@@ -29,6 +29,7 @@
 ---
 
 ## 3. Ranh Giới Bảo Mật & Kỹ Thuật Bắt Buộc
+0. **Tuân thủ Rule Real-First (Cửa 0 — `37445d0`):** Bắt buộc tạo thật trên Google Drive 1 thư mục giả lập sạch (`ThuMuc_BaoCao_Mau` chứa 3 file Sheet `CoSo_A`, `CoSo_B`, `CoSo_C` cùng cột Dòng 1 + 1 file `Bang_Tong_Hop`), chạy thử đoạn mã gộp thành công 100% và chụp màn hình trực tiếp từ file chạy thật trước khi dựng video.
 1. **Bảo mật 100%:** Toàn bộ file & dữ liệu minh họa trên màn hình phải là **dữ liệu giả lập sạch** (`Nhom_01_BaoCao`, `Nhom_02_BaoCao`, `Nhom_03_BaoCao` hoặc `CoSo_A`, `CoSo_B`, `CoSo_C` với số liệu mẫu) — tuyệt đối KHÔNG để lộ bất kỳ tên công ty, mã dự án, email thật hay số liệu thật nào của Võ Hằng.
 2. **KHÔNG nhắc chữ "Google Apps Script"** trong lời thoại, phụ đề, caption hay bình luận! Gọi tự nhiên là *"mục Tiện ích mở rộng trên Google Trang tính"*.
 3. **Đồng nhất tên khóa miễn phí:** **`Khóa thực hành miễn phí 6 bước: Tự tạo Ứng dụng Nhập liệu & Nhắc việc Tự động từ Google Trang tính`** (`https://byvohang.com/courses/`).
