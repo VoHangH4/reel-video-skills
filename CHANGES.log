@@ -228,3 +228,5 @@
 - [2026-12-18 06:29] CREATE `output/VIDEO-HUONG-DAN/05-huong-dan-su-dung-app-12-week-year/publish_metadata.md` & EDIT `output/VIDEO-HUONG-DAN/VIDEO_FACTORY_INDEX.md` - Hoan tat goi dang tai (3 tieu de, tom tat cong thuc Lead/Lag, moc chuong tung giay) va cap nhat muc luc tap 07 trong xuong video huong dan.
 
 [2026-12-18 14:12:40] UPDATE handoff/VID-06_BRIEF.md, handoff/VID-07_BRIEF.md & CREATE handoff/VID-08_BRIEF.md - Cap nhat Cua 0 Rule Real-First (37445d0) & phu de >=480px cho Brief Tap 6/7 va gui them Brief Tap 8 (Quy tac bao mat 3 mau Do-Vang-Xanh) sang xuong Reel.
+
+[2026-12-18 16:19:24] CLEANUP (auto-pc-cleanup, Vo Hang da duyet 4 goi) - Thu hoi 7,143.83 MB (~7.0 GB; O C trong 4.53->10.31 GB, O D trong 46.13->47.33 GB): Goi 1 xoa nhap Tap 5 (810.29 MB: assets, hf_build, XEM-*, MP4 trung/cu, _audit_rough_cut_v2, 4 anh ghep cu); Goi 2 xoa 2 video tho Tap 5 trong 04-vohang-reel-studio/ (107.80 MB); Goi 3 xoa nhap trung gian Tap 1-4 (335.54 MB); Goi 4 don brain\*\scratch\ (4,903.52 MB) + Windows %TEMP% (986.68 MB). Giu nguyen 100% 11 file CHOT-*.mp4, VIDEO-HUONG-DAN/, demo_app/, bo anh binh luan moc Tap 5, phu de .srt va storyboard.json.
