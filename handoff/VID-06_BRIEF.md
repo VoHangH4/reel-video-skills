@@ -1,52 +1,51 @@
-# ĐỀ BÀI SẢN XUẤT (BRIEF) — VIDEO TẬP 6 (`VID-06` · GÓC KẾ TOÁN/VĂN PHÒNG · MÓN #9 GỘP NHIỀU FILE SHEET)
+# ĐỀ BÀI SẢN XUẤT (BRIEF) — VIDEO TẬP 6 (`VID-06` · THỜI AI AGENT & 1 CÂU KHÓA ĐẦU VÀO CHO MỌI AI)
 
 - **Gửi từ:** Sở chỉ huy PDCA (`Personal_Assistant` · `me-xanh-la-content`)
-- **Ngày gửi:** 17/12/2026 *(Gửi ngay sau khi hoàn tất Tập 5 Case Cô giáo để xưởng Reel có đề bài chạy tiếp luôn)*
+- **Ngày cập nhật:** 19/12/2026 *(Chuyển hướng mới sau ca đo 12 Reels ngày 19/12: thoát khỏi chuỗi 5 tập Google Trang tính liên tiếp gây nhờn vị, chọn nỗi đau rộng 100% người đi làm đều gặp và đặt đúng góc nhìn hợp thời AI Agent 2026–2027)*
 - **Lịch đăng dự kiến:** Thứ Ba, **22/12/2026** (khung `7h00–8h30 sáng` hoặc `19h30–20h30 tối`)
-- **Độ dài & Khổ khung:** `55–75 giây` · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy Màu Nước 2 `#ECE6D9` đồng bộ `byvohang.com`, **0% BGM**, **thanh phụ đề đẩy cao `>= 480px`** theo `reels_double_safe`)
+- **Độ dài & Khổ khung:** **`45–55 giây`** *(rút ngắn so với 71s của Tập 5 để tăng tỷ lệ xem hết và nhẹ hơi khi quay)* · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy Màu Nước 2 `#ECE6D9` đồng bộ `byvohang.com`, **0% BGM**, **thanh phụ đề đẩy cao `>= 480px`** theo `reels_double_safe`)
 
 ---
 
-## 1. Mục Tiêu Chiến Lược (PDCA + Content K4 + Đã Khóa Cứng Workshop B2)
-- **Mạch nối ngay sau Tập 5:** Tập 5 vừa giải bài toán của **Giáo viên** (theo dõi học sinh & gửi báo cáo riêng). Tập 6 chuyển mượt sang sân nhà mạnh nhất của Võ Hằng là **Kế toán / Hành chính / Quản lý nhiều nhóm hoặc chi nhánh** — chứng minh 1 lõi Google Trang tính + AI giải gọn việc lặp cho cả văn phòng thực chiến.
-- **Mục tiêu phễu:** Tiếp tục kéo tệp văn phòng/kế toán vào **Khóa thực hành miễn phí 6 bước** trên `byvohang.com/courses/` (đang có 13 thành viên thật) và hâm nóng trực tiếp cho **Workshop sáng 90 phút đầu tiên (tháng 1/2027)** (*bản nâng cấp khóa miễn phí: tự tay tạo ứng dụng riêng cho chính nghề/nhà của mình dùng*).
-- **Nguồn & Góc K4:** `Insight 2 (Món #9 trong 10 ứng dụng Google Trang tính)` · **`Góc 4: Hướng dẫn giải pháp`** (giải thẳng cơn ngán mở từng file Google Sheet rời để copy-paste tay mỗi cuối tuần/cuối tháng).
+## 1. Mục Tiêu Chiến Lược (PDCA + Content K4 + Định Vị Thời AI Agent)
+- **Giải quyết 2 bài toán cùng lúc từ số liệu đo 19/12:**
+  1. **Phá thế nhờn vị 5 tập Google Trang tính:** Chuyển hẳn sang chủ đề **NGOÀI Google Apps Script**, không hiện bảng tính dài — đổi sang giao diện **Mặt thật xuyên suốt + thẻ chữ lớn / khung gõ lệnh trực chiến (`F1` kết hợp `F4`)** để mắt người xem nhận ra ngay tập mới, kéo lại tương tác cao như Tập 3 (`809 views · 23 cmt`) và *Chiếc túi có sách* (`787 views · 11 cmt`).
+  2. **Khóa vị thế hợp thời 2026–2027 (không lạc quẻ trước làn sóng AI Agent):** Đứng ở vai **"người ĐÃ DÙNG AI Agent thật hằng ngày (làm web, quản lý việc), quay lại dịch thứ cơ bản nhất cho người bận"** — xóa cảm giác cũ kỹ với người rành công nghệ, đồng thời giải ngợp ngay cho dân văn phòng đang sợ bị tụt hậu.
+- **Nguồn & Góc K4:** `Insight chìm 2 (Mẫu thật CV-01, CV-02: "mua ChatGPT/Claude trả phí đàng hoàng nhưng hỏi 2 lần lệch ý là bỏ đi làm việc khác quên luôn")` · **`Góc 2: Phân tích lý do + Góc 4: 1 câu khóa thực chiến`**.
 
 ---
 
 ## 2. Chất Liệu Thật Để Xưởng Reel Viết Kịch Bản Có Hồn
-*(Nhớ tuân thủ `human_director_script_mindset`: hỏi Võ Hằng 1–2 câu ngắn về trải nghiệm thật lúc từng phải tổng hợp nhiều file rời trước khi chốt lời thoại; KHÔNG viết mở bài văn mẫu "Có bao giờ bạn..." và KHÔNG liệt kê khô cứng "Một là... Hai là... Ba là...")*
+*(BẮT BUỘC tuân thủ `human_director_script_mindset`: hỏi Võ Hằng 1–2 câu ngắn về trải nghiệm thật lúc nhờ AI sửa file/viết bài bị AI tự ý làm lệch ý trước khi chốt lời thoại; CẤM mở bài văn mẫu "Có bao giờ bạn..." và CẤM liệt kê giáo án "Một là... Hai là... Ba là...")*
 
-- **Tình huống thực tế cực quen của dân kế toán & quản lý:**
-  - Cuối tuần hoặc cuối tháng, 3–5 nhóm / chi nhánh / nhân sự cùng nộp báo cáo trên các file Google Trang tính riêng lẻ (giống chung mẫu cột).
-  - Ngồi mở từng file, bôi đen copy-paste tay sang 1 bảng tổng vừa tốn giờ, vừa rất dễ sót dòng, dán lệch cột hoặc dính nhầm số cũ.
-- **Giải pháp gọn 0đ trên Google Drive chính chủ (tách nhẹ 2 hướng hoặc đi thẳng cách tự động gọn nhất):**
-  1. Gom toàn bộ các file báo cáo con chung vào **1 thư mục Google Drive** (đảm bảo chung tiêu đề cột ở Dòng 1).
-  2. Mở 1 file Google Trang tính tổng, nhờ ChatGPT/Gemini viết đoạn mã tự quét toàn bộ file trong thư mục Drive đó và **gom tất cả các dòng dữ liệu về đúng 1 bảng tổng duy nhất** (có gắn thêm sẵn cột **`Tên file nguồn`** ở đầu mỗi dòng để dân kế toán dễ đối chiếu xem dòng nào từ nhóm/chi nhánh nào nộp lên!).
-  3. Bấm 1 nút (hoặc cài đồng hồ tự chạy mỗi sáng/cuối tuần) là tự gom sạch sẽ, không cần copy-paste tay nữa; sau này có thêm file của chi nhánh thứ 6, thứ 7 chỉ việc thả vào đúng thư mục đó là tự nhận luôn!
-- **Gợi ý Format đổi nhịp sau Tập 5:** `F3 · So sánh Trước – Sau` *(Trước: mở 5 tab copy-paste hoa mắt dễ sót vs Sau: thả chung 1 thư mục Drive, bấm 1 nút gom sạch kèm cột Tên file nguồn)* kết hợp màn hình thật chuẩn Tập 4–5 (`L3`/`L4` + mảnh giấy xé nổi trên Giấy Màu Nước 2).
+- **Mạch tư duy 4 nhịp gọn (45–55 giây, mỗi câu 10–15 từ dễ thở trước ống kính):**
+  1. **Mở bài chạm thẳng bối cảnh AI Agent (0–8s — Mặt thật rõ):** Dạo này đâu đâu cũng nói về AI Agent, tự động hóa cả phòng ban. Mình cũng đang dùng AI Agent mỗi ngày để quản lý việc và làm web đây — nhưng dùng thật mới thấy một sự thật: **đầu vào mình đưa còn rối thì AI Agent xịn mấy cũng làm loạn nhanh hơn thôi.**
+  2. **Chạm nỗi đau thật `CV-02` (8–20s — Mặt thật + thẻ trích ngắn):** Tuần vừa rồi hỏi chuyện mấy bạn đi làm quanh mình, có bạn bỏ tiền mua cả ChatGPT lẫn Claude Pro nhưng vẫn để xó — vì cứ gõ nhờ việc, AI trả lời lệch 1–2 lần là nản tắt đi làm việc khác rồi quên luôn.
+  3. **1 câu khóa duy nhất dân kế toán luôn gõ đầu tiên (20–42s — `live_prompt_typing` / thẻ gõ lệnh lớn + PiP hoặc quay lại mặt thật):** Từ hồi quen làm kế toán phải khóa số liệu trước khi hạch toán, mình trị dứt bệnh này bằng đúng **1 câu khóa gõ ngay dòng đầu** (dùng được cho cả ChatGPT, Gemini, Claude lẫn AI Agent):
+     > **"Khoan làm vội. Hãy hỏi lại mình 3 câu để làm rõ yêu cầu, rồi trình phương án trước. Khi nào mình duyệt mới bắt đầu làm."**
+     Chỉ thêm đúng 1 câu đó, AI tự hỏi ngược lại những chỗ mình quên nói, mình khỏi phải nghĩ prompt dài mà kết quả ra đúng ý ngay lần đầu.
+  4. **Đúc kết thật gọn (42–52s — Mặt thật):** Đừng vội chạy theo công cụ mới hay đổ lỗi mình không biết viết câu lệnh dài — cứ khóa gọn đầu vào bằng 1 câu hỏi ngược này trước đã.
 
 ---
 
 ## 3. Ranh Giới Bảo Mật & Kỹ Thuật Bắt Buộc
-0. **Tuân thủ Rule Real-First (Cửa 0 — `37445d0`):** Bắt buộc tạo thật trên Google Drive 1 thư mục giả lập sạch (`ThuMuc_BaoCao_Mau` chứa 3 file Sheet `CoSo_A`, `CoSo_B`, `CoSo_C` cùng cột Dòng 1 + 1 file `Bang_Tong_Hop`), chạy thử đoạn mã gộp thành công 100% và chụp màn hình trực tiếp từ file chạy thật trước khi dựng video.
-1. **Bảo mật 100%:** Toàn bộ file & dữ liệu minh họa trên màn hình phải là **dữ liệu giả lập sạch** (`Nhom_01_BaoCao`, `Nhom_02_BaoCao`, `Nhom_03_BaoCao` hoặc `CoSo_A`, `CoSo_B`, `CoSo_C` với số liệu mẫu) — tuyệt đối KHÔNG để lộ bất kỳ tên công ty, mã dự án, email thật hay số liệu thật nào của Võ Hằng.
-2. **KHÔNG nhắc chữ "Google Apps Script"** trong lời thoại, phụ đề, caption hay bình luận! Gọi tự nhiên là *"mục Tiện ích mở rộng trên Google Trang tính"*.
-3. **Đồng nhất tên khóa miễn phí:** **`Khóa thực hành miễn phí 6 bước: Tự tạo Ứng dụng Nhập liệu & Nhắc việc Tự động từ Google Trang tính`** (`https://byvohang.com/courses/`).
-4. **Kỹ thuật & Chính tả:**
-   - Thanh phụ đề đẩy cao `>= 480px` cách đáy (`reels_double_safe`, tránh chạm dòng tên `Võ Hằng`).
-   - 0% nhạc nền (chỉ giọng thật sạch + SFX mảnh `paper_flick` / `ui_click` / `soft_chime`).
-   - 100% xưng *"mình"*, 0 dấu gạch ngang dài (`—`), 0 slogan.
-   - Kiểm tra âm thanh thật giải mã từ MP4 (0% lặp câu) & soi khung 0% quay đầu như chuẩn Tập 5.
+0. **Tuân thủ Rule Real-First (Cửa 0 — `37445d0`):** Mở thật ChatGPT hoặc Gemini/Claude trên máy với 1 tình huống đời thường/văn phòng giả lập sạch (tuyệt đối không dùng dữ liệu thật công ty), gõ trực tiếp đúng câu khóa *"Khoan làm vội. Hãy hỏi lại mình 3 câu..."*, để AI hỏi ngược lại 3 câu thật và **chụp trực tiếp màn hình thật** làm visual cho đoạn `live_prompt_typing` / thẻ kết quả.
+1. **Bảo mật 100%:** Không lộ tên công ty, mã dự án, email thật, tên đồng nghiệp hay số liệu thật trên ảnh chụp cửa sổ chat AI.
+2. **Đổi hẳn định dạng (KHÔNG lặp khuôn chia đôi bảng tính):** Dùng **Format `F1` (Mặt thật + thẻ chữ nổi kiểu `runbylinhl`) + `F4` (Khung gõ câu khóa lớn rõ chữ trên điện thoại)**. **KHÔNG hiện bảng Google Sheet** và **KHÔNG nhắc chữ "Google Apps Script"** trong tập này.
+3. **Kỹ thuật & Giọng văn:**
+   - Thanh phụ đề đẩy cao `>= 480px` (`reels_double_safe`, tránh đè dòng tên `Võ Hằng`).
+   - **0% nhạc nền** (chỉ giọng thật sạch + SFX mảnh `ui_click` / `soft_chime` / `paper_flick`).
+   - 100% xưng *"mình"*, 0 dấu gạch ngang dài (`—`), 0 slogan, kiểm tra 0% lặp câu & 0% quay đầu (`audit_rough_cut.py`).
 
 ---
 
-## 4. Cầu Nối Bình Luận (Tách 2 Bình Luận Gọn Cho Thoáng Màn Hình Điện Thoại)
-- **Bình luận #1 (Ghim):** Tóm tắt nhanh cách đặt chung 1 thư mục Drive + mẫu 3 ý tiếng Việt dặn ChatGPT/Gemini viết mã gộp (có cột `Tên file nguồn`) + dẫn link `https://byvohang.com/courses/` cho ai muốn học kỹ từng cú bấm cấp quyền lần đầu (6 bước miễn phí).
-- **Bình luận #2 (Kéo tương tác tự nhiên — tránh dùng cụm từ khó nghĩ):**
-  > *"Ở chỗ làm bạn hay phải tổng hợp số liệu từ nhiều file của đồng nghiệp gửi về, hay chủ yếu làm trên 1 file riêng? Nhắn mình biết với nhé."*
+## 4. Cầu Nối Bình Luận (Tách 2 Bình Luận Gọn)
+- **Bình luận #1 (Ghim):** Chép nguyên văn câu khóa tiếng Việt để người xem copy dùng ngay trên ChatGPT / Gemini / Claude:
+  > *"Khoan làm vội. Hãy hỏi lại mình 3 câu để làm rõ yêu cầu, rồi trình phương án trước. Khi nào mình duyệt mới bắt đầu làm."*
+- **Bình luận #2 (Kéo tương tác thật & gom Insight K4):**
+  > *"Bạn có đang dùng ChatGPT hay Gemini cho công việc không — lần gần nhất AI trả lời lệch ý bạn nhất là ở việc nào?"*
 
 ---
 
 ## 5. Trả Kết Quả Về Sở Chỉ Huy
-Khi Võ Hằng duyệt kịch bản hoặc dựng xong MP4, xưởng Reel tự lưu lời thoại cuối + Caption + Bình luận #1/#2 + đường dẫn MP4 vào **`handoff/VID-06_CHOT.md`** để Sở chỉ huy tự rà bảo mật/K4 và cập nhật Google Sheets.
+Khi Võ Hằng duyệt kịch bản hoặc dựng xong MP4, xưởng Reel lưu lời thoại cuối + Caption + Bình luận #1/#2 + đường dẫn MP4 vào **`handoff/VID-06_CHOT.md`** để Sở chỉ huy rà bảo mật/K4 và cập nhật bảng Google Sheets.

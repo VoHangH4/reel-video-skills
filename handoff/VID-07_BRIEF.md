@@ -1,37 +1,47 @@
-# ĐỀ BÀI SẢN XUẤT (BRIEF) — VIDEO TẬP 7 (`VID-07` · CẦU NỐI NOTEBOOKLM · GÓC A SẠCH BẢO MẬT)
+# ĐỀ BÀI SẢN XUẤT (BRIEF) — VIDEO TẬP 7 (`VID-07` · ĐỪNG MUA BẢN MẪU VỀ ĐỂ XÓ · TỰ LÀM CÔNG CỤ VỪA IN VIỆC MÌNH)
 
 - **Gửi từ:** Sở chỉ huy PDCA (`Personal_Assistant` · `me-xanh-la-content`)
-- **Ngày cập nhật:** 16/12/2026 *(Đã dời từ Tập 5 sang Tập 7 để sau chuỗi 6 tập Google Trang tính + AI có câu cầu nối chuyển sang NotebookLM thật tự nhiên, không bị đường đột)*
-- **Lịch đăng dự kiến:** 27/12/2026 (khung 7h00–8h30 sáng hoặc 19h30–20h30 tối)
-- **Độ dài & Khổ khung:** `55–70 giây` · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy màu nước 2 `#ECE6D9`, 0% BGM, thanh phụ đề cách đáy `>= 480px` theo `reels_double_safe`)
-- **Tuân thủ Rule Real-First (Cửa 0):** Bắt buộc mở thật NotebookLM với bộ tài liệu quy định/biểu mẫu công khai hoặc giả lập sạch (`TaiLieu_01` → `TaiLieu_10`), chạy thử lệnh trích nguồn thật và chụp trực tiếp màn hình kết quả trước khi dựng video.
+- **Ngày cập nhật:** 19/12/2026 *(Thay chủ đề NotebookLM 10 file bằng thông điệp cốt lõi dẫn thẳng sang Workshop B2 đầu tháng 1/2027: khách không cần thêm bản mẫu dùng chung, khách cần tự tạo ra công cụ vừa in cho đúng việc của chính mình)*
+- **Lịch đăng dự kiến:** Chủ nhật, **27/12/2026** (khung `7h00–8h30 sáng` hoặc `19h30–20h30 tối`)
+- **Độ dài & Khổ khung:** **`45–55 giây`** · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy Màu Nước 2 `#ECE6D9` đồng bộ `byvohang.com`, **0% BGM**, **thanh phụ đề đẩy cao `>= 480px`** theo `reels_double_safe`)
 
 ---
 
-## 1. Mục Tiêu Chiến Lược & Câu Cầu Nối Từ Tập 1–6
-- **Câu nối mở bài tự nhiên (chống đường đột):** *"Mấy tập trước mình chia sẻ cách dùng Google Trang tính + AI cho những việc có bảng số liệu. Còn với những việc phải đọc cả xấp tài liệu chữ dài hàng chục trang thì mình chuyển sang NotebookLM — nhưng đưa nhiều file vào có một chỗ rất dễ loạn số..."*
-- **Insight & Góc K4:** `Insight chìm 2 (Trục chính)` · **`Góc 2: Phân tích lý do`** (cho người xem thấy rõ tư duy chọn đúng công cụ cho đúng việc + AI sai số do cách chia đầu vào, gieo hạt mượt cho Workshop B2 và Khóa tích hợp B3).
+## 1. Mục Tiêu Chiến Lược (Cầu Nối Thẳng Sang Workshop B2 Tháng 1/2027)
+- **Lý do chọn chủ đề này sau Tập 6:** Tập 6 vừa gỡ tâm lý ngợp trước làn sóng AI Agent bằng 1 câu khóa dùng cho mọi AI. Sang Tập 7 (ngay trước thềm năm mới 2027 và chỉ 1 tuần trước khi mở bán Workshop B2), cần đánh thẳng vào **Insight gốc khiến 13 thành viên vào `byvohang.com` muốn có bản riêng cho chính mình**: *mua/tải rất nhiều bản mẫu (template) trên mạng nhưng dùng được 3 ngày rồi bỏ xó vì không khớp thói quen thật.*
+- **Mục tiêu phễu:** Mở đường trực tiếp cho **Workshop B2 sáng 90 phút đầu tháng 1/2027** (*35 phút web nền + Zoom sáng 90 phút tự tay làm ứng dụng 3 bảng cho chính nghề/nhà của bạn dùng: Giáo viên · Văn phòng/Kế toán · Gia đình*) đồng thời tiếp tục dẫn người mới vào **Khóa miễn phí 6 bước** trên `byvohang.com/courses/`.
+- **Nguồn & Góc K4:** `Insight chìm 2 + Trải nghiệm chưa tốt trong quá khứ (K4 Buổi 2 Nhóm 5)` · **`Góc 2: Phân tích lý do + Góc 4: Hướng dẫn tư duy mới`**.
 
 ---
 
-## 2. Chất Liệu Thật Của Võ Hằng (Để Xưởng Reel Viết Kịch Bản Có Hồn)
-- **Tình huống thật:** Ai cũng khen NotebookLM rất chuẩn, chỉ bám theo tài liệu đưa vào. Thử đưa **từng file lẻ** vào nhờ trích bảng ra Excel thì chạy rất êm; nhưng vừa đưa **cùng lúc 10 file có bố cục bảng biểu & mốc thời gian giống nhau** lên là AI bắt đầu **loạn số / ghép nhầm chéo từ file này sang file kia**.
-- **3 kinh nghiệm thực tế cần lồng tự nhiên (không liệt kê khô kiểu "Một là - Hai là - Ba là"):**
-  1. **Chia nhỏ nguồn:** Chỉ bật tick chọn `1–3 file` mỗi lần trích bảng số liệu, không bật cùng lúc cả 10 file giống bố cục.
-  2. **Khóa nguồn kiểm chứng:** Ép AI ghi rõ `Tên file + Số trang` cho từng con số; chỗ nào thiếu thì ghi `CHƯA RÕ`, tuyệt đối không tự suy đoán ghép số.
-  3. **Phân vai đúng chỗ:** Để NotebookLM trích từng dòng/đơn giá gốc, còn phép cộng trừ tính tổng luôn để Excel/Google Sheets làm.
+## 2. Chất Liệu Thật Để Xưởng Reel Viết Kịch Bản Có Hồn
+*(BẮT BUỘC tuân thủ `human_director_script_mindset`: hỏi Võ Hằng 1–2 câu ngắn về trải nghiệm thật lúc từng mua/tải nhiều template Notion, Excel đẹp mắt rồi bỏ xó sau vài ngày trước khi chốt lời thoại; CẤM mở bài văn mẫu "Có bao giờ bạn..." và CẤM liệt kê khô cứng)*
+
+- **Mạch tư duy 4 nhịp gọn (45–55 giây, câu ngắn 10–15 từ, nỗi đau RỘNG mọi nghề đều thấy mình):**
+  1. **Mở bài bằng sự thật cá nhân (0–10s — Mặt thật rõ):** Hồi trước mình từng tải và mua rất nhiều bản mẫu bảng tính, mẫu Notion nhìn cực đẹp — nhưng cái nào cũng chỉ hăng hái nhập được đúng 3 hôm rồi bỏ xó.
+  2. **Chỉ thẳng nguyên nhân thật (10–24s — `split_comparison` Bản mẫu chung Đỏ vs Tự làm vừa tay Xanh):** Không phải do mình lười, mà vì **bản mẫu người khác thiết kế theo đầu óc và 10 cái cột của họ**. Mình mang về có 4 cột chẳng bao giờ đụng tới, còn 2 chỗ việc nhà hay việc văn phòng mình cần thì lại thiếu — cứ mở ra là ngại sửa nên bỏ ngang.
+  3. **Bước ngoặt thực tế thời AI (24–42s — Mặt thật + show nhanh 3 màn hình ví dụ thật cho 3 nhóm: Chi tiêu gia đình / Theo dõi học sinh / Việc văn phòng):** Từ lúc biết cách dùng AI biến chính bảng Google Trang tính quen thuộc thành ứng dụng nhỏ trên điện thoại, mình thôi hẳn chuyện đi xin mẫu. Cứ vẽ đúng mấy cột việc hằng ngày của **chính mình** ra trước, rồi nhờ AI bọc thành 1 chiếc app gọn nằm ngay trên Google Drive chính chủ — thiếu cột nào sửa cột đó trong 2 phút, ai cũng dùng bền được.
+  4. **Đúc kết & dẫn mở nhẹ (42–52s — Mặt thật):** Đừng đi tìm thêm bản mẫu hoàn hảo nữa — công cụ bền nhất là công cụ **vừa in với đúng nếp làm việc của bạn**.
 
 ---
 
-## 3. Ranh Giới Bảo Mật Bắt Buộc (Góc A)
-- **CẤM nhắc cụm "hợp đồng công ty" hay "10 hợp đồng"**.
-- Dùng ngữ cảnh **10 file văn bản quy định chung, chính sách, biểu mẫu công khai hoặc bản mẫu đã xóa sạch tên/số thật** (thêm 1 ý nhẹ là áp dụng được cả cho tài liệu cá nhân/cuộc sống).
-- Lồng tự nhiên 1 câu kỷ luật bảo mật kế toán: *tài liệu mật của cơ quan tuyệt đối không tải lên AI*.
-- Mọi bảng minh họa dùng 100% dữ liệu giả lập (`Tài liệu 01` → `Tài liệu 10`).
+## 3. Ranh Giới Bảo Mật & Kỹ Thuật Bắt Buộc
+0. **Tuân thủ Rule Real-First (Cửa 0 — `37445d0`):** Nếu chèn hình minh họa 2–3 giao diện ứng dụng (Chi tiêu gia đình · Theo dõi học sinh · Bảng việc văn phòng), bắt buộc chụp trực tiếp từ các ứng dụng demo chạy thật sạch dữ liệu (đã có sẵn ở Tập 3, Tập 4, Tập 5 và `khoa_co_phi_apps_script`), tuyệt đối không tự vẽ mockup ảo.
+1. **Bảo mật 100%:** Che sạch tên riêng, email, số tiền thật hoặc tên công ty/học sinh trên mọi khung hình.
+2. **KHÔNG nhắc chữ "Google Apps Script"** trong lời thoại, phụ đề, caption hay bình luận!
+3. **Đồng nhất tên khóa miễn phí:** **`Khóa thực hành miễn phí 6 bước: Tự tạo Ứng dụng Nhập liệu & Nhắc việc Tự động từ Google Trang tính`** (`https://byvohang.com/courses/`).
+4. **Kỹ thuật & Giọng văn:**
+   - **Format đề xuất:** `F3 · So sánh Trước – Sau` (*Bản mẫu chung tải về bỏ xó* vs *Tự làm bản vừa in việc mình*) kết hợp mặt thật rõ để tạo sự tin cậy.
+   - Thanh phụ đề đẩy cao `>= 480px` (`reels_double_safe`), **0% nhạc nền**, 100% xưng *"mình"*, 0 dấu gạch ngang dài (`—`), 0 slogan, kiểm tra 0% lặp câu & 0% quay đầu (`audit_rough_cut.py`).
 
 ---
 
-## 4. Gợi Ý Format & Bình Luận #1
-- **Format:** `F3 · So sánh Trước – Sau` (`hero_talking` + `split_comparison` Đỏ vs Xanh + thẻ quy tắc gọn).
-- **Bình luận #1:** Tặng câu lệnh tiếng Việt khóa lỗi cho NotebookLM (`Chỉ đọc file đang tích chọn · Kèm tên file & số trang · Thiếu ghi CHƯA RÕ · Không tự cộng nhẩm`) + hỏi người xem đã từng bị AI ghép nhầm số giữa các file giống nhau chưa.
-- **Trả kết quả về Sở chỉ huy:** Lưu bản chốt vào **`handoff/VID-07_CHOT.md`**.
+## 4. Cầu Nối Bình Luận (Tách 2 Bình Luận Gọn)
+- **Bình luận #1 (Ghim):** Dẫn nhẹ về **Khóa thực hành miễn phí 6 bước** (`https://byvohang.com/courses/`) cho ai muốn tự tập tạo thử chiếc ứng dụng đầu tiên từ chính bảng Google Trang tính của mình trong ~25 phút.
+- **Bình luận #2 (Thăm dò nhu cầu trực tiếp cho Workshop B2 đầu tháng 1):**
+  > *"Bạn đã từng tải hoặc mua bản mẫu nào nhìn rất đẹp nhưng dùng vài bữa rồi bỏ xó chưa? Nếu tự làm 1 chiếc app nhỏ cho đúng việc của bạn ngay đầu năm 2027, bạn muốn làm cho việc nào trước?"*
+
+---
+
+## 5. Trả Kết Quả Về Sở Chỉ Huy
+Khi Võ Hằng duyệt kịch bản hoặc dựng xong MP4, xưởng Reel lưu lời thoại cuối + Caption + Bình luận #1/#2 + đường dẫn MP4 vào **`handoff/VID-07_CHOT.md`** để Sở chỉ huy rà bảo mật/K4 và cập nhật bảng Google Sheets.
