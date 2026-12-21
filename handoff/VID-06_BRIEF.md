@@ -1,51 +1,71 @@
-# ĐỀ BÀI SẢN XUẤT (BRIEF) — VIDEO TẬP 6 (`VID-06` · THỜI AI AGENT & 1 CÂU KHÓA ĐẦU VÀO CHO MỌI AI)
+# ĐỀ BÀI SẢN XUẤT (BRIEF) — VIDEO TẬP 6 (`VID-06` · GOOGLE FORM TỰ GỬI EMAIL XÁC NHẬN & MỜI ZALO SAU 5 GIÂY · 0Đ)
 
 - **Gửi từ:** Sở chỉ huy PDCA (`Personal_Assistant` · `me-xanh-la-content`)
-- **Ngày cập nhật:** 19/12/2026 *(Chuyển hướng mới sau ca đo 12 Reels ngày 19/12: thoát khỏi chuỗi 5 tập Google Trang tính liên tiếp gây nhờn vị, chọn nỗi đau rộng 100% người đi làm đều gặp và đặt đúng góc nhìn hợp thời AI Agent 2026–2027)*
-- **Lịch đăng dự kiến:** Thứ Ba, **22/12/2026** (khung `7h00–8h30 sáng` hoặc `19h30–20h30 tối`)
-- **Độ dài & Khổ khung:** **`45–55 giây`** *(rút ngắn so với 71s của Tập 5 để tăng tỷ lệ xem hết và nhẹ hơi khi quay)* · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy Màu Nước 2 `#ECE6D9` đồng bộ `byvohang.com`, **0% BGM**, **thanh phụ đề đẩy cao `>= 480px`** theo `reels_double_safe`)
+- **Ngày cập nhật:** 22/12/2026 *(Ưu tiên triển khai NGAY HÔM NAY để kéo tương tác tự nhiên & làm cú chốt giai đoạn Google Trang tính trước buổi Workshop sáng Thứ 6 25/12/2026. Bản Brief AI Agent + 1 câu khóa cũ đã lưu nguyên vẹn tại `handoff/VID-09_BRIEF_AI_AGENT_1_CAU_KHOA.md` để dùng sau Workshop.)*
+- **Lịch đăng mục tiêu:** Chiều/Tối Thứ Ba **22/12/2026** (hoặc sáng sớm Thứ Tư **23/12/2026**)
+- **Độ dài & Khổ khung:** **`45–55 giây`** · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy Màu Nước 2 `#ECE6D9` đồng bộ `byvohang.com`, **0% BGM**, **thanh phụ đề đẩy cao `>= 480px`** theo `reels_double_safe`)
 
 ---
 
-## 1. Mục Tiêu Chiến Lược (PDCA + Content K4 + Định Vị Thời AI Agent)
-- **Giải quyết 2 bài toán cùng lúc từ số liệu đo 19/12:**
-  1. **Phá thế nhờn vị 5 tập Google Trang tính:** Chuyển hẳn sang chủ đề **NGOÀI Google Apps Script**, không hiện bảng tính dài — đổi sang giao diện **Mặt thật xuyên suốt + thẻ chữ lớn / khung gõ lệnh trực chiến (`F1` kết hợp `F4`)** để mắt người xem nhận ra ngay tập mới, kéo lại tương tác cao như Tập 3 (`809 views · 23 cmt`) và *Chiếc túi có sách* (`787 views · 11 cmt`).
-  2. **Khóa vị thế hợp thời 2026–2027 (không lạc quẻ trước làn sóng AI Agent):** Đứng ở vai **"người ĐÃ DÙNG AI Agent thật hằng ngày (làm web, quản lý việc), quay lại dịch thứ cơ bản nhất cho người bận"** — xóa cảm giác cũ kỹ với người rành công nghệ, đồng thời giải ngợp ngay cho dân văn phòng đang sợ bị tụt hậu.
-- **Nguồn & Góc K4:** `Insight chìm 2 (Mẫu thật CV-01, CV-02: "mua ChatGPT/Claude trả phí đàng hoàng nhưng hỏi 2 lần lệch ý là bỏ đi làm việc khác quên luôn")` · **`Góc 2: Phân tích lý do + Góc 4: 1 câu khóa thực chiến`**.
+## 1. Mục Tiêu Chiến Lược (Tư Duy Nguyên Bản + Chốt Vòng Workshop 25/12)
+1. **Đưa Tư duy Nguyên bản (First Principles Thinking) vào thực chiến:**
+   - *Giả định đám đông:* Muốn khách điền Google Form xong tự nhận email trình bày chuyên nghiệp, gọi đúng tên và mời vào nhóm Zalo thì phải mua phần mềm gửi mail / CRM trả phí hằng tháng.
+   - *Bóc về gốc rễ (0đ):* Bản chất chỉ là nối **Google Trang tính gắn sau Form** thẳng sang **Gmail có sẵn** bằng 1 đoạn tự động do AI viết (có chống gửi trùng và phân nhánh lịch học).
+2. **Kéo lại 500–800 lượt xem tự nhiên trên Facebook Reels:** Sử dụng đúng thế mạnh thắng lớn của Võ Hằng (sản phẩm chạy thật 100% vừa hoàn thành và kiểm thử thành công chiều 21/12).
+3. **Dẫn cực tự nhiên về Workshop 5h sáng Thứ 6 (25/12) MÀ KHÔNG BÁN HÀNG GẮT:** Không nhắc tiền (`299K`/`399K`) trên lời thoại hay phụ đề để tránh bóp reach; mời người xem trải nghiệm trực tiếp chính luồng 5 giây này qua link ở Bình luận #1.
 
 ---
 
 ## 2. Chất Liệu Thật Để Xưởng Reel Viết Kịch Bản Có Hồn
-*(BẮT BUỘC tuân thủ `human_director_script_mindset`: hỏi Võ Hằng 1–2 câu ngắn về trải nghiệm thật lúc nhờ AI sửa file/viết bài bị AI tự ý làm lệch ý trước khi chốt lời thoại; CẤM mở bài văn mẫu "Có bao giờ bạn..." và CẤM liệt kê giáo án "Một là... Hai là... Ba là...")*
+*(BẮT BUỘC tuân thủ `human_director_script_mindset`: trước khi khóa lời thoại quay, hỏi nhanh Võ Hằng 1 câu thật ngắn về cảm giác/suy nghĩ đầu tiên lúc chiều 21/12 bấm test thấy lá email xanh rêu tự bay về Gmail sau 5 giây. CẤM mở bài văn mẫu "Có bao giờ bạn..." và CẤM đọc giáo án "Bước 1 - Bước 2 - Bước 3".)*
 
-- **Mạch tư duy 4 nhịp gọn (45–55 giây, mỗi câu 10–15 từ dễ thở trước ống kính):**
-  1. **Mở bài chạm thẳng bối cảnh AI Agent (0–8s — Mặt thật rõ):** Dạo này đâu đâu cũng nói về AI Agent, tự động hóa cả phòng ban. Mình cũng đang dùng AI Agent mỗi ngày để quản lý việc và làm web đây — nhưng dùng thật mới thấy một sự thật: **đầu vào mình đưa còn rối thì AI Agent xịn mấy cũng làm loạn nhanh hơn thôi.**
-  2. **Chạm nỗi đau thật `CV-02` (8–20s — Mặt thật + thẻ trích ngắn):** Tuần vừa rồi hỏi chuyện mấy bạn đi làm quanh mình, có bạn bỏ tiền mua cả ChatGPT lẫn Claude Pro nhưng vẫn để xó — vì cứ gõ nhờ việc, AI trả lời lệch 1–2 lần là nản tắt đi làm việc khác rồi quên luôn.
-  3. **1 câu khóa duy nhất dân kế toán luôn gõ đầu tiên (20–42s — `live_prompt_typing` / thẻ gõ lệnh lớn + PiP hoặc quay lại mặt thật):** Từ hồi quen làm kế toán phải khóa số liệu trước khi hạch toán, mình trị dứt bệnh này bằng đúng **1 câu khóa gõ ngay dòng đầu** (dùng được cho cả ChatGPT, Gemini, Claude lẫn AI Agent):
-     > **"Khoan làm vội. Hãy hỏi lại mình 3 câu để làm rõ yêu cầu, rồi trình phương án trước. Khi nào mình duyệt mới bắt đầu làm."**
-     Chỉ thêm đúng 1 câu đó, AI tự hỏi ngược lại những chỗ mình quên nói, mình khỏi phải nghĩ prompt dài mà kết quả ra đúng ý ngay lần đầu.
-  4. **Đúc kết thật gọn (42–52s — Mặt thật):** Đừng vội chạy theo công cụ mới hay đổ lỗi mình không biết viết câu lệnh dài — cứ khóa gọn đầu vào bằng 1 câu hỏi ngược này trước đã.
-
----
-
-## 3. Ranh Giới Bảo Mật & Kỹ Thuật Bắt Buộc
-0. **Tuân thủ Rule Real-First (Cửa 0 — `37445d0`):** Mở thật ChatGPT hoặc Gemini/Claude trên máy với 1 tình huống đời thường/văn phòng giả lập sạch (tuyệt đối không dùng dữ liệu thật công ty), gõ trực tiếp đúng câu khóa *"Khoan làm vội. Hãy hỏi lại mình 3 câu..."*, để AI hỏi ngược lại 3 câu thật và **chụp trực tiếp màn hình thật** làm visual cho đoạn `live_prompt_typing` / thẻ kết quả.
-1. **Bảo mật 100%:** Không lộ tên công ty, mã dự án, email thật, tên đồng nghiệp hay số liệu thật trên ảnh chụp cửa sổ chat AI.
-2. **Đổi hẳn định dạng (KHÔNG lặp khuôn chia đôi bảng tính):** Dùng **Format `F1` (Mặt thật + thẻ chữ nổi kiểu `runbylinhl`) + `F4` (Khung gõ câu khóa lớn rõ chữ trên điện thoại)**. **KHÔNG hiện bảng Google Sheet** và **KHÔNG nhắc chữ "Google Apps Script"** trong tập này.
-3. **Kỹ thuật & Giọng văn:**
-   - Thanh phụ đề đẩy cao `>= 480px` (`reels_double_safe`, tránh đè dòng tên `Võ Hằng`).
-   - **0% nhạc nền** (chỉ giọng thật sạch + SFX mảnh `ui_click` / `soft_chime` / `paper_flick`).
-   - 100% xưng *"mình"*, 0 dấu gạch ngang dài (`—`), 0 slogan, kiểm tra 0% lặp câu & 0% quay đầu (`audit_rough_cut.py`).
+- **Mạch tư duy 4 nhịp gọn (45–55 giây, mỗi câu 10–15 từ dễ thở trước ống kính, 100% xưng "mình", 0 dấu gạch ngang dài):**
+  1. **Nhịp 1 · Nỗi bất tiện cũ (0–9s · Mặt thật rõ):**
+     Trước đây mỗi lần mở Google Form thu thông tin, mình chỉ để đó rồi ngồi nhắn tay lại từng người, nhiều khi chẳng biết ai đã thấy link nhóm Zalo chưa.
+  2. **Nhịp 2 · Phá giả định đám đông bằng Tư duy Nguyên bản (9–21s · Mặt thật + chuyển cảnh màn hình Google Form -> Bảng tính):**
+     Nhiều người mặc định muốn gửi email xác nhận tự động chuyên nghiệp thì phải mua phần mềm gửi mail trả phí hằng tháng. Nhưng nghĩ về gốc rễ, bản chất chỉ là nối bảng Google Trang tính gắn sau Form thẳng sang Gmail mình đang dùng sẵn thôi.
+  3. **Nhịp 3 · Trình diễn kết quả thật chạy trong 5 giây (21–40s · Quay/chụp màn hình thật sạch dữ liệu: Form bấm Gửi -> Bảng tính tự đóng dấu `ĐÃ GỬI` -> Hộp thư Gmail nhận Email HTML xanh rêu gọn đẹp có nút vào nhóm Zalo):**
+     Chiều qua mình nhờ AI gắn đúng một đoạn tự động 0đ phía sau Form. Khách vừa bấm gửi, đúng 5 giây sau là hộp thư tự nhận ngay một lá thư gọn gàng, gọi đúng tên, tóm tắt đúng công việc họ vừa điền kèm nút bấm vào thẳng nhóm Zalo lớp, còn bảng tính tự đóng dấu ĐÃ GỬI để không bao giờ gửi lặp.
+  4. **Nhịp 4 · Đúc kết Tư duy Nguyên bản + cầu nối nhẹ (40–52s · Mặt thật):**
+     Đừng vội mua thêm công cụ phức tạp khi thứ miễn phí quen tay mình đang có đã làm gọn được việc thật. Mình đang dùng đúng luồng này cho buổi nhóm nhỏ 5h sáng Thứ 6 tuần này, ai muốn bấm xem chi tiết hoặc trải nghiệm thử cảm giác 5 giây nhận mail tự động thì xem ở bình luận đầu tiên nhé.
 
 ---
 
-## 4. Cầu Nối Bình Luận (Tách 2 Bình Luận Gọn)
-- **Bình luận #1 (Ghim):** Chép nguyên văn câu khóa tiếng Việt để người xem copy dùng ngay trên ChatGPT / Gemini / Claude:
-  > *"Khoan làm vội. Hãy hỏi lại mình 3 câu để làm rõ yêu cầu, rồi trình phương án trước. Khi nào mình duyệt mới bắt đầu làm."*
-- **Bình luận #2 (Kéo tương tác thật & gom Insight K4):**
-  > *"Bạn có đang dùng ChatGPT hay Gemini cho công việc không — lần gần nhất AI trả lời lệch ý bạn nhất là ở việc nào?"*
+## 3. Cửa 0 Real-First, Ranh Giới Bảo Mật & Kỹ Thuật Bắt Buộc
+0. **Rule Real-First (Cửa 0 — `37445d0`):**
+   - Dùng **ảnh/clip quay màn hình thật 100%** từ chính 3 bước đã chạy test thành công chiều 21/12:
+     1. Màn hình Google Form công khai (`Không Cần Công Cụ Phức Tạp: 90 Phút Tự Làm Chiếc App Tối Giản (0đ) Cho Đúng Việc Của Mình`).
+     2. Dòng test mẫu trên Google Trang tính hiện cột `Trạng thái gửi Email: ĐÃ GỬI (21/12 ...)` *(chỉ hiện dòng dữ liệu chạy thử của Võ Hằng, TUYỆT ĐỐI không hiện hàng đăng ký của học viên thật nào!)*.
+     3. Giao diện Email HTML xanh rêu bản `[TEST]` (`Võ Hằng (Bản chạy thử)`) hiển thị rõ bảng tóm tắt thông tin + nút xanh **Bấm Vào Nhóm Zalo Lớp (25/12)**.
+1. **Bảo mật TUYỆT ĐỐI (che mờ/cắt sạch 100%):**
+   - Che/xóa sạch địa chỉ Gmail thật (`voh288256@gmail.com`, `vohang0301@gmail.com`), số điện thoại, số tài khoản ngân hàng (chú ý trên Google Form nếu đã điền STK thì KHÔNG quay tới đoạn STK!), và tên/Zalo/email của mọi học viên thật.
+   - Che hoặc ẩn đường link mời trực tiếp nhóm Zalo kín nếu phóng to quá sát phần URL thô.
+2. **Cấm tuyệt đối trong lời thoại, phụ đề, caption và bình luận:**
+   - **KHÔNG** nhắc chữ `"Apps Script"` / `"Google Apps Script"`.
+   - **KHÔNG** nhắc số tiền (`299K`, `399K`, `"học phí"`) trên lời thoại, phụ đề hay caption chính để tránh thuật toán Facebook Reels bóp phân phối.
+   - **0% nhạc nền (BGM)**, chỉ giữ giọng thật sạch `-16 LUFS` + SFX mảnh (`ui_click`, `soft_chime`).
+   - **Phụ đề đẩy cao `>= 480px`** (`reels_double_safe`, tránh đè dòng tên tài khoản `Võ Hằng` trên Reels).
+   - **0 dấu gạch ngang dài (`—`)**, **0 slogan** ở màn kết chữ ký động `VÕ HẰNG · MẸ XANH LÁ`, kiểm tra 0% lặp câu & 0% quay đầu (`audit_rough_cut.py`).
+
+---
+
+## 4. Caption & Cầu Nối 2 Bình Luận (Không Nhắc Tiền Trên Caption)
+
+- **Caption gợi ý (gọn 2 - 3 dòng, 0 gạch ngang dài, 0 nhắc tiền):**
+  > Trước đây tạo Google Form xong chỉ để đó rồi ngồi nhắn tay từng người. Nay nối thẳng bảng tính phía sau sang Gmail bằng một đoạn tự động 0đ, khách bấm gửi là 5 giây sau nhận ngay email xác nhận kèm nút vào nhóm Zalo.
+  >
+  > Chi tiết buổi thực hành nhỏ sáng Thứ 6 (25/12) và trải nghiệm thử luồng tự động này mình để ở bình luận đầu tiên nhé.
+
+- **Bình luận #1 (Ghim ngay sau khi đăng):**
+  > Toàn bộ thông tin buổi thực hành nhóm nhỏ 90 phút (5h00 - 6h30 sáng Thứ 6 ngày 25/12, tối đa 10 người) và link để bạn trải nghiệm thử luôn email tự động 5 giây ở đây nhé:
+  > https://forms.gle/sRsm1D3KNdGcY7GW6
+  >
+  > Còn nếu bạn muốn tự tập bản cơ bản 6 bước miễn phí trước, vẫn có sẵn tại https://byvohang.com/courses/ nhé.
+
+- **Bình luận #2 (Kéo tương tác thật):**
+  > Công việc hằng ngày của bạn có hay phải gửi email xác nhận hay nhắn lặp lại từng người kiểu này không?
 
 ---
 
 ## 5. Trả Kết Quả Về Sở Chỉ Huy
-Khi Võ Hằng duyệt kịch bản hoặc dựng xong MP4, xưởng Reel lưu lời thoại cuối + Caption + Bình luận #1/#2 + đường dẫn MP4 vào **`handoff/VID-06_CHOT.md`** để Sở chỉ huy rà bảo mật/K4 và cập nhật bảng Google Sheets.
+Khi Võ Hằng duyệt kịch bản hoặc xuất xong MP4, xưởng Reel lưu lời thoại cuối + Caption + Bình luận #1/#2 + đường dẫn MP4 vào **`handoff/VID-06_CHOT.md`** để Sở chỉ huy rà bảo mật/K4 và cập nhật bảng Google Sheets.
