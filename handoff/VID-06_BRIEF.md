@@ -3,7 +3,8 @@
 - **Gửi từ:** Sở chỉ huy PDCA (`Personal_Assistant` · `me-xanh-la-content`)
 - **Ngày cập nhật:** 22/12/2026 *(Ưu tiên triển khai NGAY HÔM NAY để kéo tương tác tự nhiên & làm cú chốt giai đoạn Google Trang tính trước buổi Workshop sáng Thứ 6 25/12/2026. Bản Brief AI Agent + 1 câu khóa cũ đã lưu nguyên vẹn tại `handoff/VID-09_BRIEF_AI_AGENT_1_CAU_KHOA.md` để dùng sau Workshop.)*
 - **Lịch đăng mục tiêu:** Chiều/Tối Thứ Ba **22/12/2026** (hoặc sáng sớm Thứ Tư **23/12/2026**)
-- **Độ dài & Khổ khung:** **`45–55 giây`** · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy Màu Nước 2 `#ECE6D9` đồng bộ `byvohang.com`, **0% BGM**, **thanh phụ đề đẩy cao `>= 480px`** theo `reels_double_safe`)
+- **Trạng thái quay hình:** **Võ Hằng ĐÃ QUAY XONG VIDEO GỐC.** Xưởng Reel **KHÔNG yêu cầu quay lại mặt**, mà áp dụng trọn bộ **4 kỹ thuật hậu kỳ bật view (Mục 3B bên dưới)** trực tiếp trên file video gốc đã quay!
+- **Độ dài & Khổ khung:** **`35–48 giây` (cắt chặt khoảng lặng tối đa từ bản gốc)** · Dọc `9:16` Facebook Reels (`04-vohang-reel-studio`, nền Giấy Màu Nước 2 `#ECE6D9` đồng bộ `byvohang.com`, **0% BGM**, **thanh phụ đề đẩy cao `>= 480px`** theo `reels_double_safe`)
 
 ---
 
@@ -49,18 +50,34 @@
 
 ---
 
-## 4. Caption & Cầu Nối 2 Bình Luận (Không Nhắc Tiền Trên Caption)
+## 3B. CHIẾN THUẬT HẬU KỲ BẬT VIEW VƯỢT TRẦN 800 VIEWS (ÁP DỤNG TRỰC TIẾP TRÊN VIDEO GỐC ĐÃ QUAY — KHÔNG CẦN QUAY LẠI!)
+*(Số liệu 19/12 cho thấy Reels cũ bị chặn trần ở 490–809 views vì 3 giây đầu là mặt tĩnh, cắt cảnh chậm và thiếu lý do để người lạ comment/lưu video. Xưởng Reel bắt buộc dựng 4 lớp hậu kỳ này trên chính video gốc của Võ Hằng:)*
 
-- **Caption gợi ý (gọn 2 - 3 dòng, 0 gạch ngang dài, 0 nhắc tiền):**
-  > Trước đây tạo Google Form xong chỉ để đó rồi ngồi nhắn tay từng người. Nay nối thẳng bảng tính phía sau sang Gmail bằng một đoạn tự động 0đ, khách bấm gửi là 5 giây sau nhận ngay email xác nhận kèm nút vào nhóm Zalo.
-  >
-  > Chi tiết buổi thực hành nhỏ sáng Thứ 6 (25/12) và trải nghiệm thử luồng tự động này mình để ở bình luận đầu tiên nhé.
+1. **Lớp 1 · Đảo kết quả lên 3 giây đầu ("Proof-First Visual Hook"):**
+   - **Không để mặt tĩnh ở giây 0–3.** Giữ tiếng nói của Võ Hằng (hoặc cắt **Cold Open** 1 câu đắt nhất dài 3–4 giây lên đầu nếu câu mở gốc chậm), đồng thời phủ hình động rõ nét **Bấm nút Gửi trên Google Form -> đếm `1..2..3..4..5s` -> `TING!` Email HTML xanh rêu bật ra** kèm 1 dòng tiêu đề Hook nổi bật phía trên: `Bấm Gửi Form -> 5 giây tự gửi Mail (0đ)`. Giây thứ 3–4 mới cắt sang mặt thật!
+2. **Lớp 2 · Cắt chặt khoảng lặng & đổi góc hình mỗi 3–4 giây:**
+   - Cắt sát mọi khoảng im lặng `> 0.25s` để rút thời lượng về vùng **`35–45 giây`** (tăng Completion Rate & Rewatch).
+   - Thay đổi bố cục/zoom nhẹ mỗi **3–4 giây** trên cùng 1 video gốc: `B-roll Demo toàn màn hình (3s)` -> `Mặt thật zoom 100% (4s)` -> `Chia màn hình/PiP cận cảnh chữ ĐÃ GỬI trên Sheet (4s)` -> `Zoom cận Email HTML xanh rêu + nút Zalo (5s)` -> `Mặt thật zoom nhẹ 106% chốt (5s)`.
+3. **Lớp 3 · Thẻ chữ mở rộng 3 nhóm nghề (không cần thu lại lời thoại):**
+   - Ngay khúc nói về thu Form/gửi mail xác nhận, đặt 1 thanh thẻ gọn sạch phía trên: **`Dùng được cho: Giáo viên · Nhân sự · Kế toán · Bán hàng`** để người lạ lướt qua thấy liên quan ngay tới công việc của họ (không bị nghĩ chỉ dành cho người mở lớp).
+4. **Lớp 4 · Thẻ CTA siêu nhẹ ở 3 giây cuối kích Comment trong 60 phút đầu:**
+   - Trước màn chữ ký `VÕ HẰNG · MẸ XANH LÁ`, chèn thẻ nổi rõ ràng: **`Lưu video hoặc gõ "Form" bên dưới -> Nhận câu lệnh mẫu 0đ`**.
 
-- **Bình luận #1 (Ghim ngay sau khi đăng):**
-  > Toàn bộ thông tin buổi thực hành nhóm nhỏ 90 phút (5h00 - 6h30 sáng Thứ 6 ngày 25/12, tối đa 10 người) và link để bạn trải nghiệm thử luôn email tự động 5 giây ở đây nhé:
-  > https://forms.gle/sRsm1D3KNdGcY7GW6
+---
+
+## 4. Caption & Cầu Nối 2 Bình Luận (Tối Ưu Kích Comment Đẩy Thuật Toán · 0 Nhắc Tiền)
+
+- **Caption gợi ý (gọn 2 - 3 dòng, 0 gạch ngang dài, 0 nhắc tiền, kích gõ từ khóa "Form"):**
+  > Đừng vội mua phần mềm gửi mail trả phí nữa. Chỉ nối Google Trang tính sau Form sang Gmail bằng 1 đoạn tự động 0đ, khách bấm gửi là 5 giây sau nhận ngay email xác nhận kèm nút vào nhóm Zalo.
   >
-  > Còn nếu bạn muốn tự tập bản cơ bản 6 bước miễn phí trước, vẫn có sẵn tại https://byvohang.com/courses/ nhé.
+  > Ai làm giáo viên, nhân sự, kế toán hay bán hàng muốn lấy đúng câu lệnh nhờ AI viết đoạn tự động này cứ lưu video hoặc gõ chữ "Form" bên dưới mình gửi tặng nhé.
+
+- **Bình luận #1 (Ghim ngay sau khi đăng — vừa tặng câu lệnh mẫu, vừa dẫn trải nghiệm thử 5 giây + chi tiết Workshop sáng Thứ 6):**
+  > Mình để sẵn 2 thứ ở đây cho mọi người tiện dùng nhé:
+  > 1. Bấm trải nghiệm thử luôn luồng tự động 5 giây nhận email (và xem chi tiết buổi thực hành nhóm nhỏ 5h00 - 6h30 sáng Thứ 6 ngày 25/12, tối đa 10 người): https://forms.gle/sRsm1D3KNdGcY7GW6
+  > 2. Bản cơ bản 6 bước miễn phí cho ai muốn tự tập trước: https://byvohang.com/courses/
+  >
+  > (Bạn nào gõ chữ "Form" bên dưới mình sẽ nhắn gửi riêng câu lệnh mẫu để tự gắn cho Google Form của chính bạn nhé.)
 
 - **Bình luận #2 (Kéo tương tác thật):**
   > Công việc hằng ngày của bạn có hay phải gửi email xác nhận hay nhắn lặp lại từng người kiểu này không?

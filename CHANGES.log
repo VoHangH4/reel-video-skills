@@ -237,3 +237,7 @@
 2026-12-21 17:13:45 | CREATE | output/CHOT-PaperCut-Mindmap-K02-Vo-Hang.mp4 | Xuat video MP4 hoan chinh phong cach cat xe giay Paper-Cut (Skill by Quizzy Social Media) cho Ban do Mindmap K02 (1080x1920, 30fps, 21.9s, 11.8 MB, mean_volume -20.3 dB).
 
 - 2026-12-22 06:32 | `handoff/VID-06_BRIEF.md`, `handoff/VID-09_BRIEF_AI_AGENT_1_CAU_KHOA.md` | Lưu dự phòng Brief AI Agent sang VID-09 và đẩy Brief Video 6 mới (Google Form tự gửi Email HTML xác nhận + mời Zalo sau 5 giây · 0đ · Tư duy Nguyên bản · chốt giai đoạn Workshop 25/12) sang xưởng Reel.
+2026-12-22 07:50:15 | CREATE | 04-vohang-reel-studio/plans/TAP_6_FORM_EMAIL_5S_KICH_BAN_VA_QUAY.md | Soan kich ban quay mat that Tap 6 (VID-06: Google Form tu gui Email xac nhan sau 5 giay 0d) tu cau chuyen that lop Notion 70 nguoi cua Vo Hang.
+2026-12-22 07:57:10 | EDIT | 04-vohang-reel-studio/plans/TAP_6_FORM_EMAIL_5S_KICH_BAN_VA_QUAY.md | Viet lai kich ban Tap 6 theo giong ke chuyen doi thuong 100%, bo sach cum van viet va cau khau hieu.
+
+- 2026-12-22 09:23 | `handoff/VID-06_BRIEF.md` | Bổ sung Mục 3B (4 lớp hậu kỳ bật view trực tiếp trên video gốc Võ Hằng đã quay sẵn, không cần quay lại mặt) và nâng cấp Caption/Bình luận #1 theo cơ chế gõ từ khóa "Form" kích thuật toán Reels.
