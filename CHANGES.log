@@ -248,3 +248,6 @@
 2026-12-22 09:59:45 | EDIT | output/20261222-reel-tap6-form-email-5s/compile_tap6_4layers.py | Dao Cold Open 5 giay len 0.0s khop 1-1 hinh-tieng, ap 3 chinh sua tham my Huong A (cat sach goc phai, ha choi ao xanh duong, vien trang 4px, mo rong the UI) va xuat bang xem thu v4.
 2026-12-22 10:46:30 | CREATE | output/CHOT-Reel-Tap6-Form-Email-5s-Vo-Hang.mp4 | Xuat video MP4 hoan chinh Tap 6 (VID-06: Google Form -> 5s Auto Email + Zalo 0d) ap du 4 lop hau ky bat view, Cold Open 5s khop 1-1, nen Cua So Trau Ba Video 5 + Ao Do Do + mat sang am (1080x1920, 30fps, 60.03s, 38.6 MB, mean -19.3 dB, 0% BGM).
 2026-12-22 10:46:30 | CREATE | handoff/VID-06_CHOT.md | Ban giao ban chot loi thoai 18 cau, Caption, Binh luan #1/#2 va thong so kiem dinh MP4 Tap 6 ve So chi huy PDCA.
+2026-12-22 11:27:20 | CREATE | output/CHOT-Reel-Tap6-Form-Email-5s-Vo-Hang-v2-giongnet.mp4 | Tao ban v2 (khong ghi de ban goc) loc tap am sau (afftdn + agate), giam vang phong 300Hz, day do net chu 3.2kHz, nen giong deu -16 LUFS.
+2026-12-22 11:32:00 | EDIT | 04-vohang-reel-studio/SKILL.md | Bo sung Quy Chuan Hau Ky Giong Net v2, He Mau 60-30-10, Cold Open khop 1-1 va Checklist Nhac Quay 30s (trang phuc, goc may, am thanh) bat buoc dinh kem moi kich ban; dong bo sang ban toan cuc.
+2026-12-22 11:32:00 | EDIT | handoff/VID-06_CHOT.md | Cap nhat duong dan file chot dang v2-giongnet.mp4.

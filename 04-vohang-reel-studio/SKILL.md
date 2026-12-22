@@ -187,3 +187,34 @@ python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\clone_and
 3. **Nhịp dựng chặt (`35 - 50 giây`) & đổi khung hình mỗi `3 - 4 giây`:** Cắt sát mọi khoảng im lặng `> 0,25s`; luân phiên nhịp nhanh giữa demo toàn màn hình (`L4`), mặt thật zoom nhẹ `100% -> 106%` (`L1`), và chia khung/thẻ chữ (`L3/L5`) để giữ tỷ lệ xem hết và xem lặp.
 4. **Thẻ mở rộng nhóm nghề (đẩy trần sang người lạ):** Với mọi video ứng dụng thực tế, chèn 1 thanh thẻ gọn phía trên nêu 3–4 nhóm nghề dùng được (ví dụ `Dùng được cho: Giáo viên · Nhân sự · Kế toán · Bán hàng`) ngay trong hậu kỳ nếu lời thoại gốc chưa kịp nhắc đủ.
 5. **CTA kích Comment từ khóa & Lưu video (0 nhắc tiền trên Reels):** Ở 3 giây cuối trước màn chữ ký `VÕ HẰNG · MẸ XANH LÁ`, chèn thẻ kêu gọi siêu nhẹ không áp lực bán hàng (ví dụ `Lưu video hoặc gõ "Form" bên dưới -> Nhận câu lệnh mẫu 0đ`), đồng bộ với Caption và Bình luận #1 để tạo cú hích bình luận trong 60 phút đầu. **Tuyệt đối không ghi số tiền/học phí** trên lời thoại, phụ đề hay caption Reels để tránh bị thuật toán bóp phân phối.
+
+
+---
+
+## Quy Chuẩn Hậu Kỳ Giọng Nét, Màu Sắc 60-30-10 & Checklist Nhắc Quay Bắt Buộc (Cập Nhật Từ Tập 6 · 22/12/2026)
+
+### 1. BẮT BUỘC đính kèm "Checklist 30 Giây Trước Khi Bấm Quay" ở cuối MỌI kịch bản
+Vì hiện Võ Hằng chưa có không gian tường trống cố định, mỗi khi giao kịch bản mới phải đính kèm sẵn khung nhắc nhanh 3 mục:
+- **Trang phục (khớp nền Cửa Sổ Trầu Bà + Giấy Màu Nước 2):**
+  - *Nên mặc:* **Đỏ đô / đỏ rượu trầm** (ưu tiên số 1, tương phản đẹp nhất với lá trầu bà xanh và nổi trên Facebook Light Mode), **Nâu đất / cam cháy trầm**, hoặc **Xanh navy trầm**.
+  - *Tránh mặc:* **Xanh lá / xanh rêu** (hòa vào cây nền & thanh phụ đề), **Trắng tinh / trắng ngà** (dễ nhợt nhạt, chìm vào khung cửa sổ sáng & nền `#ECEBE3`), **Xanh dương neon chói**.
+- **Ánh sáng & Góc máy:** Đặt điện thoại gần vừa đủ (hoặc quay camera sau xuôi sáng), giữ đầu thoáng khoảng `15–20%` mép trên, tránh đặt đồ màu gắt (hoa giả, túi bút) ngay sau vai.
+- **Âm thanh:** Tắt/quay hướng quạt không thổi vào mic, kẹp mic cài áo nếu có, ngắt nghỉ nhẹ giữa từng câu (vấp cứ đọc lại nguyên câu đó để cắt sạch).
+
+### 2. Khóa Cứng Hệ Màu `60 - 30 - 10` (Đồng Bộ `byvohang.com` & Facebook Reels)
+- **60% Nền:** Giấy Màu Nước 2 (`resources/backdrops/paper_watercolor_sage_wash.png`) cho toàn bộ slide UI + Nền Cửa Sổ Trầu Bà (`resources/backdrops/bg_window_pothos_01.jpg`, cắt 70% trên + bokeh nhẹ) tách nền mượt (`MediaPipe` + EMA chống nhấp nháy) kèm nâng sáng ấm mặt cho cảnh người nói.
+- **30% Chủ đạo:** Xanh rêu đậm (`#1B3B2B`) cho thanh phụ đề (`>= 480px`), tiêu đề chính, khung email/UI và logo tròn.
+- **10% Điểm nhấn:** Đỏ đô / đất nung (`#9E2A2B` / `#B85D3B`) cho trang phục/điểm nhấn, vàng bơ nhạt (`#EFE3B4`) cho nét gạch nhấn từ khóa trên nền giấy (bỏ hoàn toàn hộp chữ nền cam/vàng nặng nề).
+
+### 3. Cold Open Khớp 1-1 Hình & Tiếng + Chuỗi Lọc Giọng Nét `v2` (Cho Video 0% BGM)
+- **Cold Open `0–5s` bắt buộc khớp 1-1:** Khi đưa kết quả chạy thật lên đầu video, phải cắt đúng câu thoại nói về kết quả đó lên giây `0.0s` (tuyệt đối không để hình demo kết quả chạy đè lên câu kể chuyện khác).
+- **Chuỗi lọc âm thanh chuẩn cho video 0% BGM (áp trực tiếp khi xuất MP4):**
+  ```text
+  highpass=f=100,lowpass=f=11000,afftdn=nr=14:nf=-28:tn=1,
+  equalizer=f=300:t=q:w=1.4:g=-2.5,equalizer=f=3200:t=q:w=1.2:g=3.2,
+  equalizer=f=6500:t=q:w=1.5:g=1.5,
+  acompressor=threshold=-20dB:ratio=2.8:attack=8:release=120:makeup=2,
+  agate=threshold=-42dB:ratio=2.2:attack=5:release=90,
+  loudnorm=I=-16:TP=-1.5:LRA=7
+  ```
+  *(Cắt ồn nền + đóng cổng tạp âm ở khoảng nghỉ + giảm vang phòng `300Hz` + đẩy độ rõ chữ `3.2kHz` + chuẩn hóa `-16 LUFS`.)*

@@ -3,7 +3,8 @@
 - **Ngày hoàn tất:** 22/12/2026
 - **Gửi từ:** Xưởng Reel (`d:\Antigravity\reel-video-skills`) về Sở chỉ huy PDCA (`me-xanh-la-content`)
 - **Trạng thái:** **ĐÃ XUẤT HOÀN TẤT MP4 FULL HD & KIỂM ĐỊNH ĐẠT CHUẨN**
-  - File thành phẩm: `output/CHOT-Reel-Tap6-Form-Email-5s-Vo-Hang.mp4`
+  - File thành phẩm chốt đăng (bản v2 lọc giọng nét): `output/CHOT-Reel-Tap6-Form-Email-5s-Vo-Hang-v2-giongnet.mp4` (`mean -18,7 dB / max -1,6 dB`, đã lọc ồn `afftdn` + `agate` + đẩy rõ chữ `3.2kHz`)
+  - File bản v1 lưu dự phòng: `output/CHOT-Reel-Tap6-Form-Email-5s-Vo-Hang.mp4`
   - Thông số: `1080×1920 @ 30fps`, `60,03 giây`, `38,6 MB`, `H.264 + AAC 48kHz stereo`, `mean -19,3 dB / max -1,4 dB`, **0% BGM** (chỉ giọng thật + SFX mảnh `ui_click`, `soft_chime`, `paper_flick`).
   - Hình ảnh & Nhận diện: Nền **Giấy Màu Nước 2 (`paper_watercolor_sage_wash.png`)** cho toàn bộ slide UI + Nền **Cửa Sổ Trầu Bà (`bg_window_pothos_01.jpg`)** tách nền mượt + **Áo Đỏ Đô Trầm** + **Mặt sáng ấm** đồng bộ 100% Video 5; **0% cụm hoa giả / túi bút thừa**.
   - Áp đủ **4 lớp hậu kỳ bật view (Mục 3B)**: (1) Cold Open `0.0–5.73s` khớp 1-1 giọng thật 5 giây & hình bấm Gửi Form -> đếm 5s -> Email xanh rêu; (2) Cắt sạch 13 đoạn thoại mượt, 0% lặp câu, 0% quay đầu, đổi góc/zoom liên tục; (3) Thẻ mở rộng 4 nhóm nghề (`Giáo viên · Nhân sự · Kế toán · Bán hàng`); (4) Thẻ CTA kích Comment (`Lưu video hoặc gõ "Form" · Nhận câu lệnh mẫu 0đ`) trước màn chữ ký `VÕ HẰNG · MẸ XANH LÁ` (`0 slogan`).
