@@ -84,8 +84,8 @@ Trước khi chụp ảnh minh họa, lên `storyboard.json` hoặc dựng bất
    - **Cảnh báo trước "Điểm hay bị dừng giữa chừng" (Màn hình cấp quyền Google):** Với mọi video Apps Script, **bắt buộc dặn trước** lúc bấm Chạy lần đầu Google sẽ hiện cảnh báo *"Ứng dụng chưa được xác minh"* -> trấn an người mới đừng sợ (vì code do chính mình tạo cho file của mình), chỉ rõ bấm **`Nâng cao -> Đi tới dự án -> Cho phép`**.
    - **Chỉ cách tự gỡ lỗi bằng ChatGPT trong 10 giây:** Dặn rõ nếu lỡ thấy ô báo lỗi màu hồng/đỏ ở góc dưới màn hình Apps Script -> bấm nút **`Sao chép`** ngay trên ô lỗi đó, dán ngược lại vào ChatGPT và nhắn *"Sửa lại trọn vẹn đoạn code giúp tôi"* -> bấm Sao chép mã dán lại là chạy.
    - **Có bước chạy thử kiểm chứng ngay:** Nhắc người xem gõ thử 1 dòng ngày hôm nay bằng chính email của mình rồi bấm Chạy để tận mắt thấy email bay vào hộp thư -> tạo cảm giác tự tin trước khi cài hẹn giờ tự động.
-   - **Câu ngắn, nhịp tự nhiên & khóa cứng độ dài chuẩn Reels (`190 - 230 từ` -> `65 - 80 giây`):** Bắt buộc đếm chính xác số từ trước khi xuất kịch bản ghi âm cho Reels (tuyệt đối không để vượt 240 từ gây kéo dài 2 - 3 phút); mỗi đoạn 1 - 2 câu ngắn gọn để Võ Hằng đọc liền 1 mạch.
-3. **Xác định định dạng:** Ngang `16:9` khung lớn làm mặc định cho bài hướng dẫn thao tác máy tính, hoặc Dọc `9:16` cho Facebook Reels ngắn `60 - 75s`.
+   - **Câu ngắn, nhịp tự nhiên & khóa cứng độ dài chuẩn Reels bật view (`110 - 150 từ` -> `35 - 50 giây`, cập nhật PDCA 22/12):** Bắt buộc đếm chính xác số từ trước khi xuất kịch bản ghi âm cho Reels để tối ưu tỷ lệ xem hết & xem lặp (chỉ kéo tới `60 - 75 giây` khi thật sự cần cho bài hướng dẫn nhiều bước, tuyệt đối không để vượt `240 từ` gây kéo dài 2 - 3 phút); mỗi đoạn 1 - 2 câu ngắn gọn để Võ Hằng đọc liền 1 mạch.
+3. **Xác định định dạng:** Ngang `16:9` khung lớn làm mặc định cho bài hướng dẫn thao tác máy tính, hoặc Dọc `9:16` cho Facebook Reels ngắn `35 - 50s` (tối đa `60 - 75s` với bài nhiều bước).
 4. **DỪNG CHỜ VÕ HẰNG GỬI FILE GHI ÂM** (`.m4a`, `.mp3`, `.wav`, `.ogg`, `.mp4` thả trực tiếp vào chat, lưu trong `output/`, hoặc tải lên `skill-video-vohang/01_Video_Tho/`).
 
 ### Bước 2: Hậu Kỳ Giọng Thật & Căn Mốc Tự Động (`prep_user_voice.py`)
@@ -131,7 +131,7 @@ python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\prep_user
        1. **0% thẻ hộp màu AI & 0% màu phẳng gắt:** 100% khung minh họa là **ảnh chụp màn hình thật ôm sát tỷ lệ** đặt trên **Giấy vẽ màu nước 300gsm loang xanh lá cực nhẹ** + chữ viết tay `Mali` + không dùng ký tự `&` (luôn ghi `và`).
        2. **Minh bạch số liệu minh họa (`demo_badge`):** Mọi cảnh hiển thị bảng số liệu tài chính mẫu bắt buộc gắn dòng chú thích viết tay nhỏ ngoài mép trên-phải `* Số liệu minh họa (bản demo)` (không đóng hộp viên thuốc AI đè lên bảng).
        3. **Chuẩn Google Sheets Tiếng Việt (`vi_VN`) khi viết Apps Script & Prompt:** Tự kiểm tra locale dùng dấu chấm phẩy `;` trong `SUMIFS`/`IFERROR`, khóa định dạng `@` cho ô tháng, giữ nguyên cột công thức sẵn và gắn sẵn Dropdown + Bộ lọc ở bảng mẫu.
-       4. **Bài test Văn Nói Đời Thường & Chống "Hiền/Đều":** Cấm từ văn viết cứng miệng; không kéo dài quá `12s` đầu chưa thấy thành phẩm; không lặp cùng 1 bố cục quá 2 cảnh liên tiếp; ưu tiên `screen_focus` ẩn mặt để phóng to giá trị và che sạch vết cắt jump-cut.
+       4. **Bài test Văn Nói Đời Thường & Chống "Hiền/Đều" (Cập nhật PDCA 22/12):** Cấm từ văn viết cứng miệng; **show thành phẩm chạy thật ngay trong `0 - 3 giây đầu`** (không để mặt tĩnh chờ quá 3 giây); đổi bố cục/zoom nhẹ mỗi **`3 - 4 giây`** (không lặp cùng 1 bố cục quá 2 cảnh liên tiếp); ưu tiên `screen_focus` ẩn mặt để phóng to giá trị và che sạch vết cắt jump-cut.
        5. **Tách nền Ảnh 1 & Cắt khung sạch:** Luôn tách nền sang Ảnh 1 cửa sổ cây xanh (đồng bộ nhận diện) trừ khi Võ Hằng yêu cầu giữ phông thật; quét cắt bỏ mọi giây quay đầu, crop cắt ngang ngực trên tránh nhăn áo, và tuyệt đối không để thẻ/bảng che cằm hoặc miệng.
 4. Chạy `npx --yes hyperframes check --json` (bắt buộc `0` lỗi lint, `0` lỗi audio) và `npx --yes hyperframes snapshot` chụp từng bước, xuất Artifact Cổng duyệt mở cạnh khung chat.
 
@@ -176,3 +176,14 @@ python "D:\Antigravity\reel-video-skills\04-vohang-reel-studio\scripts\clone_and
 3. **Cổng xem thử giá rẻ (10 giây) trước khi render MP4 (2 phút):**
    - Bắt buộc chạy `hyperframes snapshot` xuất bảng 8 khung hình (`contact-sheet.jpg`), tự kiểm tra mắt thường từng khung (mã lệnh đồng bộ, che mờ thông tin cá nhân, vị trí khoanh vàng) và trình Võ Hằng duyệt trước khi chạy `hyperframes render`.
 4. **Đẩy Git sau mỗi lần nâng cấp skill / hoàn tất tập:** Dùng `git -c http.sslBackend=openssl push origin master` để đồng bộ cả máy văn phòng và máy ở nhà.
+
+---
+
+## Quy Chuẩn Bật View Reels Vượt Trần 800 Views (Cập Nhật PDCA 22/12/2026)
+*(Đúc kết trực tiếp từ dữ liệu đo 12 Reels thật của Võ Hằng: tỷ lệ tương tác người quen đạt 6–7% nhưng bị chặn trần ở 490–809 views do 3 giây đầu là mặt tĩnh, thời lượng dài > 60s và thiếu lý do để người lạ comment/lưu video. Áp dụng bắt buộc cho cả kịch bản mới LẪN hậu kỳ trên video gốc đã quay sẵn mà KHÔNG cần bắt Võ Hằng quay lại mặt:)*
+
+1. **Proof-First Visual Hook ngay `0 - 3 giây đầu`:** Không mở đầu bằng mặt tĩnh nói đều đều. Trong 3 giây đầu, phủ ngay B-roll / ảnh động thành phẩm chạy thật (ví dụ bấm Gửi Form -> đếm 5 giây -> Email bật ra) hoặc cắt **Cold Open** 1 câu đắt nhất dài 3–4 giây lên đầu kèm tiêu đề ngắn nổi bật, sang giây thứ 3–4 mới cắt vào mặt thật.
+2. **Trục Tư duy Nguyên bản (First Principles):** Ưu tiên mở bằng việc phá 1 giả định quen thuộc của đám đông (*"cứ tưởng phải mua phần mềm đắt tiền / cài công cụ phức tạp..."*) rồi bóc về giải pháp tối giản 0đ từ đúng công cụ quen tay.
+3. **Nhịp dựng chặt (`35 - 50 giây`) & đổi khung hình mỗi `3 - 4 giây`:** Cắt sát mọi khoảng im lặng `> 0,25s`; luân phiên nhịp nhanh giữa demo toàn màn hình (`L4`), mặt thật zoom nhẹ `100% -> 106%` (`L1`), và chia khung/thẻ chữ (`L3/L5`) để giữ tỷ lệ xem hết và xem lặp.
+4. **Thẻ mở rộng nhóm nghề (đẩy trần sang người lạ):** Với mọi video ứng dụng thực tế, chèn 1 thanh thẻ gọn phía trên nêu 3–4 nhóm nghề dùng được (ví dụ `Dùng được cho: Giáo viên · Nhân sự · Kế toán · Bán hàng`) ngay trong hậu kỳ nếu lời thoại gốc chưa kịp nhắc đủ.
+5. **CTA kích Comment từ khóa & Lưu video (0 nhắc tiền trên Reels):** Ở 3 giây cuối trước màn chữ ký `VÕ HẰNG · MẸ XANH LÁ`, chèn thẻ kêu gọi siêu nhẹ không áp lực bán hàng (ví dụ `Lưu video hoặc gõ "Form" bên dưới -> Nhận câu lệnh mẫu 0đ`), đồng bộ với Caption và Bình luận #1 để tạo cú hích bình luận trong 60 phút đầu. **Tuyệt đối không ghi số tiền/học phí** trên lời thoại, phụ đề hay caption Reels để tránh bị thuật toán bóp phân phối.

@@ -241,3 +241,6 @@
 2026-12-22 07:57:10 | EDIT | 04-vohang-reel-studio/plans/TAP_6_FORM_EMAIL_5S_KICH_BAN_VA_QUAY.md | Viet lai kich ban Tap 6 theo giong ke chuyen doi thuong 100%, bo sach cum van viet va cau khau hieu.
 
 - 2026-12-22 09:23 | `handoff/VID-06_BRIEF.md` | Bổ sung Mục 3B (4 lớp hậu kỳ bật view trực tiếp trên video gốc Võ Hằng đã quay sẵn, không cần quay lại mặt) và nâng cấp Caption/Bình luận #1 theo cơ chế gõ từ khóa "Form" kích thuật toán Reels.
+2026-12-22 09:40:15 | CREATE | output/20261222-reel-tap6-form-email-5s/compile_tap6_4layers.py | Viet script dung Video Tap 6 (VID-06) ap du 4 lop hau ky bat view tren IMG_1078.MOV (khong cham file goc 04-vohang-reel-studio/scripts), chuan bi 3 man hinh that bao mat 100% va xuat bang 6 anh xem thu.
+
+- 2026-12-22 09:42 | `04-vohang-reel-studio/SKILL.md` (và đồng bộ bản toàn cục `~/.gemini/config/skills/vohang-reel-studio/SKILL.md`) | Cập nhật PDCA 22/12 theo phê duyệt của Võ Hằng: rút thời lượng mặc định Reels về 35-50s (110-150 từ), đẩy thành phẩm lên 0-3s đầu (Proof-First Visual Hook), bổ sung mục "Quy Chuẩn Bật View Reels Vượt Trần 800 Views" (đổi khung mỗi 3-4s, thẻ mở rộng 3-4 nhóm nghề, trục Tư duy Nguyên bản, CTA gõ từ khóa & 0 nhắc tiền trên Reels). Giữ nguyên 100% khuôn màu/logo/5 cửa chốt/trình biên dịch cũ.
