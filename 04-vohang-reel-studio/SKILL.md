@@ -218,3 +218,11 @@ Vì hiện Võ Hằng chưa có không gian tường trống cố định, mỗi
   loudnorm=I=-16:TP=-1.5:LRA=7
   ```
   *(Cắt ồn nền + đóng cổng tạp âm ở khoảng nghỉ + giảm vang phòng `300Hz` + đẩy độ rõ chữ `3.2kHz` + chuẩn hóa `-16 LUFS`.)*
+
+### 4. Vòng Lặp PDCA Đo View & Cải Tiến Cấu Trúc (Bắt Buộc Sau Mỗi Tập)
+- **Đo thật sau `48 giờ` đăng & tổng kết mỗi `3–5 tập`:** Trước khi khởi động tập mới, đọc kết quả đo từ Sở chỉ huy PDCA (`views`, `bình luận`, `lượt lưu`, `số người gõ từ khóa / bấm Form`).
+- **Chẩn đoán theo 3 ngưỡng rõ ràng để sửa đúng chỗ (không sửa cảm tính):**
+  1. *View chạm trần thấp (`< 500 views`):* Rà lại **3 giây đầu** (Cold Open đã khớp 1-1 hình-tiếng chưa, 3 giây đầu có mảng màu tương phản đủ nổi trên Facebook Light Mode chưa, chủ đề có đang bị lặp chuỗi cùng 1 công cụ gây nhờn vị không).
+  2. *View khá nhưng ít bình luận / lưu:* Siết lại **Lớp 3 (thẻ mở rộng 3–4 nhóm nghề)** và **Lớp 4 (CTA siêu nhẹ gõ 1 từ khóa nhận câu lệnh/mẫu 0đ)**; kiểm tra xem có lỡ nhắc tiền hoặc từ kỹ thuật làm người xem ngại tương tác không.
+  3. *Có bình luận hỏi lặp lại 1 vướng mắc thật:* Đưa thẳng câu hỏi đó thành chất liệu tập kế tiếp hoặc nâng cấp thành quy chuẩn mới.
+- **Khóa ngược cải tiến vào `SKILL.md` + đẩy GitHub:** Bất kỳ thay đổi cấu trúc/hậu kỳ nào chứng minh kéo view hoặc tăng tương tác đều cập nhật thẳng vào `SKILL.md` và đẩy `origin master` để cả 2 máy tự động áp dụng cho các tập sau.
