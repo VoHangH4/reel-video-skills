@@ -1,0 +1,1454 @@
+{
+  "TitlePop": {
+    "mo_ta": "Chữ tiêu đề to (câu hook), từng chữ bay lên/nảy ra; nền mờ hoặc tối phía sau.",
+    "vi_du_mo_ta": [
+      "câu hook chữ to bay lên, nền mờ",
+      "tiêu đề to giữa màn hình"
+    ],
+    "duration": 2.5,
+    "hideCaptions": true,
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true,
+        "mo_ta": "Nội dung tiêu đề. Dùng \\n để xuống dòng."
+      },
+      "highlight": {
+        "type": "string[]",
+        "default": [],
+        "mo_ta": "Các chữ tô màu nhấn (brand.colors.highlight)."
+      },
+      "animation": {
+        "type": "enum",
+        "values": [
+          "fly-up",
+          "pop",
+          "typewriter"
+        ],
+        "default": "fly-up"
+      },
+      "background": {
+        "type": "enum",
+        "values": [
+          "blur",
+          "dim",
+          "none"
+        ],
+        "default": "blur"
+      },
+      "y": {
+        "type": "number",
+        "default": 0.45,
+        "mo_ta": "Vị trí dọc 0–1."
+      },
+      "size": {
+        "type": "number",
+        "default": 120
+      },
+      "uppercase": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "vi_du_props": {
+      "text": "3 mẹo làm\nvideo triệu view",
+      "highlight": [
+        "triệu",
+        "view"
+      ]
+    }
+  },
+  "KeywordBadge": {
+    "mo_ta": "Nhãn/sticker nhỏ bật ra (ví dụ 'MẸO #1', '🔥 HOT', 'MIỄN PHÍ'), nghiêng nhẹ.",
+    "vi_du_mo_ta": [
+      "hiện nhãn MẸO 1 phía trên",
+      "sticker chữ nhấn mạnh"
+    ],
+    "duration": 2.0,
+    "hideCaptions": false,
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "y": {
+        "type": "number",
+        "default": 0.22
+      },
+      "x": {
+        "type": "number",
+        "default": 0.5,
+        "mo_ta": "Vị trí ngang 0–1."
+      },
+      "rotate": {
+        "type": "number",
+        "default": -4
+      },
+      "color": {
+        "type": "enum",
+        "values": [
+          "primary",
+          "highlight",
+          "dark",
+          "white"
+        ],
+        "default": "primary"
+      },
+      "size": {
+        "type": "number",
+        "default": 72
+      }
+    },
+    "vi_du_props": {
+      "text": "MẸO #1",
+      "y": 0.4
+    }
+  },
+  "CounterNumber": {
+    "mo_ta": "Số liệu nhảy từ A đến B (doanh thu, %, số người…), có nhãn bên dưới.",
+    "vi_du_mo_ta": [
+      "số 60 nhảy lên",
+      "con số 300% chạy từ 0",
+      "số liệu nhảy"
+    ],
+    "duration": 2.5,
+    "hideCaptions": true,
+    "props": {
+      "from": {
+        "type": "number",
+        "default": 0
+      },
+      "to": {
+        "type": "number",
+        "required": true
+      },
+      "prefix": {
+        "type": "string",
+        "default": ""
+      },
+      "suffix": {
+        "type": "string",
+        "default": ""
+      },
+      "decimals": {
+        "type": "number",
+        "default": 0
+      },
+      "label": {
+        "type": "string",
+        "default": ""
+      },
+      "y": {
+        "type": "number",
+        "default": 0.42
+      },
+      "background": {
+        "type": "enum",
+        "values": [
+          "blur",
+          "dim",
+          "none",
+          "card"
+        ],
+        "default": "card"
+      }
+    },
+    "vi_du_props": {
+      "from": 0,
+      "to": 300,
+      "suffix": "%",
+      "label": "Tăng trưởng đơn hàng"
+    }
+  },
+  "BulletList": {
+    "mo_ta": "Danh sách hiện lần lượt từng ý (số thứ tự / dấu tích / chấm / dấu X).",
+    "vi_du_mo_ta": [
+      "liệt kê 3 mẹo",
+      "checklist có dấu tích",
+      "list hiện dần"
+    ],
+    "duration": 4.0,
+    "hideCaptions": true,
+    "props": {
+      "title": {
+        "type": "string",
+        "default": ""
+      },
+      "items": {
+        "type": "string[]",
+        "required": true
+      },
+      "icon": {
+        "type": "enum",
+        "values": [
+          "number",
+          "check",
+          "dot",
+          "cross"
+        ],
+        "default": "check"
+      },
+      "stagger": {
+        "type": "number",
+        "default": 0.5,
+        "mo_ta": "Giây giữa 2 ý."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.4
+      }
+    },
+    "vi_du_props": {
+      "title": "Checklist quay video",
+      "items": [
+        "Ánh sáng trước mặt",
+        "Mic cài áo",
+        "Quay dọc 9:16"
+      ]
+    }
+  },
+  "Arrow": {
+    "mo_ta": "Mũi tên vẽ dần chỉ vào 1 điểm trên màn hình, có thể kèm chữ.",
+    "vi_du_mo_ta": [
+      "mũi tên chỉ vào sản phẩm",
+      "mũi tên chỉ xuống nút"
+    ],
+    "duration": 2.0,
+    "hideCaptions": false,
+    "props": {
+      "toX": {
+        "type": "number",
+        "required": true,
+        "mo_ta": "Điểm mũi tên chỉ tới, 0–1 theo chiều ngang."
+      },
+      "toY": {
+        "type": "number",
+        "required": true,
+        "mo_ta": "0–1 theo chiều dọc."
+      },
+      "from": {
+        "type": "enum",
+        "values": [
+          "left",
+          "right",
+          "top",
+          "bottom"
+        ],
+        "default": "left"
+      },
+      "label": {
+        "type": "string",
+        "default": ""
+      },
+      "color": {
+        "type": "enum",
+        "values": [
+          "primary",
+          "highlight",
+          "white"
+        ],
+        "default": "highlight"
+      }
+    },
+    "vi_du_props": {
+      "toX": 0.55,
+      "toY": 0.6,
+      "from": "left",
+      "label": "Bấm vào đây"
+    }
+  },
+  "ZoomPunch": {
+    "mo_ta": "Phóng nhanh vào video (người nói) để nhấn mạnh 1 câu/1 từ, rồi trả về. Có text = kiểu DIGITAL ZOOM: chữ khoá to màu nhấn hiện cùng cú zoom (nối nhiều ZoomPunch snap liên tiếp để zoom từng nấc theo từng chữ).",
+    "vi_du_mo_ta": [
+      "zoom nhấn vào chữ quan trọng",
+      "phóng to mặt khi nói câu này",
+      "digital zoom chữ \"edit\" to màu vàng",
+      "zoom giật từng nấc theo chữ khoá"
+    ],
+    "duration": 1.2,
+    "hideCaptions": false,
+    "props": {
+      "amount": {
+        "type": "number",
+        "default": 0.18,
+        "mo_ta": "Phóng thêm bao nhiêu (0.18 = 18%)."
+      },
+      "hold": {
+        "type": "boolean",
+        "default": false,
+        "mo_ta": "true = giữ độ phóng tới hết, không trả về."
+      },
+      "snap": {
+        "type": "boolean",
+        "default": false,
+        "mo_ta": "true = nhảy thẳng vào/ra (digital zoom), không trượt mượt."
+      },
+      "text": {
+        "type": "string",
+        "mo_ta": "Chữ khoá hiện to cùng cú zoom (bỏ trống = chỉ zoom).",
+        "default": ""
+      },
+      "color": {
+        "type": "string",
+        "mo_ta": "Màu chữ khoá (khoá trong brand.colors hoặc mã màu).",
+        "default": "highlight"
+      },
+      "size": {
+        "type": "number",
+        "default": 150,
+        "mo_ta": "Cỡ chữ khoá (px)."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.62,
+        "mo_ta": "Vị trí dọc của chữ khoá (0 = trên, 1 = dưới)."
+      },
+      "stroke": {
+        "type": "number",
+        "default": 0,
+        "mo_ta": "Viền đen quanh chữ (px), 0 = không viền."
+      }
+    },
+    "vi_du_props": {
+      "text": "edit",
+      "snap": true,
+      "amount": 0.22
+    }
+  },
+  "LowerThird": {
+    "mo_ta": "Thanh tên + chức danh trượt vào ở góc dưới (giới thiệu người nói / khách mời).",
+    "vi_du_mo_ta": [
+      "hiện tên và chức danh",
+      "lower third giới thiệu"
+    ],
+    "duration": 3.0,
+    "hideCaptions": false,
+    "props": {
+      "name": {
+        "type": "string",
+        "required": true
+      },
+      "title": {
+        "type": "string",
+        "default": ""
+      },
+      "y": {
+        "type": "number",
+        "default": 0.84
+      }
+    },
+    "vi_du_props": {
+      "name": "Tên của bạn",
+      "title": "Chức danh / thương hiệu",
+      "y": 0.6
+    }
+  },
+  "CTA": {
+    "mo_ta": "Màn kêu gọi hành động cuối video: tiêu đề, dòng phụ, nút bấm nhấp nháy, tên kênh.",
+    "vi_du_mo_ta": [
+      "CTA cuối video",
+      "kêu gọi theo dõi kênh",
+      "nút đăng ký cuối"
+    ],
+    "duration": 3.0,
+    "hideCaptions": true,
+    "props": {
+      "headline": {
+        "type": "string",
+        "required": true
+      },
+      "subline": {
+        "type": "string",
+        "default": ""
+      },
+      "button": {
+        "type": "string",
+        "default": "THEO DÕI"
+      },
+      "handle": {
+        "type": "string",
+        "default": ""
+      },
+      "background": {
+        "type": "enum",
+        "values": [
+          "blur",
+          "dim",
+          "brand"
+        ],
+        "default": "blur"
+      }
+    },
+    "vi_du_props": {
+      "headline": "Theo dõi để xem thêm mẹo",
+      "subline": "Mỗi tuần 3 video mới",
+      "handle": "@tenkenh"
+    }
+  },
+  "ProgressBar": {
+    "mo_ta": "Thanh tiến trình chạy suốt video ở mép trên/dưới (giữ chân người xem).",
+    "vi_du_mo_ta": [
+      "thanh tiến trình",
+      "progress bar"
+    ],
+    "duration": null,
+    "hideCaptions": false,
+    "props": {
+      "position": {
+        "type": "enum",
+        "values": [
+          "top",
+          "bottom"
+        ],
+        "default": "top"
+      },
+      "height": {
+        "type": "number",
+        "default": 12
+      }
+    },
+    "vi_du_props": {}
+  },
+  "QuoteCard": {
+    "mo_ta": "Thẻ trích dẫn: dấu ngoặc kép lớn, câu nói, tên người nói.",
+    "vi_du_mo_ta": [
+      "trích dẫn câu nói",
+      "quote khách hàng"
+    ],
+    "duration": 3.5,
+    "hideCaptions": true,
+    "props": {
+      "quote": {
+        "type": "string",
+        "required": true
+      },
+      "author": {
+        "type": "string",
+        "default": ""
+      },
+      "y": {
+        "type": "number",
+        "default": 0.42
+      }
+    },
+    "vi_du_props": {
+      "quote": "Nội dung tốt là nội dung giải quyết đúng vấn đề của khách hàng.",
+      "author": "Khách hàng A"
+    }
+  },
+  "Compare": {
+    "mo_ta": "So sánh 2 cột: Trước/Sau, Nên/Không nên, Sai/Đúng.",
+    "vi_du_mo_ta": [
+      "so sánh trước và sau",
+      "nên và không nên"
+    ],
+    "duration": 4.0,
+    "hideCaptions": true,
+    "props": {
+      "leftTitle": {
+        "type": "string",
+        "default": "TRƯỚC"
+      },
+      "rightTitle": {
+        "type": "string",
+        "default": "SAU"
+      },
+      "left": {
+        "type": "string[]",
+        "required": true
+      },
+      "right": {
+        "type": "string[]",
+        "required": true
+      },
+      "y": {
+        "type": "number",
+        "default": 0.42
+      }
+    },
+    "vi_du_props": {
+      "left": [
+        "Quay ngang",
+        "Nói lan man",
+        "Không có CTA"
+      ],
+      "right": [
+        "Quay dọc",
+        "Vào thẳng ý chính",
+        "Kêu gọi rõ ràng"
+      ],
+      "leftTitle": "KHÔNG NÊN",
+      "rightTitle": "NÊN"
+    }
+  },
+  "Flash": {
+    "mo_ta": "Chớp sáng / quét màu chuyển cảnh nhanh (đánh dấu ý mới).",
+    "vi_du_mo_ta": [
+      "chớp trắng chuyển ý",
+      "hiệu ứng chuyển cảnh"
+    ],
+    "duration": 0.35,
+    "hideCaptions": false,
+    "props": {
+      "style": {
+        "type": "enum",
+        "values": [
+          "white",
+          "swipe"
+        ],
+        "default": "white"
+      }
+    },
+    "vi_du_props": {}
+  },
+  "WhipPan": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh lia máy nhanh: video trượt đi + nhoè theo hướng lia, cảnh sau lao vào từ phía đối diện. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video.",
+    "vi_du_mo_ta": [
+      "whip pan chuyển ý",
+      "lia máy sang cảnh cận"
+    ],
+    "duration": 0.5,
+    "hideCaptions": true,
+    "props": {
+      "direction": {
+        "type": "enum",
+        "values": [
+          "left",
+          "right",
+          "up",
+          "down"
+        ],
+        "default": "left",
+        "mo_ta": "Hướng lia."
+      },
+      "blur": {
+        "type": "number",
+        "default": 60,
+        "mo_ta": "Độ nhoè lớn nhất (px)."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {
+      "direction": "left"
+    }
+  },
+  "GlitchCut": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh nhiễu số: tách kênh màu đỏ/xanh, xé ngang thành dải, chớp âm bản ở điểm cắt. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video.",
+    "vi_du_mo_ta": [
+      "glitch chuyển cảnh",
+      "nhiễu kiểu lỗi tín hiệu"
+    ],
+    "duration": 0.5,
+    "hideCaptions": true,
+    "props": {
+      "intensity": {
+        "type": "number",
+        "default": 1,
+        "mo_ta": "Độ mạnh (0.3–1.5)."
+      },
+      "invert": {
+        "type": "boolean",
+        "default": true,
+        "mo_ta": "Chớp âm bản 1–2 khung ở điểm cắt."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "LightLeak": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh vệt sáng phim (cam/hồng hoặc màu brand) loé qua khung, cháy sáng ở điểm cắt. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video.",
+    "vi_du_mo_ta": [
+      "light leak chuyển cảnh ấm",
+      "loé sáng chuyển ý"
+    ],
+    "duration": 0.8,
+    "hideCaptions": false,
+    "props": {
+      "colors": {
+        "type": "enum",
+        "values": [
+          "warm",
+          "brand"
+        ],
+        "default": "warm",
+        "mo_ta": "warm = cam/hồng như phim; brand = highlight + primary của brand."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "IrisWipe": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh mống mắt: chấm màu hiện ở mặt rồi nở thành vòng tròn có viền, bên trong là cảnh cận. Điểm cắt ở CUỐI hiệu ứng; thuộc lớp video.",
+    "vi_du_mo_ta": [
+      "vòng tròn mở ra từ mặt",
+      "iris wipe sang cận"
+    ],
+    "duration": 0.7,
+    "hideCaptions": true,
+    "props": {
+      "x": {
+        "type": "number",
+        "default": 0.5,
+        "mo_ta": "Tâm vòng (0–1 theo chiều ngang) — thường là mũi/mặt."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Tâm vòng (0–1 theo chiều dọc)."
+      },
+      "color": {
+        "type": "string",
+        "mo_ta": "Màu chấm + viền.",
+        "default": "highlight"
+      },
+      "ring": {
+        "type": "number",
+        "default": 14,
+        "mo_ta": "Độ dày viền (px)."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "PixelDissolve": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh vỡ ô vuông: hình vỡ thành pixel to dần tới điểm cắt rồi nét lại ở cảnh sau. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video.",
+    "vi_du_mo_ta": [
+      "pixel tan chuyển cảnh",
+      "vỡ ô vuông kiểu game"
+    ],
+    "duration": 0.6,
+    "hideCaptions": true,
+    "props": {
+      "size": {
+        "type": "number",
+        "default": 70,
+        "mo_ta": "Cỡ ô lớn nhất (px)."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "FilmBurn": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh phủ 1 file film burn / light leak có sẵn của brand (do-hoa-dong/, nhập bằng va fx-import; xem va fx-list), hoà trộn screen. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video.",
+    "vi_du_mo_ta": [
+      "film burn lửa chuyển cảnh",
+      "cháy phim chuyển ý"
+    ],
+    "duration": 1.0,
+    "hideCaptions": false,
+    "props": {
+      "asset": {
+        "type": "string",
+        "mo_ta": "Id file trong va fx-list (vd \"transitions-fire/film-transition-overlay-04\"); bỏ trống = tự chọn theo # đồ hoạ.",
+        "default": ""
+      },
+      "opacity": {
+        "type": "number",
+        "default": 1,
+        "mo_ta": "Độ đậm lớp phủ."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0,
+        "mo_ta": "Phóng sang cận sau điểm cắt (mặc định 0 = giữ khung)."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "PolyBurst": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh BUNG ĐA GIÁC (CapCut \"Bung đa giác\"): mảnh đa giác méo bung từ giữa ra, xoay nhẹ, viền trắng như giấy, phủ kín sang cảnh sau. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video. Kiểu CapCut (bộ 7 chuyển cảnh).",
+    "vi_du_mo_ta": [
+      "bung đa giác",
+      "mảnh giấy bung ra chuyển cảnh"
+    ],
+    "duration": 0.6,
+    "hideCaptions": true,
+    "props": {
+      "sides": {
+        "type": "number",
+        "default": 9,
+        "mo_ta": "Số cạnh đa giác (5–14)."
+      },
+      "spin": {
+        "type": "number",
+        "default": 40,
+        "mo_ta": "Xoay thêm bao nhiêu độ trong lúc bung."
+      },
+      "edge": {
+        "type": "string",
+        "default": "white",
+        "mo_ta": "Màu viền (tên màu brand hoặc mã)."
+      },
+      "border": {
+        "type": "number",
+        "default": 14,
+        "mo_ta": "Độ dày viền lúc đầu (px), mỏng dần."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "EyeBlink": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh CHỚP MẮT (CapCut \"Chớp mắt\"): hai mí cong khép từ trên xuống và dưới lên, nhắm ở điểm cắt rồi mở ra cảnh sau. Dùng được cả khi 2 đoạn cùng khung. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video. Kiểu CapCut (bộ 7 chuyển cảnh).",
+    "vi_du_mo_ta": [
+      "chớp mắt chuyển cảnh",
+      "nhắm mắt mở ra cảnh mới"
+    ],
+    "duration": 0.5,
+    "hideCaptions": true,
+    "props": {
+      "color": {
+        "type": "string",
+        "default": "#000000",
+        "mo_ta": "Màu mí (mặc định đen)."
+      },
+      "soft": {
+        "type": "number",
+        "default": 10,
+        "mo_ta": "Độ nhoè mép mí (px)."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "FilmRoll": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh CUỘN PHIM (CapCut \"Lấy nét cuộn phim\"): khung thu nhỏ, hiện 2 dải lỗ phim hai bên, cảnh trước cuộn lên, cảnh sau chạy theo như cuộn phim, nhoè dọc khi chạy nhanh. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video. Kiểu CapCut (bộ 7 chuyển cảnh).",
+    "vi_du_mo_ta": [
+      "cuộn phim chuyển cảnh",
+      "kéo như cuộn phim 35mm"
+    ],
+    "duration": 0.8,
+    "hideCaptions": true,
+    "props": {
+      "holes": {
+        "type": "string",
+        "default": "#FFFFFF",
+        "mo_ta": "Màu lỗ phim."
+      },
+      "blur": {
+        "type": "number",
+        "default": 40,
+        "mo_ta": "Độ nhoè dọc lớn nhất (px)."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "HandSlide": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh KÉO TRƯỢT (CapCut \"Kéo trượt\"): bàn tay găng trắng kéo cảnh sau từ cạnh màn hình vào, phủ dần lên cảnh trước. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video. Kiểu CapCut (bộ 7 chuyển cảnh).",
+    "vi_du_mo_ta": [
+      "bàn tay kéo cảnh mới vào",
+      "kéo trượt chuyển cảnh"
+    ],
+    "duration": 0.7,
+    "hideCaptions": true,
+    "props": {
+      "from": {
+        "type": "enum",
+        "values": [
+          "right",
+          "left"
+        ],
+        "default": "right",
+        "mo_ta": "Cảnh sau vào từ phía nào."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Vị trí bàn tay theo chiều dọc (0–1)."
+      },
+      "hand": {
+        "type": "number",
+        "default": 320,
+        "mo_ta": "Cỡ bàn tay (px)."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "SwirlSpin": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh XOÁY (CapCut \"Biến dạng xoáy\"): cảnh trước xoáy vặn + phóng to vào giữa, cảnh sau xoáy ngược ra rồi dừng. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video. Kiểu CapCut (bộ 7 chuyển cảnh).",
+    "vi_du_mo_ta": [
+      "xoáy chuyển cảnh",
+      "biến dạng xoáy"
+    ],
+    "duration": 0.6,
+    "hideCaptions": true,
+    "props": {
+      "turns": {
+        "type": "number",
+        "default": 180,
+        "mo_ta": "Góc xoáy lớn nhất (độ)."
+      },
+      "direction": {
+        "type": "enum",
+        "values": [
+          "right",
+          "left"
+        ],
+        "default": "right",
+        "mo_ta": "Chiều xoáy."
+      },
+      "warp": {
+        "type": "number",
+        "default": 120,
+        "mo_ta": "Độ vặn méo hình (px)."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "SlashWipe": {
+    "layer": "video",
+    "mo_ta": "Chuyển cảnh CẮT CHÉO (nhát chém): dải cảnh sau mở rộng từ một đường chéo, mép loé trắng. Hợp tiếng chém/kiếm. Đặt NGAY CHỖ NỐI 2 đoạn (điểm cắt ở giữa hiệu ứng); thuộc lớp video. Kiểu CapCut (bộ 7 chuyển cảnh).",
+    "vi_du_mo_ta": [
+      "cắt chéo như nhát chém",
+      "chém chéo chuyển cảnh"
+    ],
+    "duration": 0.5,
+    "hideCaptions": true,
+    "props": {
+      "angle": {
+        "type": "number",
+        "default": 62,
+        "mo_ta": "Góc nhát chém (độ, so với phương ngang)."
+      },
+      "glint": {
+        "type": "boolean",
+        "default": true,
+        "mo_ta": "Loé vệt trắng ở mép lúc đầu."
+      },
+      "punch": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Sau điểm cắt phóng thêm bao nhiêu (0.3 = 30%) như cắt sang cảnh cận; 0 = không phóng."
+      },
+      "punchHold": {
+        "type": "number",
+        "default": 3,
+        "mo_ta": "Giữ cảnh cận bao nhiêu giây rồi trả về khung cũ."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "Spotlight": {
+    "layer": "video",
+    "mo_ta": "Đèn rọi: tối quanh người nói, chừa vòng sáng tròn ở mặt/người — nhấn mạnh 1 câu quan trọng. Thuộc lớp video.",
+    "vi_du_mo_ta": [
+      "đèn rọi vào người nói",
+      "tối xung quanh, sáng chỗ mặt"
+    ],
+    "duration": 3.0,
+    "hideCaptions": false,
+    "props": {
+      "x": {
+        "type": "number",
+        "default": 0.5,
+        "mo_ta": "Tâm vòng sáng (0–1 ngang)."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.35,
+        "mo_ta": "Tâm vòng sáng (0–1 dọc)."
+      },
+      "radius": {
+        "type": "number",
+        "default": 0.55,
+        "mo_ta": "Bán kính (theo bề ngang khung)."
+      },
+      "feather": {
+        "type": "number",
+        "default": 0.04,
+        "mo_ta": "Độ mềm mép (theo bề ngang khung)."
+      },
+      "dim": {
+        "type": "number",
+        "default": 0.2,
+        "mo_ta": "Độ sáng còn lại phía ngoài (0 = đen hẳn)."
+      }
+    },
+    "vi_du_props": {}
+  },
+  "SplitScreen": {
+    "layer": "video",
+    "mo_ta": "Chia khung: nhiều ô cùng chiếu người nói ở cỡ cảnh khác nhau (trên rộng/dưới cận, hoặc 3 cột rộng→cận). Thuộc lớp video.",
+    "vi_du_mo_ta": [
+      "chia đôi màn hình trên rộng dưới cận",
+      "chia 3 cột"
+    ],
+    "duration": 3.0,
+    "hideCaptions": true,
+    "props": {
+      "layout": {
+        "type": "enum",
+        "values": [
+          "rows",
+          "cols",
+          "rows-cols"
+        ],
+        "default": "rows",
+        "mo_ta": "rows = trên/dưới; cols = 3 cột; rows-cols = nửa đầu rows, nửa sau cols."
+      },
+      "x": {
+        "type": "number",
+        "default": 0.5,
+        "mo_ta": "Vị trí khuôn mặt trong video (0–1 ngang)."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.32,
+        "mo_ta": "Vị trí khuôn mặt (0–1 dọc)."
+      },
+      "gap": {
+        "type": "number",
+        "default": 10,
+        "mo_ta": "Độ dày đường chia (px)."
+      },
+      "lineColor": {
+        "type": "string",
+        "mo_ta": "Màu đường chia.",
+        "default": "white"
+      }
+    },
+    "vi_du_props": {
+      "layout": "rows"
+    }
+  },
+  "LineCallout": {
+    "mo_ta": "Kẻ line chú thích: 1 mẫu đường kẻ có sẵn của brand (do-hoa-dong/, va fx-import; xem ảnh _preview-ke-line.jpg) — chấm đặt tại (x, y), đường kẻ vẽ ra, nhãn chữ ở đầu kia, cuối tự rút về.",
+    "vi_du_mo_ta": [
+      "kẻ line chỉ vào sản phẩm kèm chữ",
+      "đường kẻ chú thích bên cạnh người nói"
+    ],
+    "duration": 3.0,
+    "hideCaptions": false,
+    "props": {
+      "asset": {
+        "type": "string",
+        "mo_ta": "Id mẫu trong va fx-list (vd \"ke-line/03-1\"); bỏ trống = mẫu đầu tiên.",
+        "default": ""
+      },
+      "x": {
+        "type": "number",
+        "default": 0.3,
+        "mo_ta": "Vị trí CHẤM (0–1 ngang) — chỗ cần chỉ vào."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.45,
+        "mo_ta": "Vị trí chấm (0–1 dọc)."
+      },
+      "scale": {
+        "type": "number",
+        "default": 0.9,
+        "mo_ta": "Bề rộng mẫu so với bề ngang khung (mẫu ngang 16:9)."
+      },
+      "text": {
+        "type": "string",
+        "mo_ta": "Nhãn ở đầu kia đường kẻ (\\n xuống dòng).",
+        "default": ""
+      },
+      "subtext": {
+        "type": "string",
+        "mo_ta": "Dòng nhỏ dưới nhãn (màu của line).",
+        "default": ""
+      },
+      "size": {
+        "type": "number",
+        "default": 64,
+        "mo_ta": "Cỡ chữ nhãn."
+      },
+      "color": {
+        "type": "string",
+        "mo_ta": "Màu đường kẻ.",
+        "default": "white"
+      },
+      "weight": {
+        "type": "number",
+        "default": 2.5,
+        "mo_ta": "Làm dày nét (px)."
+      },
+      "glow": {
+        "type": "number",
+        "default": 8,
+        "mo_ta": "Độ phát sáng (px)."
+      }
+    },
+    "vi_du_props": {
+      "x": 0.12,
+      "y": 0.42,
+      "text": "Claude dựng\nvideo",
+      "subtext": "chỉ 1 câu lệnh"
+    }
+  },
+  "BrandIcon": {
+    "mo_ta": "Icon thương hiệu (Claude, Facebook, Meta, TikTok, Google Drive, Google Sheets, Instagram, YouTube) trong huy hiệu tròn trắng, nảy vào rồi nhún và lắc nhẹ. Dùng khi người nói nhắc tới nền tảng/công cụ đó.",
+    "vi_du_mo_ta": [
+      "hiện icon Claude ở góc",
+      "icon TikTok và Facebook khi nói tới fanpage"
+    ],
+    "duration": 2.5,
+    "hideCaptions": false,
+    "props": {
+      "name": {
+        "type": "enum",
+        "values": [
+          "claude",
+          "facebook",
+          "meta",
+          "tiktok",
+          "googledrive",
+          "googlesheets",
+          "instagram",
+          "youtube"
+        ],
+        "default": "claude"
+      },
+      "x": {
+        "type": "number",
+        "default": 0.85,
+        "mo_ta": "Vị trí ngang 0–1."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.12
+      },
+      "size": {
+        "type": "number",
+        "default": 110
+      },
+      "delay": {
+        "type": "number",
+        "default": 0,
+        "mo_ta": "Trễ (giây) để các icon vào lần lượt."
+      }
+    },
+    "vi_du_props": {
+      "name": "claude",
+      "x": 0.85,
+      "y": 0.12
+    }
+  },
+  "MarkBox": {
+    "mo_ta": "Khung viền phát sáng nhấp nháy chỉ vào chỗ cần xem trên màn hình/B-roll (toạ độ 0–1 theo khung hình).",
+    "vi_du_mo_ta": [
+      "khoanh vào danh sách lệnh",
+      "khung hồng quanh mục Giới hạn"
+    ],
+    "duration": 3.0,
+    "hideCaptions": false,
+    "props": {
+      "x": {
+        "type": "number",
+        "default": 0.1,
+        "mo_ta": "Góc trái, 0–1."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.5
+      },
+      "w": {
+        "type": "number",
+        "default": 0.5
+      },
+      "h": {
+        "type": "number",
+        "default": 0.2
+      },
+      "color": {
+        "type": "enum",
+        "values": [
+          "primary",
+          "highlight",
+          "dark",
+          "white"
+        ],
+        "default": "highlight"
+      },
+      "thickness": {
+        "type": "number",
+        "default": 6
+      },
+      "radius": {
+        "type": "number",
+        "default": 18
+      }
+    },
+    "vi_du_props": {
+      "x": 0.2,
+      "y": 0.5,
+      "w": 0.6,
+      "h": 0.2
+    }
+  },
+  "SectionTitle": {
+    "mo_ta": "Tiêu đề cho từng cảnh minh hoạ (ví dụ 'BƯỚC 1' + dòng phụ): chữ nghiêng đậm, hiện kiểu glitch lệch màu rồi ổn định.",
+    "vi_du_mo_ta": [
+      "tiêu đề Bước 1 phía trên màn hình",
+      "tên mục kèm dòng phụ"
+    ],
+    "duration": 3.0,
+    "hideCaptions": false,
+    "props": {
+      "big": {
+        "type": "string",
+        "required": true
+      },
+      "sub": {
+        "type": "string",
+        "default": ""
+      },
+      "y": {
+        "type": "number",
+        "default": 0.11
+      },
+      "size": {
+        "type": "number",
+        "default": 112
+      }
+    },
+    "vi_du_props": {
+      "big": "BƯỚC 1",
+      "sub": "Gõ / để gọi agent"
+    }
+  },
+  "Sticker": {
+    "mo_ta": "Sticker emoji hoặc sao pixel nảy vào, lắc nhẹ — điểm nhấn nhỏ ở góc.",
+    "vi_du_mo_ta": [
+      "emoji ✅ khi chốt ý",
+      "sao pixel ở đoạn mở"
+    ],
+    "duration": 2.5,
+    "hideCaptions": false,
+    "props": {
+      "kind": {
+        "type": "enum",
+        "values": [
+          "emoji",
+          "pixel"
+        ],
+        "default": "emoji"
+      },
+      "emoji": {
+        "type": "string",
+        "default": "✅"
+      },
+      "x": {
+        "type": "number",
+        "default": 0.85
+      },
+      "y": {
+        "type": "number",
+        "default": 0.25
+      },
+      "size": {
+        "type": "number",
+        "default": 120
+      },
+      "rotate": {
+        "type": "number",
+        "default": 0
+      }
+    },
+    "vi_du_props": {
+      "kind": "emoji",
+      "emoji": "✅"
+    }
+  },
+  "PillStack": {
+    "mo_ta": "Nhãn bo tròn hiện lần lượt ĐÚNG LÚC nói từ đó và cộng dồn thành danh sách cạnh người nói (liệt kê ý mà vẫn giữ mặt trên khung). Neo word_from vào từ của nhãn đầu; 'at' = giây lệch của từng nhãn.",
+    "vi_du_mo_ta": [
+      "liệt kê nghiên cứu, lên ý tưởng, lập kế hoạch thành nhãn cộng dồn",
+      "pill hiện theo từng từ bên trái"
+    ],
+    "duration": 4.0,
+    "hideCaptions": false,
+    "props": {
+      "items": {
+        "type": "string[]",
+        "required": true
+      },
+      "at": {
+        "type": "number[]",
+        "default": [],
+        "mo_ta": "Giây (tính từ đầu đồ hoạ) mỗi nhãn hiện; bỏ trống = cách đều theo stagger."
+      },
+      "stagger": {
+        "type": "number",
+        "default": 0.6
+      },
+      "colors": {
+        "type": "string[]",
+        "default": [
+          "cyan"
+        ],
+        "mo_ta": "Khoá màu brand xoay vòng cho từng nhãn (cyan, primary, white, highlight…)."
+      },
+      "x": {
+        "type": "number",
+        "default": 0.06,
+        "mo_ta": "Mép neo 0–1 (align=right thì là mép phải)."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.2,
+        "mo_ta": "Mép trên của chồng nhãn 0–1."
+      },
+      "align": {
+        "type": "enum",
+        "values": [
+          "left",
+          "right",
+          "center"
+        ],
+        "default": "left"
+      },
+      "size": {
+        "type": "number",
+        "default": 46
+      }
+    },
+    "vi_du_props": {
+      "items": [
+        "nghiên cứu",
+        "lên ý tưởng",
+        "lập kế hoạch"
+      ],
+      "colors": [
+        "cyan",
+        "primary",
+        "white"
+      ]
+    }
+  },
+  "BigStat": {
+    "mo_ta": "Chữ/số to viền trắng dày đặt cạnh người nói (5 năm, +1.000 học viên…), kèm nhãn phụ bo tròn bên dưới. Phụ đề vẫn chạy.",
+    "vi_du_mo_ta": [
+      "số 5 năm to bên trái kèm nhãn nhỏ",
+      "+1000 học viên"
+    ],
+    "duration": 3.0,
+    "hideCaptions": false,
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "sub": {
+        "type": "string",
+        "default": ""
+      },
+      "color": {
+        "type": "string",
+        "default": "secondary",
+        "mo_ta": "Màu chữ to (khoá brand.colors)."
+      },
+      "subColor": {
+        "type": "string",
+        "default": "highlight"
+      },
+      "x": {
+        "type": "number",
+        "default": 0.06
+      },
+      "y": {
+        "type": "number",
+        "default": 0.3
+      },
+      "align": {
+        "type": "enum",
+        "values": [
+          "left",
+          "right",
+          "center"
+        ],
+        "default": "left"
+      },
+      "size": {
+        "type": "number",
+        "default": 140
+      },
+      "stroke": {
+        "type": "number",
+        "default": 14
+      }
+    },
+    "vi_du_props": {
+      "text": "5 năm",
+      "sub": "social media marketing"
+    }
+  },
+  "BrandBoard": {
+    "mo_ta": "Màn nền phẳng màu brand phủ toàn khung: tiêu đề + ảnh/ảnh chụp màn hình (file trong dự án) trong khung trắng bo góc, hiện lần lượt (đếm module, vai trò, bằng chứng).",
+    "vi_du_mo_ta": [
+      "nền tím với 3 ảnh vai trò hiện dần",
+      "lưới thumbnail 8 module hiện 3 → 6 → 8"
+    ],
+    "duration": 4.0,
+    "hideCaptions": true,
+    "props": {
+      "title": {
+        "type": "string",
+        "default": ""
+      },
+      "titleColor": {
+        "type": "string",
+        "default": "secondary"
+      },
+      "titleSize": {
+        "type": "number",
+        "default": 84
+      },
+      "titleY": {
+        "type": "number",
+        "default": 0.1
+      },
+      "images": {
+        "type": "object[]",
+        "required": true,
+        "mo_ta": "[{file: 'input/broll/a.png', label?: 'Content creator'}] — đường dẫn trong dự án."
+      },
+      "at": {
+        "type": "number[]",
+        "default": []
+      },
+      "stagger": {
+        "type": "number",
+        "default": 0.5
+      },
+      "cols": {
+        "type": "number",
+        "default": 0,
+        "mo_ta": "0 = tự chọn theo số ảnh."
+      },
+      "ratio": {
+        "type": "number",
+        "default": 1.25,
+        "mo_ta": "Cao/rộng của ảnh."
+      },
+      "y": {
+        "type": "number",
+        "default": 0.52,
+        "mo_ta": "Tâm khối ảnh khi KHÔNG có tiêu đề; có tiêu đề thì ảnh xếp ngay dưới tiêu đề."
+      },
+      "background": {
+        "type": "string",
+        "default": "primary"
+      },
+      "radius": {
+        "type": "number",
+        "default": 24
+      }
+    },
+    "vi_du_props": {
+      "title": "3 vai trò",
+      "images": []
+    }
+  }
+}

@@ -1,0 +1,493 @@
+﻿<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F6F3E8;
+      font-family: 'Nunito', sans-serif;
+      perspective: 2200px;
+    }
+    .book-page {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      transform-origin: left center;
+      backface-visibility: hidden;
+      background: #F6F3E8;
+    }
+    .page-art {
+      position: absolute;
+      top: -54px;
+      left: -96px;
+      width: 2112px;
+      height: 1188px;
+      object-fit: cover;
+      will-change: transform;
+    }
+    /* Page 6 Multi-layer 2.5D Cutout Animation */
+    .p6-bg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .p6-foal {
+      position: absolute;
+      left: 260px;
+      top: 170px;
+      width: 765px;
+      height: 800px;
+      transform-origin: 55% 88%;
+      z-index: 15;
+    }
+    .p6-broom {
+      position: absolute;
+      left: 1110px;
+      top: 85px;
+      width: 662px;
+      height: 825px;
+      transform-origin: 48% 72%;
+      z-index: 20;
+    }
+    /* Hand-inked 2D animated overlay accents (strictly rustic dip-pen ink, zero AI glow) */
+    .ink-fx {
+      position: absolute;
+      pointer-events: none;
+      z-index: 28;
+    }
+    /* Subtle center book spine shadow */
+    .book-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 110px;
+      margin-left: -55px;
+      background: linear-gradient(90deg,
+        rgba(38, 28, 16, 0) 0%,
+        rgba(38, 28, 16, 0.11) 44%,
+        rgba(24, 16, 8, 0.19) 50%,
+        rgba(38, 28, 16, 0.09) 56%,
+        rgba(38, 28, 16, 0) 100%);
+      pointer-events: none;
+      z-index: 40;
+    }
+    .book-vignette {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 75px rgba(42, 30, 16, 0.18);
+      pointer-events: none;
+      z-index: 42;
+    }
+    /* Opening Storybook Title Banner */
+    .opening-title {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      width: 900px;
+      margin-left: -450px;
+      background: rgba(252, 251, 247, 0.92);
+      border: 3px solid #1B4332;
+      box-shadow: 0 12px 30px rgba(24, 38, 30, 0.16);
+      border-radius: 20px;
+      padding: 20px 36px;
+      text-align: center;
+      z-index: 55;
+    }
+    .opening-sub {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 3.5px;
+      color: #8B5A32;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .opening-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 54px;
+      font-weight: 800;
+      color: #1B4332;
+      line-height: 1.15;
+    }
+    /* Persistent Top-Left Brand Logo */
+    .brand-logo {
+      position: absolute;
+      top: 28px;
+      left: 34px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px solid #FCFBF7;
+      box-shadow: 0 8px 22px rgba(20, 34, 28, 0.30);
+      z-index: 70;
+      pointer-events: none;
+    }
+    /* Storybook Subtitle Ribbon */
+    .caption-bar {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      bottom: 34px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 65;
+    }
+    .cap-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      display: inline-block;
+      margin: 0 auto;
+      background: rgba(252, 251, 247, 0.92);
+      border: 2px solid rgba(27, 67, 50, 0.24);
+      box-shadow: 0 8px 22px rgba(19, 34, 28, 0.16);
+      border-radius: 18px;
+      padding: 14px 34px;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.32;
+      color: #13221C;
+    }
+    /* Closing Book Cover */
+    .end-cover {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, #FCFBF7 0%, #EDE6D6 58%, #DCE8D8 100%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .end-frame {
+      border: 4px solid #1B4332;
+      box-shadow: 0 0 0 10px #FCFBF7, 0 24px 56px rgba(27, 67, 50, 0.18);
+      border-radius: 28px;
+      padding: 58px 110px;
+      background: rgba(252, 251, 247, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .end-logo {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 6px solid #FCFBF7;
+      box-shadow: 0 16px 34px rgba(27, 67, 50, 0.24);
+      margin-bottom: 28px;
+    }
+    .end-kicker {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #8B5A32;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .end-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 800;
+      color: #1B4332;
+      margin-bottom: 10px;
+    }
+    .end-story {
+      font-size: 30px;
+      font-weight: 700;
+      color: #4A5D52;
+    }
+  </style>
+
+  <div id="root" data-composition-id="storybook" data-width="1920" data-height="1080">
+
+    <!-- PAGE 1: Meadow Gallop + Hand-inked Fluttering Butterflies -->
+    <div id="p1" class="book-page" style="z-index: 10;">
+      <img id="a1" class="page-art" src="assets/images/page01.jpg" alt="Trang 1" />
+      <svg id="fx-b1" class="ink-fx" style="left: 420px; top: 270px; width: 64px;" viewBox="0 0 64 64" data-layout-ignore="true">
+        <path d="M32,34 C18,16 6,24 14,38 C20,46 30,42 32,36 C34,42 44,46 50,38 C58,24 46,16 32,34 Z" fill="#E6C97A" stroke="#2D241C" stroke-width="2.5"/>
+        <line x1="32" y1="24" x2="32" y2="44" stroke="#2D241C" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <svg id="fx-b2" class="ink-fx" style="left: 1320px; top: 320px; width: 52px;" viewBox="0 0 64 64" data-layout-ignore="true">
+        <path d="M32,34 C18,16 6,24 14,38 C20,46 30,42 32,36 C34,42 44,46 50,38 C58,24 46,16 32,34 Z" fill="#C9D8B6" stroke="#2D241C" stroke-width="2.5"/>
+        <line x1="32" y1="24" x2="32" y2="44" stroke="#2D241C" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- PAGE 2: Restless Morning in Barn -->
+    <div id="p2" class="book-page" style="z-index: 11;">
+      <img id="a2" class="page-art" src="assets/images/page02.jpg" alt="Trang 2" />
+    </div>
+
+    <!-- PAGE 3: Hot Dusty Itchy Night + Hand-inked Hay Dust Puffs -->
+    <div id="p3" class="book-page" style="z-index: 12;">
+      <img id="a3" class="page-art" src="assets/images/page03.jpg" alt="Trang 3" />
+      <svg id="fx-dust1" class="ink-fx" style="left: 1160px; top: 430px; width: 120px;" viewBox="0 0 120 90" data-layout-ignore="true">
+        <path d="M28,64 C12,64 10,44 24,38 C22,20 48,14 62,26 C78,16 102,26 98,46 C108,54 102,68 86,68 Z" fill="#EFE6CE" stroke="#3B2E22" stroke-width="2.5" stroke-dasharray="6 4"/>
+      </svg>
+      <svg id="fx-dust2" class="ink-fx" style="left: 560px; top: 390px; width: 95px;" viewBox="0 0 120 90" data-layout-ignore="true">
+        <path d="M28,64 C12,64 10,44 24,38 C22,20 48,14 62,26 C78,16 102,26 98,46 C108,54 102,68 86,68 Z" fill="#EFE6CE" stroke="#3B2E22" stroke-width="2.5" stroke-dasharray="5 4"/>
+      </svg>
+    </div>
+
+    <!-- PAGE 4: Sleepy Neighbor Horses + Hand-inked Sleepy Zzz -->
+    <div id="p4" class="book-page" style="z-index: 13;">
+      <img id="a4" class="page-art" src="assets/images/page04.jpg" alt="Trang 4" />
+      <svg id="fx-sigh" class="ink-fx" style="left: 1180px; top: 150px; width: 140px;" viewBox="0 0 140 120" data-layout-ignore="true">
+        <text x="20" y="92" font-family="Nunito, sans-serif" font-size="34" font-weight="800" fill="#4A3D31">z</text>
+        <text x="58" y="64" font-family="Nunito, sans-serif" font-size="42" font-weight="800" fill="#4A3D31">z</text>
+        <text x="98" y="36" font-family="Nunito, sans-serif" font-size="28" font-weight="800" fill="#4A3D31">z</text>
+      </svg>
+    </div>
+
+    <!-- PAGE 5: Kind Farmer & Whisk Broom on Loft -->
+    <div id="p5" class="book-page" style="z-index: 14;">
+      <img id="a5" class="page-art" src="assets/images/page05.jpg" alt="Trang 5" />
+    </div>
+
+    <!-- PAGE 6: FULL 3-LAYER 2.5D CUTOUT ANIMATION (Approved Clean Cutouts!) -->
+    <div id="p6" class="book-page" style="z-index: 15;">
+      <img class="p6-bg" src="assets/images/p6_paper_bg_clean.jpg" alt="Nền giấy kem" data-layout-ignore="true" />
+      <img id="p6-foal" class="p6-foal" src="assets/images/p6_foal_clean2.png" alt="Chú ngựa lắng nghe" />
+      <img id="p6-broom" class="p6-broom" src="assets/images/p6_broom_clean2.png" alt="Chiếc chổi xòe thì thầm" />
+      <svg id="p6-whisper" class="ink-fx" style="left: 930px; top: 255px; width: 170px;" viewBox="0 0 170 140" data-layout-ignore="true">
+        <path d="M135,55 Q105,40 82,58" fill="none" stroke="#3B2E22" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/>
+        <path d="M125,82 Q92,70 64,90" fill="none" stroke="#3B2E22" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 8"/>
+        <circle cx="52" cy="68" r="4" fill="#3B2E22"/>
+        <circle cx="42" cy="96" r="3" fill="#3B2E22"/>
+      </svg>
+    </div>
+
+    <!-- PAGE 7: Trying So Hard to Stand Still -->
+    <div id="p7" class="book-page" style="z-index: 16;">
+      <img id="a7" class="page-art" src="assets/images/page07.jpg" alt="Trang 7" />
+    </div>
+
+    <!-- PAGE 8: Farmer Gently Brushing + Hand-inked Comfort Hearts -->
+    <div id="p8" class="book-page" style="z-index: 17;">
+      <img id="a8" class="page-art" src="assets/images/page08.jpg" alt="Trang 8" />
+      <svg id="fx-heart1" class="ink-fx" style="left: 1090px; top: 320px; width: 46px;" viewBox="0 0 48 48" data-layout-ignore="true">
+        <path d="M24,40 C12,30 6,22 10,14 C14,8 21,10 24,16 C27,10 34,8 38,14 C42,22 36,30 24,40 Z" fill="#D98A6C" stroke="#2D241C" stroke-width="2.5"/>
+      </svg>
+      <svg id="fx-heart2" class="ink-fx" style="left: 1170px; top: 260px; width: 34px;" viewBox="0 0 48 48" data-layout-ignore="true">
+        <path d="M24,40 C12,30 6,22 10,14 C14,8 21,10 24,16 C27,10 34,8 38,14 C42,22 36,30 24,40 Z" fill="#E6C97A" stroke="#2D241C" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <!-- PAGE 9: Peaceful Sleep + Gentle Hand-inked Zzz -->
+    <div id="p9" class="book-page" style="z-index: 18;">
+      <img id="a9" class="page-art" src="assets/images/page09.jpg" alt="Trang 9" />
+      <svg id="fx-sleepz" class="ink-fx" style="left: 840px; top: 310px; width: 150px;" viewBox="0 0 150 130" data-layout-ignore="true">
+        <text x="16" y="102" font-family="Nunito, sans-serif" font-size="32" font-weight="800" fill="#3B2E22">z</text>
+        <text x="58" y="70" font-family="Nunito, sans-serif" font-size="40" font-weight="800" fill="#3B2E22">z</text>
+        <text x="104" y="38" font-family="Nunito, sans-serif" font-size="28" font-weight="800" fill="#3B2E22">z</text>
+      </svg>
+    </div>
+
+    <!-- PAGE 10: Happy Balanced Ending + Flying Ink Birds -->
+    <div id="p10" class="book-page" style="z-index: 19;">
+      <img id="a10" class="page-art" src="assets/images/page10.jpg" alt="Trang 10" />
+      <svg id="fx-b3" class="ink-fx" style="left: 480px; top: 240px; width: 58px;" viewBox="0 0 64 64" data-layout-ignore="true">
+        <path d="M32,34 C18,16 6,24 14,38 C20,46 30,42 32,36 C34,42 44,46 50,38 C58,24 46,16 32,34 Z" fill="#E6C97A" stroke="#2D241C" stroke-width="2.5"/>
+        <line x1="32" y1="24" x2="32" y2="44" stroke="#2D241C" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="book-spine" data-layout-ignore="true"></div>
+    <div class="book-vignette" data-layout-ignore="true"></div>
+
+    <!-- Opening Title Banner -->
+    <div id="open-title" class="opening-title">
+      <div class="opening-sub">CHUYỆN CHỮA LÀNH STEINER</div>
+      <div class="opening-main">Chú Ngựa Con Màu Đỏ</div>
+    </div>
+
+    <!-- Persistent Top-Left Logo -->
+    <img id="corner-logo" class="brand-logo" src="assets/images/logo.png" alt="Logo Võ Hằng" data-layout-ignore="true" />
+
+    <!-- Captions synchronized with Vo Hang's real voice (117.5s) -->
+    <div class="caption-bar" data-layout-allow-caption-zone="true">
+      <div id="c1" class="cap-line">Ngày xửa ngày xưa, có một chú ngựa con màu đỏ.</div>
+      <div id="c2" class="cap-line">Khốp khốp khốp hự, khốp khốp khốp hây!</div>
+      <div id="c3" class="cap-line">Chú yêu nhất là được chạy thả phanh trên cánh đồng cỏ xanh suốt ngày dài.</div>
+      <div id="c4" class="cap-line">Mỗi sáng trong chuồng, bốn cái chân bé nhỏ cũng chỉ muốn nhún nhảy,</div>
+      <div id="c5" class="cap-line">tung vó thật cao để sớm được ùa ra nắng gió.</div>
+
+      <div id="c6" class="cap-line">Nhưng khi mùa hè về, cỏ trên đồng khô giòn,</div>
+      <div id="c7" class="cap-line">bụi bám bay đầy bộ lông làm da chú nóng bừng và ngứa ngáy.</div>
+      <div id="c8" class="cap-line">Đêm nào chú cũng lăn qua lăn lại, gãi rồi tung vó cồm cộp, chẳng tài nào chợp mắt nổi.</div>
+      <div id="c9" class="cap-line">Những người bạn ngựa bên cạnh khẽ thở dài: giá mà ngựa đỏ biết nằm yên một chút để cả chuồng còn ngủ ngon.</div>
+
+      <div id="c10" class="cap-line">Bác nông dân thương chú lắm, muốn chải sạch bụi cho chú, nhưng chú cứ đá chân mãi nên bác chẳng dám lại gần.</div>
+      <div id="c11" class="cap-line">Đêm ấy, một chiếc chổi xòe hiền lành trên gác chuồng khẽ nghiêng mình thì thầm:</div>
+      <div id="c12" class="cap-line">“Ngựa con đỏ ơi, nghe này, tớ có một bí mật dành cho cậu đấy.”</div>
+      <div id="c13" class="cap-line">“Nếu cuối ngày cậu chịu đứng thật yên, bác nông dân sẽ đến chải lông cho cậu đấy!”</div>
+
+      <div id="c14" class="cap-line">Chiều hôm sau, ngựa con về chuồng thật sớm. Giữ yên bốn cái chân quen chạy nhảy thật chẳng dễ chút nào.</div>
+      <div id="c15" class="cap-line">Chú hít một hơi, khẽ nhủ với đôi chân của mình: “Chân ơi, làm ơn đứng yên nhé, làm ơn đứng yên!”</div>
+      <div id="c16" class="cap-line">Thấy chú đứng ngoan, bác nông dân mỉm cười lại gần, nhẹ nhàng chải từng đường trên lưng, trên cổ, rồi xuống cả bốn chân.</div>
+      <div id="c17" class="cap-line">Ôi chao, êm ái làm sao, mọi vết ngứa dần dần tan biến hết.</div>
+
+      <div id="c18" class="cap-line">Đêm ấy, chú ngựa con màu đỏ cuộn mình trong ổ rơm vàng, ngủ một giấc thật sâu và thật ngon.</div>
+      <div id="c19" class="cap-line">Từ đó về sau, ban ngày chú vẫn thỏa thích phi trên cánh đồng cỏ: Khốp khốp khốp hự, khốp khốp khốp hây!</div>
+      <div id="c20" class="cap-line">Và mỗi khi chiều xuống, chú luôn biết cách đứng yên để đón nhận sự chăm sóc dịu dàng.</div>
+    </div>
+
+    <!-- Closing Book Cover -->
+    <div id="end-cover" class="end-cover">
+      <div id="end-frame" class="end-frame">
+        <img class="end-logo" src="assets/images/logo.png" alt="Logo Võ Hằng" />
+        <div class="end-kicker">CHUYỆN CHỮA LÀNH STEINER</div>
+        <div class="end-brand">VÕ HẰNG · MẸ XANH LÁ</div>
+        <div class="end-story">Chú Ngựa Con Màu Đỏ</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    for (let i = 2; i <= 10; i++) tl.set(`#p${i}`, { autoAlpha: 0 }, 0);
+    tl.set("#end-cover", { autoAlpha: 0 }, 0);
+
+    function turnToPage(pageSel, t) {
+      tl.fromTo(pageSel,
+        { autoAlpha: 0, rotationY: 28, x: 140, scale: 0.98 },
+        { autoAlpha: 1, rotationY: 0, x: 0, scale: 1, duration: 0.95, ease: "power3.out" },
+        t
+      );
+    }
+
+    // Opening title
+    tl.fromTo("#open-title", { y: -30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "power2.out" }, 0.15);
+    tl.to("#open-title", { y: -20, autoAlpha: 0, duration: 0.65, ease: "power2.in" }, 3.85);
+
+    // PAGE 1 (0 -> 14.0s): Joyful bounce + fluttering hand-inked butterflies
+    tl.fromTo("#a1", { scale: 1.03, x: 38, y: 0 }, { scale: 1.10, x: -42, y: 0, duration: 14.0, ease: "none" }, 0);
+    for (let i = 0; i < 8; i++) {
+      const bt = 3.8 + i * 0.72;
+      tl.to("#a1", { y: -18, rotation: 0.9, duration: 0.34, ease: "sine.out" }, bt);
+      tl.to("#a1", { y: 4, rotation: -0.6, duration: 0.34, ease: "sine.in" }, bt + 0.34);
+    }
+    tl.fromTo("#fx-b1", { x: -60, y: 40, rotation: -12, autoAlpha: 0 }, { x: 260, y: -70, rotation: 18, autoAlpha: 0.92, duration: 13.0, ease: "sine.inOut" }, 0.5);
+    tl.fromTo("#fx-b2", { x: 80, y: 30, rotation: 10, autoAlpha: 0 }, { x: -240, y: -55, rotation: -15, autoAlpha: 0.9, duration: 13.0, ease: "sine.inOut" }, 1.0);
+
+    // PAGE 2 (14.0 -> 23.8s): Eager morning rearing bounce
+    turnToPage("#p2", 14.0);
+    tl.fromTo("#a2", { scale: 1.03, x: -25, y: 10 }, { scale: 1.09, x: 20, y: -12, duration: 9.8, ease: "sine.inOut" }, 14.0);
+    for (let i = 0; i < 6; i++) {
+      const bt = 15.2 + i * 1.25;
+      tl.to("#a2", { y: -22, rotation: -1.0, duration: 0.55, ease: "sine.out" }, bt);
+      tl.to("#a2", { y: 6, rotation: 0.7, duration: 0.55, ease: "sine.in" }, bt + 0.55);
+    }
+
+    // PAGE 3 (23.8 -> 38.6s): Itchy kicking wiggle + ink dust puffs
+    turnToPage("#p3", 23.8);
+    tl.fromTo("#a3", { scale: 1.04, x: 0, y: 0 }, { scale: 1.11, x: -16, y: -8, duration: 14.8, ease: "sine.inOut" }, 23.8);
+    for (let i = 0; i < 12; i++) {
+      const bt = 25.0 + i * 1.05;
+      tl.to("#a3", { rotation: 1.2, y: -12, duration: 0.48, ease: "sine.inOut" }, bt);
+      tl.to("#a3", { rotation: -1.2, y: 6, duration: 0.48, ease: "sine.inOut" }, bt + 0.48);
+    }
+    tl.fromTo("#fx-dust1", { scale: 0.4, y: 40, autoAlpha: 0 }, { scale: 1.15, y: -85, x: 45, autoAlpha: 0.82, duration: 12.5, ease: "sine.out" }, 26.2);
+    tl.fromTo("#fx-dust2", { scale: 0.4, y: 30, autoAlpha: 0 }, { scale: 1.1, y: -70, x: -40, autoAlpha: 0.78, duration: 12.0, ease: "sine.out" }, 27.0);
+
+    // PAGE 4 (38.6 -> 46.0s): Sleepy neighbors sighing + gentle Zzz
+    turnToPage("#p4", 38.6);
+    tl.fromTo("#a4", { scale: 1.05, x: 40, y: -6 }, { scale: 1.08, x: -38, y: 6, duration: 7.4, ease: "sine.inOut" }, 38.6);
+    tl.fromTo("#fx-sigh", { y: 24, autoAlpha: 0 }, { y: -32, autoAlpha: 0.85, duration: 6.5, ease: "sine.inOut" }, 39.2);
+
+    // PAGE 5 (46.0 -> 58.2s): Pan from farmer on left to whisk broom on right loft
+    turnToPage("#p5", 46.0);
+    tl.fromTo("#a5", { scale: 1.09, x: 56, y: 10 }, { scale: 1.11, x: -56, y: -16, duration: 12.2, ease: "sine.inOut" }, 46.0);
+
+    // PAGE 6 (58.2 -> 68.2s): FULL 3-LAYER 2.5D CUTOUT ANIMATION!
+    turnToPage("#p6", 58.2);
+    tl.fromTo("#p6-broom", { rotation: 3, x: 24, y: 0 }, { rotation: -6, x: -12, y: 6, duration: 1.1, ease: "power2.out" }, 58.3);
+    [59.6, 60.9, 62.3, 63.7, 65.1, 66.4].forEach((t) => {
+      tl.to("#p6-broom", { rotation: -10, y: 12, duration: 0.55, ease: "sine.inOut" }, t);
+      tl.to("#p6-broom", { rotation: -5, y: 4, duration: 0.55, ease: "sine.inOut" }, t + 0.55);
+    });
+    tl.to("#p6-broom", { rotation: -2, x: 0, y: 0, duration: 0.7, ease: "power2.inOut" }, 67.4);
+
+    tl.fromTo("#p6-foal", { rotation: 0, scaleY: 1, y: 0 }, { rotation: 2.8, scaleY: 1.02, y: -6, duration: 1.4, ease: "sine.inOut" }, 58.6);
+    tl.to("#p6-foal", { rotation: 1.2, scaleY: 0.99, y: 2, duration: 1.4, ease: "sine.inOut" }, 60.0);
+    tl.to("#p6-foal", { rotation: 3.4, scaleY: 1.025, y: -8, duration: 1.5, ease: "sine.inOut" }, 61.4);
+    tl.to("#p6-foal", { rotation: -2.2, scaleY: 1.04, y: -18, duration: 0.65, ease: "back.out(1.6)" }, 63.6);
+    tl.to("#p6-foal", { rotation: 2.0, scaleY: 1.0, y: 0, duration: 0.8, ease: "sine.inOut" }, 64.3);
+    tl.to("#p6-foal", { rotation: -1.5, scaleY: 1.03, y: -12, duration: 0.7, ease: "sine.inOut" }, 65.4);
+    tl.to("#p6-foal", { rotation: 1.0, scaleY: 1.0, y: 0, duration: 1.2, ease: "sine.inOut" }, 66.2);
+
+    tl.fromTo("#p6-whisper", { autoAlpha: 0, scale: 0.7, x: 18 }, { autoAlpha: 0.85, scale: 1, x: 0, duration: 0.5 }, 59.0);
+    tl.to("#p6-whisper", { autoAlpha: 0.35, scale: 0.9, duration: 0.6 }, 60.4);
+    tl.to("#p6-whisper", { autoAlpha: 0.9, scale: 1.06, duration: 0.6 }, 61.4);
+    tl.to("#p6-whisper", { autoAlpha: 0.4, scale: 0.92, duration: 0.6 }, 63.0);
+    tl.to("#p6-whisper", { autoAlpha: 0.9, scale: 1.08, duration: 0.6 }, 64.0);
+    tl.to("#p6-whisper", { autoAlpha: 0, duration: 0.5 }, 67.4);
+
+    // PAGE 7 (68.2 -> 81.0s): Nervous wiggle then COMPLETELY STILL on "Làm ơn đứng yên!"
+    turnToPage("#p7", 68.2);
+    tl.fromTo("#a7", { scale: 1.03, x: 16, y: 0 }, { scale: 1.10, x: -12, y: -8, duration: 12.8, ease: "power1.inOut" }, 68.2);
+    for (let i = 0; i < 6; i++) {
+      const bt = 70.0 + i * 0.62;
+      tl.to("#a7", { rotation: 0.8, duration: 0.28, ease: "sine.inOut" }, bt);
+      tl.to("#a7", { rotation: -0.8, duration: 0.28, ease: "sine.inOut" }, bt + 0.28);
+    }
+    tl.to("#a7", { rotation: 0, duration: 0.6, ease: "power2.out" }, 74.2);
+
+    // PAGE 8 (81.0 -> 93.5s): Gentle brushing sway + floating hand-inked comfort hearts
+    turnToPage("#p8", 81.0);
+    tl.fromTo("#a8", { scale: 1.04, x: -28, y: 8 }, { scale: 1.10, x: 22, y: -8, duration: 12.5, ease: "sine.inOut" }, 81.0);
+    for (let i = 0; i < 5; i++) {
+      const bt = 82.0 + i * 2.1;
+      tl.to("#a8", { rotation: 0.55, duration: 1.0, ease: "sine.inOut" }, bt);
+      tl.to("#a8", { rotation: -0.45, duration: 1.0, ease: "sine.inOut" }, bt + 1.0);
+    }
+    tl.fromTo("#fx-heart1", { y: 30, scale: 0.5, autoAlpha: 0 }, { y: -70, scale: 1.05, autoAlpha: 0.9, duration: 8.0, ease: "sine.out" }, 84.5);
+    tl.fromTo("#fx-heart2", { y: 24, scale: 0.5, autoAlpha: 0 }, { y: -85, scale: 1.0, autoAlpha: 0.85, duration: 7.5, ease: "sine.out" }, 85.8);
+
+    // PAGE 9 (93.5 -> 103.5s): Peaceful sleep breathing + floating ink Zzz
+    turnToPage("#p9", 93.5);
+    tl.fromTo("#a9", { scale: 1.04, x: 20, y: 8 }, { scale: 1.09, x: -20, y: -10, duration: 10.0, ease: "sine.inOut" }, 93.5);
+    tl.fromTo("#fx-sleepz", { y: 28, autoAlpha: 0 }, { y: -55, autoAlpha: 0.85, duration: 8.8, ease: "sine.inOut" }, 94.3);
+
+    // PAGE 10 (103.5 -> 113.5s): Happy meadow leap + fluttering butterfly
+    turnToPage("#p10", 103.5);
+    tl.fromTo("#a10", { scale: 1.03, x: 34, y: 0 }, { scale: 1.09, x: -38, y: 0, duration: 10.0, ease: "none" }, 103.5);
+    for (let i = 0; i < 6; i++) {
+      const bt = 104.8 + i * 0.72;
+      tl.to("#a10", { y: -16, rotation: 0.8, duration: 0.34, ease: "sine.out" }, bt);
+      tl.to("#a10", { y: 4, rotation: -0.5, duration: 0.34, ease: "sine.in" }, bt + 0.34);
+    }
+    tl.fromTo("#fx-b3", { x: -40, y: 30, rotation: -10, autoAlpha: 0 }, { x: 240, y: -60, rotation: 16, autoAlpha: 0.9, duration: 9.2, ease: "sine.inOut" }, 104.0);
+
+    // Captions
+    const caps = [
+      ["#c1",  0.30,  3.95], ["#c2",  4.05,  8.95], ["#c3",  9.05, 14.15], ["#c4", 14.25, 18.80], ["#c5", 18.90, 23.50],
+      ["#c6", 24.10, 27.60], ["#c7", 27.70, 32.00], ["#c8", 32.10, 38.90], ["#c9", 39.00, 45.65],
+      ["#c10", 46.30, 52.45], ["#c11", 52.55, 58.20], ["#c12", 58.30, 62.75], ["#c13", 62.85, 67.85],
+      ["#c14", 68.50, 74.20], ["#c15", 74.30, 80.95], ["#c16", 81.05, 88.50], ["#c17", 88.60, 93.15],
+      ["#c18", 93.80, 99.85], ["#c19", 99.95, 108.10], ["#c20", 108.20, 113.20]
+    ];
+    caps.forEach(([sel, s, e]) => {
+      tl.fromTo(sel, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.22 }, s);
+      tl.to(sel, { autoAlpha: 0, y: -6, duration: 0.20 }, e);
+    });
+
+    // Closing Book Cover (113.5 -> 117.5s)
+    tl.to("#corner-logo", { autoAlpha: 0, duration: 0.4 }, 113.4);
+    tl.fromTo("#end-cover", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.85, ease: "power2.out" }, 113.5);
+    tl.fromTo("#end-frame", { scale: 0.90, y: 24, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: 0.95, ease: "back.out(1.3)" }, 113.7);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["storybook"] = tl;
+  </script>
+</template>

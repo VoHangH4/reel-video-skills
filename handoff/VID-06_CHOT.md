@@ -53,3 +53,27 @@
 
 ### Bình luận #2 (Kéo tương tác thật)
 > Công việc hằng ngày của bạn có hay phải gửi email xác nhận hay nhắn lặp lại từng người kiểu này không?
+
+
+---
+
+## 3. Quà Tặng Sẵn Có Khi Khán Giả Gõ Từ Khóa "Form" (Bản v2 Đã Kiểm Định Tránh 3 Lỗi Hay Gặp Của Người Mới)
+
+```text
+Mình gửi bạn câu lệnh mẫu 0đ (đã cài sẵn các chốt tránh lỗi hay gặp) để bạn dán vào ChatGPT hoặc Gemini là ra ngay đoạn tự động gửi email xác nhận sau 5 giây cho Google Form của riêng bạn nhé:
+
+--- BẮT ĐẦU COPY CÂU LỆNH ---
+Mình đang có 1 Google Form nối sẵn sang Google Trang tính. Các cột tiêu đề trên Dòng 1 bảng tính của mình gồm: [Dấu thời gian, Họ tên, Email, Nội dung đăng ký]. *(Thay đúng tên cột trên bảng của bạn.)*
+
+Hãy viết giúp mình trọn bộ 1 file mã sạch duy nhất để dán vào Google Trang tính (Tiện ích mở rộng -> Apps Script) đáp ứng đủ 5 yêu cầu sau:
+1. Mỗi khi có người bấm Gửi Form, trong vòng 5 giây hệ thống tự gửi 1 lá Email HTML trình bày gọn đẹp, dễ đọc trên điện thoại từ chính Gmail của mình tới đúng địa chỉ ở cột Email.
+2. Trong email: gọi đúng tên người điền, tóm tắt lại các thông tin họ vừa điền thành bảng gọn, và có sẵn 1 nút bấm nổi bật dẫn tới link nhóm Zalo/tài liệu: [Dán link nhóm Zalo hoặc tài liệu của bạn vào đây].
+3. Tự tìm cột theo từ khóa tiêu đề ở Dòng 1 (KHÔNG khóa cứng số thứ tự cột để lỡ thêm/bớt câu hỏi trên Form vẫn không bị lỗi).
+4. Dùng LockService và tự tạo thêm cột "Trạng thái gửi Email" ở cuối bảng, ghi chữ "ĐÃ GỬI (dd/MM HH:mm)" sau khi gửi xong để khóa dòng đó lại, tuyệt đối không bao giờ gửi trùng 2 lần.
+5. Tạo thêm 1 hàm chạy thử riêng (gửi 1 email mẫu vào chính Gmail của mình) để mình bấm Chạy kiểm tra giao diện trước mà không bị lỗi thiếu dữ liệu Form.
+
+Sau khi viết mã xong, hướng dẫn mình đúng 4 bước ngắn gọn cho người không biết code: (1) Dán và lưu mã, (2) Chạy hàm thử & vượt màn hình cấp quyền lần đầu ("Nâng cao -> Đi tới... -> Cho phép"), (3) Cài biểu tượng Đồng hồ (Trình kích hoạt -> Sự kiện: Khi gửi biểu mẫu) để chạy tự động 5 giây, và (4) Cách xóa sạch khi không dùng nữa.
+--- KẾT THÚC COPY ---
+
+Nếu làm tới bước cấp quyền lần đầu hoặc dán vào bảng riêng bị vướng chỗ nào, bạn cứ chụp màn hình nhắn lại mình gỡ cho nhé.
+```

@@ -1,0 +1,621 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "stop": 8,
+ "music": {
+  "bpm": 100,
+  "mood": "bright",
+  "volume": 0.28,
+  "sfx_volume": 0.55
+ },
+ "talking": {
+  "layout": "cutout",
+  "video": "raw.mov",
+  "cuts": [
+   [
+    0,
+    2.36
+   ],
+   [
+    7.92,
+    10.0
+   ],
+   [
+    12.68,
+    25.46
+   ],
+   [
+    43.82,
+    46.85
+   ]
+  ],
+  "speed": 1.0,
+  "person": {
+   "cut_y": 0.74,
+   "border": 16
+  },
+  "person_keys": [
+   [
+    0,
+    540,
+    1930,
+    0.95,
+    960
+   ],
+   [
+    2.36,
+    540,
+    1905,
+    0.62,
+    1235
+   ],
+   [
+    7.06,
+    770,
+    1905,
+    0.6,
+    1250
+   ],
+   [
+    11.3,
+    540,
+    1905,
+    0.56,
+    1265
+   ],
+   [
+    17.22,
+    540,
+    1930,
+    0.9,
+    1010
+   ]
+  ],
+  "captions": {
+   "words": "words.json",
+   "style": "box",
+   "chunk": 4,
+   "size": 50,
+   "highlight": [
+    "ngách",
+    "talking",
+    "head",
+    "vlog",
+    "storytelling",
+    "format",
+    "test",
+    "win",
+    "comment"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "duration": 2.36,
+   "zoom": 0,
+   "background": {
+    "kind": "mat"
+   },
+   "elements": [
+    {
+     "type": "title",
+     "text": "Cùng 1 ngách",
+     "size": 124,
+     "color": "#FFFFFF",
+     "stroke": "#2B2B2E",
+     "font": "heavy",
+     "at": [
+      540,
+      330
+     ],
+     "start": 0.0,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "title",
+     "text": "cách làm khác nhau",
+     "size": 88,
+     "color": "#F6CE4B",
+     "stroke": "#2B2B2E",
+     "font": "heavy",
+     "at": [
+      540,
+      520
+     ],
+     "start": 1.15,
+     "in": "stamp",
+     "idle": "boil",
+     "max_w": 1000
+    },
+    {
+     "type": "paper",
+     "kind": "flower",
+     "size": 170,
+     "at": [
+      920,
+      170
+     ],
+     "start": 0.3,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "star",
+     "size": 130,
+     "at": [
+      140,
+      720
+     ],
+     "start": 0.5,
+     "in": "pop",
+     "idle": "boil"
+    }
+   ]
+  },
+  {
+   "duration": 4.7,
+   "zoom": 0,
+   "transition": "cut",
+   "background": {
+    "kind": "swirl"
+   },
+   "elements": [
+    {
+     "type": "title",
+     "text": "3 kiểu làm video",
+     "size": 108,
+     "color": "#FFFFFF",
+     "stroke": "#2B2B2E",
+     "font": "heavy",
+     "at": [
+      540,
+      240
+     ],
+     "start": 0.05,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "mic",
+     "size": 270,
+     "at": [
+      215,
+      640
+     ],
+     "rotate": 6,
+     "start": 1.45,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "tag",
+     "text": "talking head",
+     "size": 40,
+     "at": [
+      215,
+      860
+     ],
+     "rotate": -3,
+     "start": 1.55,
+     "in": "pop",
+     "idle": "boil",
+     "sfx": "none"
+    },
+    {
+     "type": "paper",
+     "kind": "camera",
+     "size": 270,
+     "at": [
+      540,
+      560
+     ],
+     "start": 2.78,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "tag",
+     "text": "vlog",
+     "size": 40,
+     "at": [
+      540,
+      780
+     ],
+     "rotate": 2,
+     "start": 2.85,
+     "in": "pop",
+     "idle": "boil",
+     "sfx": "none"
+    },
+    {
+     "type": "paper",
+     "kind": "book",
+     "size": 270,
+     "at": [
+      865,
+      640
+     ],
+     "rotate": -6,
+     "start": 3.66,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "tag",
+     "text": "storytelling",
+     "size": 40,
+     "at": [
+      865,
+      860
+     ],
+     "rotate": 3,
+     "start": 3.73,
+     "in": "pop",
+     "idle": "boil",
+     "sfx": "none"
+    }
+   ]
+  },
+  {
+   "duration": 4.24,
+   "zoom": 0,
+   "transition": "cut",
+   "background": {
+    "kind": "crumpled"
+   },
+   "elements": [
+    {
+     "type": "title",
+     "text": "Sao không đổi format liên tục?",
+     "size": 84,
+     "max_w": 760,
+     "color": "#FFFFFF",
+     "stroke": "#2B2B2E",
+     "font": "heavy",
+     "at": [
+      440,
+      290
+     ],
+     "start": 0.0,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "question",
+     "size": 210,
+     "at": [
+      900,
+      330
+     ],
+     "rotate": 8,
+     "start": 0.3,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "laptop",
+     "size": 560,
+     "at": [
+      400,
+      860
+     ],
+     "start": 0.25,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "papers",
+     "size": 220,
+     "at": [
+      200,
+      640
+     ],
+     "seed": 1,
+     "start": 0.9,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "papers",
+     "size": 200,
+     "at": [
+      600,
+      600
+     ],
+     "seed": 2,
+     "start": 1.1,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "clapper",
+     "size": 200,
+     "at": [
+      380,
+      560
+     ],
+     "rotate": -10,
+     "start": 1.3,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "tag",
+     "text": "đỡ nhàm chán?",
+     "size": 46,
+     "at": [
+      400,
+      1110
+     ],
+     "rotate": -2,
+     "start": 2.4,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "exclaim",
+     "size": 200,
+     "at": [
+      880,
+      640
+     ],
+     "rotate": -6,
+     "start": 3.0,
+     "in": "pop",
+     "idle": "boil"
+    }
+   ]
+  },
+  {
+   "duration": 5.92,
+   "zoom": 0,
+   "transition": "cut",
+   "background": {
+    "kind": "mat"
+   },
+   "elements": [
+    {
+     "type": "title",
+     "text": "Test thật nhiều format",
+     "size": 96,
+     "max_w": 960,
+     "color": "#FFFFFF",
+     "stroke": "#2B2B2E",
+     "font": "heavy",
+     "at": [
+      540,
+      230
+     ],
+     "start": 0.1,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "tag",
+     "text": "giai đoạn đầu",
+     "size": 44,
+     "at": [
+      540,
+      420
+     ],
+     "rotate": -2,
+     "start": 1.45,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "note",
+     "label": "format #1",
+     "color": "yellow",
+     "size": 240,
+     "at": [
+      300,
+      600
+     ],
+     "rotate": -5,
+     "start": 0.5,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "note",
+     "label": "format #2",
+     "color": "#F4A6C0",
+     "size": 240,
+     "at": [
+      780,
+      600
+     ],
+     "rotate": 4,
+     "start": 0.75,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "note",
+     "label": "format #3",
+     "color": "#9FD3A8",
+     "size": 240,
+     "at": [
+      300,
+      930
+     ],
+     "rotate": 3,
+     "start": 1.0,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "note",
+     "label": "format #4",
+     "color": "#A9CFF0",
+     "size": 240,
+     "at": [
+      780,
+      930
+     ],
+     "rotate": -4,
+     "start": 1.25,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "magnifier",
+     "size": 260,
+     "at": [
+      420,
+      860
+     ],
+     "start": 3.85,
+     "in": "slide-right",
+     "distance": 700,
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "cross",
+     "size": 110,
+     "at": [
+      380,
+      520
+     ],
+     "start": 4.5,
+     "in": "stamp",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "cross",
+     "size": 110,
+     "at": [
+      860,
+      520
+     ],
+     "start": 4.6,
+     "in": "stamp",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "cross",
+     "size": 110,
+     "at": [
+      860,
+      850
+     ],
+     "start": 4.7,
+     "in": "stamp",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "trophy",
+     "size": 300,
+     "at": [
+      560,
+      760
+     ],
+     "start": 5.4,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "confetti",
+     "at": [
+      540,
+      700
+     ],
+     "start": 5.45,
+     "end": 5.92,
+     "count": 18
+    }
+   ]
+  },
+  {
+   "duration": 3.05,
+   "zoom": 0,
+   "transition": "cut",
+   "background": {
+    "kind": "swirl"
+   },
+   "elements": [
+    {
+     "type": "title",
+     "text": "Comment",
+     "size": 116,
+     "color": "#FFFFFF",
+     "stroke": "#2B2B2E",
+     "font": "heavy",
+     "at": [
+      540,
+      250
+     ],
+     "start": 0.3,
+     "in": "pop",
+     "idle": "boil"
+    },
+    {
+     "type": "title",
+     "text": "FORMAT",
+     "size": 170,
+     "color": "#F07B2C",
+     "stroke": "#2B2B2E",
+     "font": "heavy",
+     "at": [
+      540,
+      450
+     ],
+     "start": 0.95,
+     "in": "stamp",
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "plane",
+     "size": 230,
+     "at": [
+      860,
+      700
+     ],
+     "rotate": 10,
+     "start": 1.6,
+     "in": "slide-left",
+     "distance": 700,
+     "idle": "boil"
+    },
+    {
+     "type": "paper",
+     "kind": "arrow",
+     "size": 170,
+     "at": [
+      180,
+      760
+     ],
+     "rotate": -90,
+     "start": 1.9,
+     "in": "pop",
+     "idle": "boil"
+    }
+   ]
+  }
+ ],
+ "paper_theme": "classic",
+ "_note": "Mẫu thật 20s từ một clip talking head 50s (Skill by Quizzy Social Media). cuts = các đoạn giữ lại theo giây video GỐC; person_keys = [giây, x, đáy, tỉ lệ, y phụ đề]. Thay raw.mov + words.json của người dùng rồi viết lại cuts, scenes, person_keys theo transcript của họ."
+}
